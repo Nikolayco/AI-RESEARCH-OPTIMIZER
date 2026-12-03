@@ -1,0 +1,217 @@
+[
+  {
+    "id": "01_automotive_renault",
+    "sector": "Otomotiv",
+    "site_name": "Renault UK Official (Clio E-Tech Full Hybrid)",
+    "url": "https://www.renault.co.uk/hybrid-cars/clio/specifications.html",
+    "facets": ["engine", "transmission", "fuel_consumption", "trunk_volume"],
+    "questions": [
+      "What are the engine type, displacement (cc), maximum power (hp/kW), and maximum torque (Nm)?",
+      "What gearbox/transmission type, number of forward gears, and driven wheels does it have?",
+      "What are the combined WLTP fuel consumption (MPG), CO2 emissions (g/km), and minimum/maximum boot volume (litres)?"
+    ],
+    "ground_truth_facts": [
+      {"id": "engine_type", "label": "Full hybrid E-Tech 145", "patterns": ["e-tech", "145"]},
+      {"id": "displacement", "label": "1598 cc", "patterns": ["1598"]},
+      {"id": "power", "label": "145 hp / 105 kW", "patterns": ["145", "105"]},
+      {"id": "torque", "label": "205 Nm", "patterns": ["205"]},
+      {"id": "gearbox", "label": "Automatic / 4-speed with 2 motors", "patterns": ["automatic", "4"]},
+      {"id": "drive", "label": "Front-wheel drive (FWD)", "patterns": ["fwd", "front"]},
+      {"id": "mpg", "label": "65.7 MPG combined", "patterns": ["65.7"]},
+      {"id": "co2", "label": "95 g/km CO2", "patterns": ["95"]},
+      {"id": "boot_min", "label": "254 litres min boot", "patterns": ["254"]},
+      {"id": "boot_max", "label": "1006 litres max boot", "patterns": ["1006", "1,006"]}
+    ]
+  },
+  {
+    "id": "02_ecommerce_prusa",
+    "sector": "E-ticaret",
+    "site_name": "Prusa Research Official Store (Original Prusa MK4S)",
+    "url": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+    "facets": ["price", "specifications", "warranty_shipping"],
+    "questions": [
+      "What is the listed price and availability status of the Original Prusa MK4S 3D Printer?",
+      "What are the build volume, filament diameter, layer height range, extruder type, and weight?",
+      "Does the store provide links or policies for warranty, shipping information, and refunds/returns?"
+    ],
+    "ground_truth_facts": [
+      {"id": "price", "label": "USD 929", "patterns": ["929"]},
+      {"id": "stock", "label": "In stock", "patterns": ["in stock", "instock"]},
+      {"id": "build_vol", "label": "250 x 210 x 220 mm", "patterns": ["250", "210", "220"]},
+      {"id": "filament", "label": "1.75 mm filament", "patterns": ["1.75"]},
+      {"id": "layer_height", "label": "0.05-0.30 mm layer height", "patterns": ["0.05", "0.30"]},
+      {"id": "extruder", "label": "Nextruder Direct Drive", "patterns": ["nextruder"]},
+      {"id": "weight", "label": "7 kg weight", "patterns": ["7 kg", "7kg"]},
+      {"id": "warranty_shipping", "label": "Warranty/shipping/return info or links referenced", "patterns": ["warranty", "shipping", "return"]}
+    ]
+  },
+  {
+    "id": "03_tech_cloudflare_blog",
+    "sector": "Teknoloji",
+    "site_name": "Cloudflare Official Blog (Markdown for Agents)",
+    "url": "https://blog.cloudflare.com/markdown-for-agents/",
+    "facets": ["specifications"],
+    "questions": [
+      "What HTTP request header triggers Cloudflare Markdown for Agents?",
+      "What token reduction percentage and example HTML vs Markdown token counts are reported for that blog post?",
+      "What custom response headers are returned (token count and AI permission signals) and which Cloudflare plans include it?"
+    ],
+    "ground_truth_facts": [
+      {"id": "accept_hdr", "label": "Accept: text/markdown", "patterns": ["accept", "text/markdown"]},
+      {"id": "reduction_pct", "label": "80% token reduction", "patterns": ["80%"]},
+      {"id": "html_tokens", "label": "16,180 HTML tokens", "patterns": ["16,180", "16180"]},
+      {"id": "md_tokens", "label": "3,150 Markdown tokens", "patterns": ["3,150", "3150"]},
+      {"id": "x_md_tokens", "label": "x-markdown-tokens header", "patterns": ["x-markdown-tokens"]},
+      {"id": "content_signal", "label": "content-signal header", "patterns": ["content-signal"]},
+      {"id": "plans", "label": "Pro, Business, Enterprise (and SSL for SaaS)", "patterns": ["pro", "business", "enterprise"]}
+    ]
+  },
+  {
+    "id": "04_news_bbc",
+    "sector": "Haber",
+    "site_name": "BBC News Technology",
+    "url": "https://www.bbc.co.uk/news/articles/c804wv23dk5yo",
+    "facets": ["services", "specifications"],
+    "questions": [
+      "Which types of organisations will be banned from paying hacker ransoms under the UK proposal?",
+      "Who is unveiling the measures and as part of what national plan?",
+      "What consequences (sanctions/fines) could organisations face, and does the ban also cover data-theft extortion?"
+    ],
+    "ground_truth_facts": [
+      {"id": "orgs", "label": "Hospitals, schools, councils, power stations, train companies", "patterns": ["hospitals", "schools", "councils"]},
+      {"id": "cni", "label": "Publicly funded & critical national infrastructure", "patterns": ["critical national infrastructure", "publicly funded"]},
+      {"id": "minister", "label": "Security Minister Dan Jarvis", "patterns": ["dan jarvis"]},
+      {"id": "plan", "label": "National Cyber Action Plan", "patterns": ["national cyber action plan"]},
+      {"id": "penalties", "label": "Sanctions or fines", "patterns": ["sanctions", "fines"]},
+      {"id": "extortion", "label": "Also applies to data-theft extortion attacks", "patterns": ["extortion"]}
+    ]
+  },
+  {
+    "id": "05_corporate_siemens",
+    "sector": "Kurumsal şirket",
+    "site_name": "Siemens Global Official (About Us)",
+    "url": "https://www.siemens.com/global/en/company/about.html",
+    "facets": ["services", "specifications"],
+    "questions": [
+      "What core sectors and Siemens businesses/divisions are highlighted on the About Us page?",
+      "What key FY2025 Germany figures (employees, customers, revenue, order intake) and founding year are stated?",
+      "What global reach (number of countries) and sustainability impact metrics (CO2e avoided, % business) are reported?"
+    ],
+    "ground_truth_facts": [
+      {"id": "sectors", "label": "Industry, infrastructure, transportation / industrial AI", "patterns": ["industry", "infrastructure", "transport"]},
+      {"id": "divisions", "label": "Digital Industries, Mobility, Healthineers", "patterns": ["digital industries", "mobility", "healthineers"]},
+      {"id": "founded", "label": "Founded in 1847", "patterns": ["1847"]},
+      {"id": "employees", "label": "~86,000 employees (Germany)", "patterns": ["86,000"]},
+      {"id": "revenue", "label": "€11.6 billion revenue (FY2025 Germany)", "patterns": ["11.6"]},
+      {"id": "countries", "label": "Over 200 countries", "patterns": ["200"]},
+      {"id": "co2_avoided", "label": "694 million metric tons CO2e avoided / 90% business", "patterns": ["694", "90%"]}
+    ]
+  },
+  {
+    "id": "06_catalog_apple_mba",
+    "sector": "Ürün katalogları",
+    "site_name": "Apple Official Catalog (MacBook Air Tech Specs)",
+    "url": "https://www.apple.com/macbook-air/specs/",
+    "facets": ["specifications"],
+    "questions": [
+      "What chip, CPU/GPU core counts, Neural Engine cores, and memory bandwidth are listed for the base MacBook Air?",
+      "What are the display size, native resolution, and peak brightness (nits) for the 13.6-inch model?",
+      "What are the unified memory options, SSD storage options, battery life hours, and charging/Thunderbolt ports?"
+    ],
+    "ground_truth_facts": [
+      {"id": "chip", "label": "Apple M5 chip", "patterns": ["m5"]},
+      {"id": "cpu_gpu", "label": "10-core CPU / 8-core or 10-core GPU / 16-core Neural Engine", "patterns": ["10-core cpu", "16-core neural engine"]},
+      {"id": "bandwidth", "label": "153GB/s memory bandwidth", "patterns": ["153"]},
+      {"id": "display", "label": "13.6-inch, 2560x1664, 500 nits", "patterns": ["13.6", "2560", "500 nits"]},
+      {"id": "memory", "label": "16GB, 24GB, or 32GB unified memory", "patterns": ["16gb", "24gb", "32gb"]},
+      {"id": "storage", "label": "512GB up to 4TB SSD", "patterns": ["512gb", "4tb"]},
+      {"id": "battery", "label": "Up to 18 hours video / 15 hours wireless web", "patterns": ["18 hours", "15 hours"]},
+      {"id": "ports", "label": "MagSafe 3 + two Thunderbolt 4 ports + 3.5 mm jack", "patterns": ["magsafe 3", "thunderbolt 4"]}
+    ]
+  },
+  {
+    "id": "07_docs_cloudflare_workers",
+    "sector": "Teknik dokümantasyon",
+    "site_name": "Cloudflare Workers Official Docs (Platform Limits)",
+    "url": "https://developers.cloudflare.com/workers/platform/limits/",
+    "facets": ["limits", "specifications"],
+    "questions": [
+      "What are the daily request limit, CPU time limit, and subrequest limit for Workers Free vs Workers Paid?",
+      "What are the memory limit, Worker size limit, and startup time limit?",
+      "What are the URL size limit, request/response header size limits, and Cron Triggers per account (Free vs Paid)?"
+    ],
+    "ground_truth_facts": [
+      {"id": "requests", "label": "100,000/day Free vs No limit Paid", "patterns": ["100,000"]},
+      {"id": "cpu", "label": "10 ms Free vs 5 min Paid", "patterns": ["10 ms", "5 min"]},
+      {"id": "memory", "label": "128 MB memory limit", "patterns": ["128 mb"]},
+      {"id": "subrequests", "label": "50/request Free vs 10,000/request Paid", "patterns": ["50", "10,000"]},
+      {"id": "worker_size", "label": "64 MiB Worker size", "patterns": ["64 mib"]},
+      {"id": "startup", "label": "1 second startup time", "patterns": ["1 second"]},
+      {"id": "url_hdr", "label": "16 KB URL size / 128 KB header size", "patterns": ["16 kb", "128 kb"]},
+      {"id": "cron", "label": "5 Free vs 1,000 Paid Cron Triggers", "patterns": ["1,000"]}
+    ]
+  },
+  {
+    "id": "08_education_mit_ocw",
+    "sector": "Eğitim",
+    "site_name": "MIT OpenCourseWare (6.0001 Intro to CS & Python)",
+    "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+    "facets": ["syllabus_prerequisites"],
+    "questions": [
+      "Who are the instructors of MIT 6.0001?",
+      "What department, academic level, and term (as taught in) is the course offered under?",
+      "What programming language version is used and what learning resource types are provided?"
+    ],
+    "ground_truth_facts": [
+      {"id": "ana_bell", "label": "Dr. Ana Bell", "patterns": ["ana bell"]},
+      {"id": "grimson", "label": "Prof. Eric Grimson", "patterns": ["eric grimson"]},
+      {"id": "guttag", "label": "Prof. John Guttag", "patterns": ["john guttag"]},
+      {"id": "dept", "label": "Electrical Engineering and Computer Science", "patterns": ["electrical engineering", "computer science"]},
+      {"id": "level", "label": "Undergraduate", "patterns": ["undergraduate"]},
+      {"id": "term", "label": "Fall 2016", "patterns": ["fall 2016", "2016"]},
+      {"id": "python", "label": "Python 3.5", "patterns": ["python 3.5"]},
+      {"id": "resources", "label": "Lecture Notes, Lecture Videos, Problem Sets, Programming Assignments", "patterns": ["lecture notes", "problem sets"]}
+    ]
+  },
+  {
+    "id": "09_service_digitalocean",
+    "sector": "Hizmet sektörü",
+    "site_name": "DigitalOcean Official Cloud Service (Droplets Pricing)",
+    "url": "https://www.digitalocean.com/pricing/droplets",
+    "facets": ["price", "services", "specifications"],
+    "questions": [
+      "What is the lowest starting monthly price for Bundled Droplet plans and starting hourly price for General Purpose Dedicated CPU?",
+      "What billing granularity change takes effect on January 1, 2026 (including minimum charge)?",
+      "What maximum scale (vCPUs, RAM, network bandwidth) is supported in one Droplet?"
+    ],
+    "ground_truth_facts": [
+      {"id": "start_mo", "label": "$4 per month starting", "patterns": ["$4"]},
+      {"id": "start_hr", "label": "$0.09/hour General Purpose Dedicated CPU", "patterns": ["0.09"]},
+      {"id": "per_sec", "label": "Per-second billing effective Jan 1, 2026", "patterns": ["per-second", "january 1, 2026"]},
+      {"id": "min_charge", "label": "Minimum charge 60 seconds or $0.01", "patterns": ["60 seconds", "$0.01"]},
+      {"id": "max_scale", "label": "Up to 64 vCPUs and 512GB RAM", "patterns": ["64 vcpu", "512gb"]},
+      {"id": "network", "label": "Up to 50 Gbps network", "patterns": ["50 gbps"]}
+    ]
+  },
+  {
+    "id": "10_pdf_arxiv_react",
+    "sector": "PDF ve doküman ağırlıklı",
+    "site_name": "arXiv Academic PDF (ReAct Paper — 33 Pages)",
+    "url": "https://arxiv.org/pdf/2210.03629",
+    "facets": ["author", "method", "benchmark"],
+    "questions": [
+      "Who are the authors and institutions of the ReAct paper, and at which conference was it published?",
+      "What is the core idea of ReAct and what external tool/API does it use on HotpotQA and FEVER?",
+      "What absolute success-rate improvements over imitation/RL baselines are reported on ALFWorld and WebShop?"
+    ],
+    "ground_truth_facts": [
+      {"id": "first_author", "label": "Shunyu Yao", "patterns": ["shunyu yao"]},
+      {"id": "coauthor", "label": "Karthik Narasimhan (and Princeton / Google Research)", "patterns": ["princeton", "google"]},
+      {"id": "venue", "label": "ICLR 2023", "patterns": ["iclr 2023"]},
+      {"id": "method", "label": "Interleaved reasoning traces and task-specific actions", "patterns": ["reasoning", "acting", "interleaved"]},
+      {"id": "wiki_api", "label": "Wikipedia API on HotpotQA and FEVER", "patterns": ["wikipedia", "hotpotqa", "fever"]},
+      {"id": "alfworld", "label": "34% absolute success rate improvement on ALFWorld", "patterns": ["34%", "alfworld"]},
+      {"id": "webshop", "label": "10% absolute success rate improvement on WebShop", "patterns": ["10%", "webshop"]}
+    ]
+  }
+]

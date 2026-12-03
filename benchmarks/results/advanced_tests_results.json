@@ -1,0 +1,150 @@
+{
+  "total_scenarios": 10,
+  "passed": 10,
+  "failed": 0,
+  "scenarios": [
+    {
+      "id": "adv_01_repeat_visit_cache_and_304",
+      "name": "Same site researched 2nd time (Local Cache + Live HTTP 304)",
+      "target": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "passed": true,
+      "metrics": {
+        "cold_wire_bytes": 10218,
+        "cold_ms": 517.68,
+        "warm_local_wire_bytes": 0,
+        "warm_local_ms": 133.29,
+        "warm_cache_bytes_reused": 72812,
+        "revalidate_304_hits": 1,
+        "revalidate_wire_bytes": 0,
+        "revalidate_ms": 195.35
+      }
+    },
+    {
+      "id": "adv_02_changed_page_delta",
+      "name": "Changed page re-research (SHA-256 & section delta detection)",
+      "target": "http://127.0.0.1:33901/mutable",
+      "passed": true,
+      "metrics": {
+        "v1_contains_29": true,
+        "v2_contains_39": true,
+        "change_detected": true,
+        "warnings": [
+          "Content changed: 1 block(s) added/modified, 1 block(s) removed (similarity=0.00%)"
+        ]
+      }
+    },
+    {
+      "id": "adv_03_very_large_page",
+      "name": "Very large web page (RFC 9110 — 1.18 MB HTML)",
+      "target": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "passed": true,
+      "metrics": {
+        "wire_bytes": 212574,
+        "decoded_bytes": 1187554,
+        "raw_tokens_est": 376166,
+        "opt_tokens_est": 2357,
+        "token_reduction_pct": 99.37,
+        "total_ms": 3807.62
+      }
+    },
+    {
+      "id": "adv_04_image_heavy_page",
+      "name": "Image-heavy page (Wikimedia Commons — zero binary image downloads)",
+      "target": "https://commons.wikimedia.org/wiki/Main_Page",
+      "passed": true,
+      "metrics": {
+        "http_requests": 1,
+        "wire_bytes": 50921,
+        "decoded_bytes": 253085,
+        "raw_tokens_est": 81676,
+        "opt_tokens_est": 1448,
+        "token_reduction_pct": 98.23,
+        "total_ms": 837.48
+      }
+    },
+    {
+      "id": "adv_05_large_pdf",
+      "name": "Large multi-page PDF (arXiv ReAct — 33 pages, selective paging)",
+      "target": "https://arxiv.org/pdf/2210.03629",
+      "passed": true,
+      "metrics": {
+        "wire_bytes": 633805,
+        "raw_pdf_tokens_est": 33604,
+        "opt_tokens_est": 1796,
+        "token_reduction_pct": 94.66,
+        "kept_sections": 2,
+        "dropped_sections": 30,
+        "total_ms": 2428.26
+      }
+    },
+    {
+      "id": "adv_06_table_heavy_page",
+      "name": "Table-heavy documentation page (Cloudflare Workers Limits)",
+      "target": "https://developers.cloudflare.com/workers/platform/limits/",
+      "passed": true,
+      "metrics": {
+        "format_used": "markdown_negotiated",
+        "markdown_table_preserved": true,
+        "wire_bytes": 9018,
+        "opt_tokens_est": 2468,
+        "total_ms": 276.45
+      }
+    },
+    {
+      "id": "adv_07_broken_sitemap_resilience",
+      "name": "Corrupted/missing sitemap resilience with in-page link fallback",
+      "target": "http://127.0.0.1:33901/broken-sitemap-site",
+      "passed": true,
+      "metrics": {
+        "completeness_ratio": 1.0,
+        "followups_tried": [
+          "http://127.0.0.1:33901/warranty-info"
+        ],
+        "warranty_recovered": true
+      }
+    },
+    {
+      "id": "adv_08_no_markdown_fallback",
+      "name": "Site without native Markdown (Renault UK -> clean HTML + <dl> specs)",
+      "target": "https://www.renault.co.uk/hybrid-cars/clio/specifications.html",
+      "passed": true,
+      "metrics": {
+        "format_used": "html",
+        "wire_bytes": 62028,
+        "raw_tokens_est": 140314,
+        "opt_tokens_est": 2240,
+        "token_reduction_pct": 98.4
+      }
+    },
+    {
+      "id": "adv_09_access_block_403_429",
+      "name": "Access blocks (Real 403 Forbidden & 429 Rate Limit — honest failure reporting)",
+      "target": "https://frame.work/products/laptop13-diy-amd-7040 | https://store.arduino.cc/products/arduino-uno-r4-wifi",
+      "passed": true,
+      "metrics": {
+        "framework_warnings": [
+          "Primary fetch failed for https://frame.work/products/laptop13-diy-amd-7040: HTTP 403"
+        ],
+        "framework_http_requests": 7,
+        "arduino_warnings": [
+          "Primary fetch failed for https://store.arduino.cc/products/arduino-uno-r4-wifi: HTTP 429"
+        ],
+        "arduino_http_requests": 6
+      }
+    },
+    {
+      "id": "adv_10_slow_server_timeout",
+      "name": "Slow server handling (tolerates moderate lag, cleanly aborts on hard timeout)",
+      "target": "http://127.0.0.1:33901/slow-ok | http://127.0.0.1:33901/slow-timeout",
+      "passed": true,
+      "metrics": {
+        "slow_ok_ms": 1529.52,
+        "slow_ok_extracted": true,
+        "slow_timeout_ms": 9042.28,
+        "slow_timeout_warnings": [
+          "Primary fetch failed for http://127.0.0.1:33901/slow-timeout: timed out"
+        ]
+      }
+    }
+  ]
+}

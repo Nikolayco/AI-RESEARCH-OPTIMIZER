@@ -1,0 +1,1025 @@
+{
+  "aggregate": {
+    "sites_tested": 10,
+    "model": "haiku",
+    "total_facts_evaluated": 75,
+    "normal_totals": {
+      "wire_bytes": 1114317,
+      "decoded_bytes": 3959490,
+      "http_requests": 10,
+      "payload_tokens_tiktoken": 107275,
+      "api_prompt_tokens": 189769,
+      "api_completion_tokens": 12076,
+      "total_ms": 96460.68,
+      "facts_found": 69,
+      "facts_missing": 6,
+      "accuracy_pct": 92.0,
+      "avg_source_accuracy_pct": 100.0,
+      "api_cost_usd": 0.013716
+    },
+    "skill_totals": {
+      "wire_bytes": 9739767,
+      "decoded_bytes": 13380884,
+      "http_requests": 17,
+      "payload_tokens_tiktoken": 26883,
+      "api_prompt_tokens": 64636,
+      "api_completion_tokens": 10751,
+      "total_ms": 115189.46,
+      "facts_found": 72,
+      "facts_missing": 3,
+      "accuracy_pct": 96.0,
+      "avg_source_accuracy_pct": 100.0,
+      "api_cost_usd": 0.018301
+    },
+    "overall_savings": {
+      "wire_bytes_saving_pct": -774.06,
+      "decoded_bytes_saving_pct": -237.94,
+      "payload_tokens_saving_pct": 74.94,
+      "api_prompt_tokens_saving_pct": 65.94,
+      "time_saving_pct": -19.42,
+      "accuracy_delta_pp": 4.0
+    }
+  },
+  "results": [
+    {
+      "id": "01_automotive_renault",
+      "sector": "Otomotiv",
+      "site_name": "Renault UK Official (Clio E-Tech Full Hybrid)",
+      "url": "https://www.renault.co.uk/hybrid-cars/clio/specifications.html",
+      "questions": [
+        "What are the engine type, displacement (cc), maximum power (hp/kW), and maximum torque (Nm)?",
+        "What gearbox/transmission type, number of forward gears, and driven wheels does it have?",
+        "What are the combined WLTP fuel consumption (MPG), CO2 emissions (g/km), and minimum/maximum boot volume (litres)?"
+      ],
+      "normal": {
+        "wire_bytes": 62028,
+        "decoded_bytes": 430403,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 598.43,
+        "extraction_ms": 606.66,
+        "llm_ms": 7246.09,
+        "total_ms": 8451.18,
+        "raw_tokens_estimated": 140314,
+        "payload_tokens_tiktoken": 5012,
+        "api_prompt_tokens": 9788,
+        "api_completion_tokens": 840,
+        "api_cost_usd": 0.00051806,
+        "payload_cost_est_usd": 0.009212,
+        "truncated": false,
+        "score": {
+          "total_facts": 10,
+          "facts_found": 10,
+          "facts_missing": 0,
+          "found_ids": [
+            "engine_type",
+            "displacement",
+            "power",
+            "torque",
+            "gearbox",
+            "drive",
+            "mpg",
+            "co2",
+            "boot_min",
+            "boot_max"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**Source:** https://www.renault.co.uk/hybrid-cars/clio/specifications.html\n\n**1. Engine**\n- **Engine type:** Full hybrid E-Tech 145 auto\n- **Displacement:** 1598 cc (listed as \"Induction capacity (cc)\")\n- **Maximum power:** 145 hp DIN (105 kW ISO)\n- **Maximum torque:** 205 Nm\n\n**2. Transmission**\n- **Gearbox type:** Automatic\n- **Number of forward gears:** 4-speed gearbox with 2 additional motors\n- **Driven wheels:** FWD (front-wheel drive)\n\n**3. Efficiency and boot volume**\n- **Combined WLTP fuel consumption:** 65.7 MPG\n- **Combined CO2 emissions:** 95 g/km\n- **Minimum boot volume:** 254 litres\n- **Maximum boot volume:** 1006 litres"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 62028,
+        "decoded_bytes": 430403,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 189.37,
+        "extraction_ms": 301.6,
+        "optimization_ms": 9.2,
+        "pipeline_ms": 579.2,
+        "llm_ms": 7202.88,
+        "total_ms": 7782.08,
+        "payload_tokens_tiktoken": 2422,
+        "api_prompt_tokens": 5979,
+        "api_completion_tokens": 851,
+        "api_cost_usd": 0.0016211,
+        "payload_cost_est_usd": 0.006677,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 10,
+          "facts_found": 10,
+          "facts_missing": 0,
+          "found_ids": [
+            "engine_type",
+            "displacement",
+            "power",
+            "torque",
+            "gearbox",
+            "drive",
+            "mpg",
+            "co2",
+            "boot_min",
+            "boot_max"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Engine**\n- **Engine type:** Full hybrid E-Tech 145 auto\n- **Displacement:** 1598 cc (listed as \"Induction capacity\")\n- **Maximum power:** 145 hp DIN (105 kW ISO)\n- **Maximum torque:** 205 Nm\n\nSource: https://www.renault.co.uk/hybrid-cars/clio/specifications.html\n\n**2. Transmission**\n- **Gearbox type:** Automatic\n- **Number of forward gears:** 4-speed gearbox with 2 additional motors\n- **Driven wheels:** FWD (front-wheel drive)\n\nSource: https://www.renault.co.uk/hybrid-cars/clio/specifications.html\n\n**3. Fuel economy, emissions, and boot volume**\n- **Combined WLTP fuel consumption:** 65.7 MPG (listed as \"Configured MPG Combined\")\n- **CO2 emissions:** 95 g/km (combined)\n- **Boot volume:** 254 litres minimum, 1006 litres maximum\n\nSource: https://www.renault.co.uk/hybrid-cars/clio/specifications.html"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 0.0,
+        "decoded_bytes_saving_pct": 0.0,
+        "payload_tokens_saving_pct": 51.68,
+        "api_prompt_tokens_saving_pct": 38.91,
+        "time_saving_pct": 7.92,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "02_ecommerce_prusa",
+      "sector": "E-ticaret",
+      "site_name": "Prusa Research Official Store (Original Prusa MK4S)",
+      "url": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+      "questions": [
+        "What is the listed price and availability status of the Original Prusa MK4S 3D Printer?",
+        "What are the build volume, filament diameter, layer height range, extruder type, and weight?",
+        "Does the store provide links or policies for warranty, shipping information, and refunds/returns?"
+      ],
+      "normal": {
+        "wire_bytes": 121624,
+        "decoded_bytes": 833872,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 646.85,
+        "extraction_ms": 564.33,
+        "llm_ms": 9824.2,
+        "total_ms": 11035.38,
+        "raw_tokens_estimated": 286544,
+        "payload_tokens_tiktoken": 12299,
+        "api_prompt_tokens": 21204,
+        "api_completion_tokens": 1551,
+        "api_cost_usd": 0.0050161,
+        "payload_cost_est_usd": 0.020054,
+        "truncated": false,
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "price",
+            "stock",
+            "build_vol",
+            "filament",
+            "layer_height",
+            "extruder",
+            "weight",
+            "warranty_shipping"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Price and availability**\n- **Assembled:** $929 (USD, shipping to Turkey). Add to cart is available.\n- **Kit:** $669 (listed on the same page, linking to a separate kit URL).\n- **Availability:** \"In stock,\" with \"Preparation time: 4-7 business days.\"\n- **Discrepancy:** The page's comparison table lists the assembled MK4S at \"999 USD / 1099 EUR (VAT incl.)\" and the kit at \"729 USD / 819 EUR (VAT incl.),\" which differ from the displayed $929 and $669.\n\nSource: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n**2. Specifications**\n- **Build volume:** 250 x 210 x 220 mm (9.84 x 8.3 x 8.6 in)\n- **Filament diameter:** 1.75 mm\n- **Layer height:** 0.05-0.30 mm\n- **Extruder type:** Nextruder, Direct Drive, E3D V6 compatible (with adapter)\n- **Weight:** 7 kg (listed in the \"Printer dimensions (without spool)\" row as \"7 kg, 500×550×400 mm; 19.6×21.6×15.7 in (X×Y×Z)\")\n\nSource: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n**3. Warranty, shipping, and refunds/returns**\n- **Warranty:** Yes. https://help.prusa3d.com/article/warranty_2288\n- **Shipping information:** Yes. https://help.prusa3d.com/article/shipping-information_2297\n- **Refunds & returns:** Yes. https://help.prusa3d.com/article/refunds-returns_2286\n- The page also links to \"Your legal guarantee rights\" (/legal-guarantee-notice/en.pdf). The policy text itself is not included in the provided source, so the terms of these policies are Not found in provided source.\n\nSource: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 299592,
+        "decoded_bytes": 2068201,
+        "http_requests": 2,
+        "pages_fetched": 2,
+        "network_ms": 1050.48,
+        "extraction_ms": 948.35,
+        "optimization_ms": 39.57,
+        "pipeline_ms": 2127.66,
+        "llm_ms": 8815.55,
+        "total_ms": 10943.21,
+        "payload_tokens_tiktoken": 3259,
+        "api_prompt_tokens": 7348,
+        "api_completion_tokens": 1413,
+        "api_cost_usd": 0.0021759,
+        "payload_cost_est_usd": 0.010324,
+        "completeness_ratio": 1.0,
+        "followups_tried": [
+          "https://help.prusa3d.com/article/refunds-returns_2286"
+        ],
+        "warnings": [],
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "price",
+            "stock",
+            "build_vol",
+            "filament",
+            "layer_height",
+            "extruder",
+            "weight",
+            "warranty_shipping"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Price and availability**\n- **Price:** USD 929.00 (JSON-LD structured data). This does not match the comparison table on the same page, which lists the MK4S printer kit at 729 USD / 819 EUR (VAT incl.) and the assembled printer at 999 USD / 1099 EUR (VAT incl.). Which tier the 929 figure refers to is unclear.\n- **Availability:** InStock (JSON-LD structured data).\n- Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n**2. Specifications**\n- **Build volume:** 250 x 210 x 220 mm (9.84 x 8.3 x 8.6 in)\n- **Filament diameter:** 1.75 mm\n- **Layer height range:** 0.05–0.30 mm\n- **Extruder type:** Nextruder, Direct Drive, E3D V6 compatible (with adapter)\n- **Weight:** 7 kg (listed with the printer dimensions 500×550×400 mm, without spool)\n- Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n**3. Warranty, shipping, and refunds/returns**\n- **Warranty:** Not found in provided source.\n- **Shipping information:** Not found in provided source. The product page content does not include a shipping policy or link.\n- **Refunds/returns:** The provided source is the Prusa Knowledge Base article, not the product page. Its excerpt states:\n  - Only the initial shipping cost is refunded. Return shipping is not covered.\n  - Refund = Order Total − Return Label Cost. Example: a €200 item with €20 shipping and a €20 return label is refunded €200.\n  - If you supply your own carrier and return label, you receive the full amount paid, but you must state this when contacting customer support and provide a tracking number once shipped.\n  - Unannounced returns to Prusa facilities cause serious delays in refunds or replacements.\n  - Source: https://help.prusa3d.com/article/refunds-returns_2286 (the excerpt is labeled \"part 3,\" so it may be incomplete)\n- The product page itself does not link to warranty, shipping, or returns policies in the provided content. Its only link is to the Prusa CORE One."
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": -146.33,
+        "decoded_bytes_saving_pct": -148.02,
+        "payload_tokens_saving_pct": 73.5,
+        "api_prompt_tokens_saving_pct": 65.35,
+        "time_saving_pct": 0.84,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "03_tech_cloudflare_blog",
+      "sector": "Teknoloji",
+      "site_name": "Cloudflare Official Blog (Markdown for Agents)",
+      "url": "https://blog.cloudflare.com/markdown-for-agents/",
+      "questions": [
+        "What HTTP request header triggers Cloudflare Markdown for Agents?",
+        "What token reduction percentage and example HTML vs Markdown token counts are reported for that blog post?",
+        "What custom response headers are returned (token count and AI permission signals) and which Cloudflare plans include it?"
+      ],
+      "normal": {
+        "wire_bytes": 54404,
+        "decoded_bytes": 319140,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 136.95,
+        "extraction_ms": 513.02,
+        "llm_ms": 7889.92,
+        "total_ms": 8539.89,
+        "raw_tokens_estimated": 112374,
+        "payload_tokens_tiktoken": 13126,
+        "api_prompt_tokens": 24473,
+        "api_completion_tokens": 1004,
+        "api_cost_usd": 0.0007469099999999999,
+        "payload_cost_est_usd": 0.018146,
+        "truncated": false,
+        "score": {
+          "total_facts": 7,
+          "facts_found": 7,
+          "facts_missing": 0,
+          "found_ids": [
+            "accept_hdr",
+            "reduction_pct",
+            "html_tokens",
+            "md_tokens",
+            "x_md_tokens",
+            "content_signal",
+            "plans"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Triggering request header:** `Accept: text/markdown`. The post's example is `curl https://blog.cloudflare.com/markdown-for-agents/ -H \"Accept: text/markdown\"`. Clients can also list it among other types, as in `Accept: text/markdown, text/html`. Source: https://blog.cloudflare.com/markdown-for-agents/\n\n**2. Token reduction:** The post reports an **80% reduction in token usage**. The blog post itself takes **16,180 tokens in HTML** and **3,150 tokens as Markdown**. Source: https://blog.cloudflare.com/markdown-for-agents/\n\n**3. Custom response headers and plans:**\n- **Token count:** `x-markdown-tokens`, which gives the estimated number of tokens in the Markdown document. The example response shows `x-markdown-tokens: 725`.\n- **AI permission signals:** `content-signal: ai-train=yes, search=yes, ai-input=yes`. The post says this signals that content can be used for AI Training, Search results, and AI Input (including agentic use). The blog text writes the header as `Content-Signal`.\n- **Plans:** Available in Beta at no cost for **Pro, Business and Enterprise plans**, as well as **SSL for SaaS customers**. The Free plan is not listed.\n\nSource: https://blog.cloudflare.com/markdown-for-agents/"
+      },
+      "skill": {
+        "strategy": "markdown_negotiated",
+        "format_used": "markdown_negotiated",
+        "wire_bytes": 6153,
+        "decoded_bytes": 18845,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 306.59,
+        "extraction_ms": 21.91,
+        "optimization_ms": 18.62,
+        "pipeline_ms": 370.66,
+        "llm_ms": 7450.23,
+        "total_ms": 7820.89,
+        "payload_tokens_tiktoken": 3200,
+        "api_prompt_tokens": 7374,
+        "api_completion_tokens": 899,
+        "api_cost_usd": 0.0019241,
+        "payload_cost_est_usd": 0.007695,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 7,
+          "facts_found": 7,
+          "facts_missing": 0,
+          "found_ids": [
+            "accept_hdr",
+            "reduction_pct",
+            "html_tokens",
+            "md_tokens",
+            "x_md_tokens",
+            "content_signal",
+            "plans"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Request header:** `Accept` with `text/markdown` as one of its values. Example: `curl https://blog.cloudflare.com/markdown-for-agents/ -H \"Accept: text/markdown\"`. The source also shows `Accept: text/markdown, text/html` in a Workers example. (Source: https://blog.cloudflare.com/markdown-for-agents/)\n\n**2. Token reduction:** The post reports an **80% reduction** in token usage for the blog post itself: **16,180 tokens in HTML** versus **3,150 tokens as Markdown**. It also gives a smaller example: a `## About Us` heading costs roughly **3 tokens** in Markdown, versus **12-15 tokens** for its HTML equivalent. (Source: https://blog.cloudflare.com/markdown-for-agents/)\n\n**3. Custom response headers and plans:**\n- **Token count:** `x-markdown-tokens` (example value: `725`), described as the estimated number of tokens in the Markdown document.\n- **AI permission signal:** `content-signal: ai-train=yes, search=yes, ai-input=yes` (written as `Content-Signal` in the post's prose). This signals that content can be used for AI training, search results, and AI input, including agentic use.\n- **Plans:** Available in Beta at no cost for **Pro, Business, and Enterprise** plans, plus **SSL for SaaS** customers. The Free plan is not listed. (Source: https://blog.cloudflare.com/markdown-for-agents/)"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 88.69,
+        "decoded_bytes_saving_pct": 94.1,
+        "payload_tokens_saving_pct": 75.62,
+        "api_prompt_tokens_saving_pct": 69.87,
+        "time_saving_pct": 8.42,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "04_news_bbc",
+      "sector": "Haber",
+      "site_name": "BBC News Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c804wv23dk5yo",
+      "questions": [
+        "Which types of organisations will be banned from paying hacker ransoms under the UK proposal?",
+        "Who is unveiling the measures and as part of what national plan?",
+        "What consequences (sanctions/fines) could organisations face, and does the ban also cover data-theft extortion?"
+      ],
+      "normal": {
+        "wire_bytes": 63687,
+        "decoded_bytes": 407461,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 302.75,
+        "extraction_ms": 254.66,
+        "llm_ms": 8286.21,
+        "total_ms": 8843.62,
+        "raw_tokens_estimated": 133099,
+        "payload_tokens_tiktoken": 4528,
+        "api_prompt_tokens": 9213,
+        "api_completion_tokens": 997,
+        "api_cost_usd": 0.0023409000000000004,
+        "payload_cost_est_usd": 0.009513,
+        "truncated": false,
+        "score": {
+          "total_facts": 6,
+          "facts_found": 6,
+          "facts_missing": 0,
+          "found_ids": [
+            "orgs",
+            "cni",
+            "minister",
+            "plan",
+            "penalties",
+            "extortion"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "1. **Organisations barred from paying:** Hospitals, schools, councils, power stations and train companies are among those named. The source says these are \"publicly funded organisations and firms behind critical national infrastructure.\" Private companies outside that category are not covered: the government decided against a wider ban because it was not deemed \"proportionate,\" though private businesses must report ransomware attacks. Source: https://www.bbc.co.uk/news/articles/c804wv23dk5yo\n\n2. **Who and what plan:** Security Minister Dan Jarvis is unveiling the measures in the government's forthcoming National Cyber Action Plan. Source: https://www.bbc.co.uk/news/articles/c804wv23dk5yo\n\n3. **Consequences and data-theft extortion:**\n   - **Consequences:** Covered organisations \"will face sanctions or even fines if they pay hackers.\" Specific fine amounts or sanction details: Not found in provided source.\n   - **Data-theft extortion:** Yes. The source says \"the bans will also apply to extortion attacks where victim organisations are blackmailed with stolen private data but IT systems are left in tact.\"\n\n   Source: https://www.bbc.co.uk/news/articles/c804wv23dk5yo"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 64554,
+        "decoded_bytes": 413532,
+        "http_requests": 3,
+        "pages_fetched": 3,
+        "network_ms": 263.59,
+        "extraction_ms": 319.2,
+        "optimization_ms": 11.53,
+        "pipeline_ms": 653.8,
+        "llm_ms": 8207.07,
+        "total_ms": 8860.87,
+        "payload_tokens_tiktoken": 1705,
+        "api_prompt_tokens": 4902,
+        "api_completion_tokens": 933,
+        "api_cost_usd": 0.0014467,
+        "payload_cost_est_usd": 0.00637,
+        "completeness_ratio": 0.5,
+        "followups_tried": [],
+        "warnings": [
+          "Incomplete facet coverage (50%); missing: specifications"
+        ],
+        "score": {
+          "total_facts": 6,
+          "facts_found": 6,
+          "facts_missing": 0,
+          "found_ids": [
+            "orgs",
+            "cni",
+            "minister",
+            "plan",
+            "penalties",
+            "extortion"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Which organisations will be banned from paying ransoms?**\nHospitals, schools, councils, power stations and train companies are among the organisations that will be barred from paying hacker ransoms. More broadly, publicly funded organisations and firms behind critical national infrastructure are covered. The source says the British Library, Royal Mail and Transport for London \"would likely count,\" but the government will not publish a definitive list for security reasons. It also says private companies outside critical infrastructure will not face a wider ban, because the government did not consider that \"proportionate.\"\nSource: https://www.bbc.co.uk/news/articles/c804wv23dk5yo\n\n**2. Who is unveiling the measures, and as part of what plan?**\nSecurity Minister Dan Jarvis is due to unveil the measures in the government's forthcoming National Cyber Action Plan.\nSource: https://www.bbc.co.uk/news/articles/c804wv23dk5yo\n\n**3. What consequences could organisations face, and does the ban cover data-theft extortion?**\n- **Consequences:** Covered organisations could face sanctions or even fines if they pay hackers. The source gives no specific fine amounts or sanction details: Not found in provided source.\n- **Data-theft extortion:** Yes. The bans also apply to extortion attacks in which victims are blackmailed with stolen private data while their IT systems are left intact.\n- **Related requirement:** Private businesses will be required to report ransomware attacks to the government, and those that do will be able to receive support from specialist cyber officers. This is a reporting duty, not a payment ban.\n\nSource: https://www.bbc.co.uk/news/articles/c804wv23dk5yo"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": -1.36,
+        "decoded_bytes_saving_pct": -1.49,
+        "payload_tokens_saving_pct": 62.35,
+        "api_prompt_tokens_saving_pct": 46.79,
+        "time_saving_pct": -0.2,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "05_corporate_siemens",
+      "sector": "Kurumsal şirket",
+      "site_name": "Siemens Global Official (About Us)",
+      "url": "https://www.siemens.com/global/en/company/about.html",
+      "questions": [
+        "What core sectors and Siemens businesses/divisions are highlighted on the About Us page?",
+        "What key FY2025 Germany figures (employees, customers, revenue, order intake) and founding year are stated?",
+        "What global reach (number of countries) and sustainability impact metrics (CO2e avoided, % business) are reported?"
+      ],
+      "normal": {
+        "wire_bytes": 16114,
+        "decoded_bytes": 111779,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 1976.46,
+        "extraction_ms": 127.38,
+        "llm_ms": 9393.21,
+        "total_ms": 11497.05,
+        "raw_tokens_estimated": 35175,
+        "payload_tokens_tiktoken": 1715,
+        "api_prompt_tokens": 4947,
+        "api_completion_tokens": 1518,
+        "api_cost_usd": 0.0008086500000000001,
+        "payload_cost_est_usd": 0.009305,
+        "truncated": false,
+        "score": {
+          "total_facts": 7,
+          "facts_found": 2,
+          "facts_missing": 5,
+          "found_ids": [
+            "founded",
+            "countries"
+          ],
+          "missing_ids": [
+            "sectors",
+            "divisions",
+            "employees",
+            "revenue",
+            "co2_avoided"
+          ],
+          "accuracy_pct": 28.6,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**Source:** https://www.siemens.com/en-us/company/about/\n\n1. **Sectors and businesses/divisions:** The page does not name any Siemens sectors or divisions (for example, business units by name). It highlights these focus areas instead:\n   - Industrial AI\n   - Factories (smart factories, efficiency)\n   - Cities (city livability, sustainable cities)\n   - Transport (sustainable transport solutions)\n   - Digital transformation, automation, and electrification\n   - Research & innovation, with \"Siemens company core technologies in all businesses\"\n\n2. **FY2025 Germany figures and founding year:**\n   - Germany employees: Not found in provided source. The only Germany headcount is \"1.7 million diverse individuals across Germany,\" which the page attributes collectively to the alliance with \"over 30 prominent German companies\" (WE Stand), not to Siemens alone.\n   - Germany customers: Not found in provided source.\n   - Germany revenue: Not found in provided source.\n   - Germany order intake: Not found in provided source.\n   - FY2025 figures: Not found in provided source.\n   - Founding year: The page states \"A strong history since 1847,\" describing a start \"from a workshop in a back courtyard in Berlin.\" The page does not explicitly say \"founded in 1847.\"\n\n3. **Global reach and sustainability metrics:**\n   - Countries: \"In over 200 countries\" (Empowered regional teams), with regional headquarters, innovation hubs, and manufacturing facilities across Europe, Americas, Asia-Pacific, and Middle East & Africa.\n   - CO₂e avoided: 972 million tons of CO₂e avoided over the lifetime of technologies sold since fiscal year 2023 (labeled \"Customer avoided emissions\").\n   - % of business: 56.3% of revenue is EU taxonomy aligned.\n   - Other reported metrics: 80% toward zero waste to landfill (less waste sent to landfill); 77% of environmentally relevant sites have a biodiversity conservation program; 1.68M people reached through external learning offerings since fiscal year 2024."
+      },
+      "skill": {
+        "strategy": "markdown_negotiated",
+        "format_used": "markdown_negotiated",
+        "wire_bytes": 8542227,
+        "decoded_bytes": 8822990,
+        "http_requests": 5,
+        "pages_fetched": 4,
+        "network_ms": 23084.4,
+        "extraction_ms": 180.31,
+        "optimization_ms": 38.71,
+        "pipeline_ms": 25429.86,
+        "llm_ms": 9979.72,
+        "total_ms": 35409.58,
+        "payload_tokens_tiktoken": 3397,
+        "api_prompt_tokens": 7500,
+        "api_completion_tokens": 1207,
+        "api_cost_usd": 0.0021033000000000002,
+        "payload_cost_est_usd": 0.009432,
+        "completeness_ratio": 1.0,
+        "followups_tried": [
+          "https://www.siemens.com/en-us/products/industrial-sustainability-services/circular-repair-services/"
+        ],
+        "warnings": [],
+        "score": {
+          "total_facts": 7,
+          "facts_found": 5,
+          "facts_missing": 2,
+          "found_ids": [
+            "sectors",
+            "divisions",
+            "founded",
+            "employees",
+            "revenue"
+          ],
+          "missing_ids": [
+            "countries",
+            "co2_avoided"
+          ],
+          "accuracy_pct": 71.4,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Core sectors and businesses/divisions**\n- **Sectors:** The page says Siemens technology helps customers transform \"industry, infrastructure, and transportation\" (Document Metadata Summary).\n- **Businesses named:** Siemens Digital Industries, Siemens Mobility, and Siemens Healthineers, described as three of the company's four industrial businesses with headquarters in Germany. The fourth industrial business is not named in the source.\n- **Other:** The page says Siemens core technologies are used \"in all businesses\" but does not list them.\n\nSource: https://www.siemens.com/global/en/company/about.html\n\n**2. FY2025 Germany figures and founding year**\n- **Employees:** approximately 86,000\n- **Customers:** over 50,000\n- **Revenue (FY2025):** €11.6 billion\n- **Order intake (FY2025):** €11.4 billion\n- **Founding year:** 1847 (heading \"A strong history since 1847\"). The page also refers to \"a workshop in a back courtyard in Berlin.\"\n\nNote: the pre-extracted research notes flag €11.4 and €11.6 as conflicting values. The page text assigns €11.6 billion to revenue and €11.4 billion to order intake, so I have reported them that way.\n\nSource: https://www.siemens.com/global/en/company/about.html\n\n**3. Global reach and sustainability metrics**\n- **Number of countries:** Not found in provided source.\n- **CO₂e avoided:** 694 million metric tons of CO₂e, avoided by customers cumulatively as of 2025.\n- **% of business related to sustainability:** Not found in provided source.\n\nSource: https://www.siemens.com/global/en/company/about.html"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": -52911.21,
+        "decoded_bytes_saving_pct": -7793.24,
+        "payload_tokens_saving_pct": -98.08,
+        "api_prompt_tokens_saving_pct": -51.61,
+        "time_saving_pct": -207.99,
+        "accuracy_delta_pp": 42.8
+      }
+    },
+    {
+      "id": "06_catalog_apple_mba",
+      "sector": "Ürün katalogları",
+      "site_name": "Apple Official Catalog (MacBook Air Tech Specs)",
+      "url": "https://www.apple.com/macbook-air/specs/",
+      "questions": [
+        "What chip, CPU/GPU core counts, Neural Engine cores, and memory bandwidth are listed for the base MacBook Air?",
+        "What are the display size, native resolution, and peak brightness (nits) for the 13.6-inch model?",
+        "What are the unified memory options, SSD storage options, battery life hours, and charging/Thunderbolt ports?"
+      ],
+      "normal": {
+        "wire_bytes": 52175,
+        "decoded_bytes": 324382,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 640.45,
+        "extraction_ms": 464.24,
+        "llm_ms": 12053.73,
+        "total_ms": 13158.42,
+        "raw_tokens_estimated": 111213,
+        "payload_tokens_tiktoken": 8262,
+        "api_prompt_tokens": 15539,
+        "api_completion_tokens": 1913,
+        "api_cost_usd": 0.00111207,
+        "payload_cost_est_usd": 0.017827,
+        "truncated": false,
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "chip",
+            "cpu_gpu",
+            "bandwidth",
+            "display",
+            "memory",
+            "storage",
+            "battery",
+            "ports"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**Source:** https://www.apple.com/macbook-air/specs/\n\n## 1. Base MacBook Air chip (Model 1, 13-inch)\n\n- **Chip:** Apple M5 chip\n- **CPU:** 10-core CPU with 4 super cores and 6 efficiency cores\n- **GPU:** 8-core GPU (configurable to 10-core GPU)\n- **Neural Engine:** 16-core Neural Engine\n- **Memory bandwidth:** 153GB/s\n- **Neural Accelerators:** listed, but no count given (Not found in provided source)\n\n## 2. 13.6-inch model display\n\n- **Size:** 13.6-inch (diagonal) LED-backlit display with IPS technology\n- **Native resolution:** 2560-by-1664 at 224 pixels per inch\n- **Peak brightness:** 500 nits\n\n## 3. Memory, storage, battery, and ports\n\n**Unified memory:**\n- Model 1: 16GB unified memory, configurable to 24GB or 32GB\n- Model 2: 16GB unified memory, configurable to 24GB or 32GB\n- Model 3: 24GB unified memory, configurable to 32GB\n\n**SSD storage:**\n- Model 1: 512GB SSD, configurable to 1TB, 2TB, or 4TB\n- Model 2: 1TB SSD, configurable to 2TB or 4TB\n- Model 3: 1TB SSD, configurable to 2TB or 4TB\n\n**Battery life:**\n- Up to 18 hours video streaming\n- Up to 15 hours wireless web\n- These figures come from Apple's testing with preproduction systems. Apple notes that battery life varies by use and configuration.\n\n**Charging and Thunderbolt ports (13-inch):**\n- MagSafe 3 charging port\n- 3.5 mm headphone jack\n- Two Thunderbolt 4 (USB-C) ports supporting charging, DisplayPort, Thunderbolt 4 (up to 40Gb/s), and USB 4 (up to 40Gb/s)\n- Included power: 40W Dynamic Power Adapter with 60W Max\n- Fast-charge capable with a 70W or higher USB PD power source"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 52175,
+        "decoded_bytes": 324382,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 97.83,
+        "extraction_ms": 414.21,
+        "optimization_ms": 14.49,
+        "pipeline_ms": 563.54,
+        "llm_ms": 10181.74,
+        "total_ms": 10745.28,
+        "payload_tokens_tiktoken": 2891,
+        "api_prompt_tokens": 6920,
+        "api_completion_tokens": 1732,
+        "api_cost_usd": 0.0022498,
+        "payload_cost_est_usd": 0.011551,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "chip",
+            "cpu_gpu",
+            "bandwidth",
+            "display",
+            "memory",
+            "storage",
+            "battery",
+            "ports"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Base MacBook Air chip and specs**\n- **Chip:** Apple M5\n- **CPU:** 10-core (4 super cores and 6 efficiency cores)\n- **GPU:** 8-core, with the option to configure \"M5 with 10-core CPU and 10-core GPU\"\n- **Neural Engine:** 16-core\n- **Memory bandwidth:** 153GB/s\n- **Source:** https://www.apple.com/macbook-air/specs/\n\n**2. 13.6-inch model display**\n- **Size:** 13.6-inch (diagonal) LED-backlit display with IPS technology\n- **Native resolution:** 2560-by-1664 at 224 pixels per inch\n- **Peak brightness:** 500 nits\n- **Source:** https://www.apple.com/macbook-air/specs/\n\n**3. Memory, storage, battery, and ports**\n- **Unified memory:** 16GB base, configurable to 24GB or 32GB. Another 16GB entry has the same options. A 24GB entry is configurable to 32GB. The source does not explicitly map each memory option to a specific chip configuration.\n- **SSD storage:** 512GB base, configurable to 1TB, 2TB, or 4TB. A 1TB entry is configurable to 2TB or 4TB.\n- **Battery life:** Up to 18 hours video streaming and up to 15 hours wireless web. The built-in battery is 53.8-watt-hour lithium-polymer.\n- **Charging:** 40W Dynamic Power Adapter with 60W Max, USB-C to MagSafe 3 Cable (2 m), and fast-charge capable with a 70W or higher USB PD power source. The source also lists a MagSafe 3 charging port.\n- **Ports:** MagSafe 3 charging port, 3.5 mm headphone jack, and two Thunderbolt 4 (USB-C) ports. The Thunderbolt 4 ports support up to 40Gb/s for Thunderbolt 4 and USB 4.\n- **Source:** https://www.apple.com/macbook-air/specs/"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 0.0,
+        "decoded_bytes_saving_pct": 0.0,
+        "payload_tokens_saving_pct": 65.01,
+        "api_prompt_tokens_saving_pct": 55.47,
+        "time_saving_pct": 18.34,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "07_docs_cloudflare_workers",
+      "sector": "Teknik dokümantasyon",
+      "site_name": "Cloudflare Workers Official Docs (Platform Limits)",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "questions": [
+        "What are the daily request limit, CPU time limit, and subrequest limit for Workers Free vs Workers Paid?",
+        "What are the memory limit, Worker size limit, and startup time limit?",
+        "What are the URL size limit, request/response header size limits, and Cron Triggers per account (Free vs Paid)?"
+      ],
+      "normal": {
+        "wire_bytes": 40270,
+        "decoded_bytes": 258771,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 314.69,
+        "extraction_ms": 478.64,
+        "llm_ms": 7338.46,
+        "total_ms": 8131.79,
+        "raw_tokens_estimated": 88369,
+        "payload_tokens_tiktoken": 14801,
+        "api_prompt_tokens": 27200,
+        "api_completion_tokens": 1010,
+        "api_cost_usd": 0.00077718,
+        "payload_cost_est_usd": 0.019851,
+        "truncated": false,
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "requests",
+            "cpu",
+            "memory",
+            "subrequests",
+            "worker_size",
+            "startup",
+            "url_hdr",
+            "cron"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Daily requests, CPU time, and subrequests**\n\n| Limit | Workers Free | Workers Paid |\n|---|---|---|\n| Daily requests | 100,000/day (resets at midnight UTC) | No limit |\n| CPU time | 10 ms (per HTTP request) | 5 min maximum (default 30 seconds) |\n| Subrequests | 50/request | 10,000/request (up to 10M) |\n\nSource: https://developers.cloudflare.com/workers/platform/limits/\n\n**2. Memory, Worker size, and startup time**\n\n| Limit | Workers Free | Workers Paid |\n|---|---|---|\n| Memory | 128 MB per isolate | 128 MB per isolate |\n| Worker size | 64 MiB (uncompressed) | 64 MiB (uncompressed) |\n| Startup time | 1 second | 1 second |\n\nSource: https://developers.cloudflare.com/workers/platform/limits/\n\n**3. URL size, header sizes, and Cron Triggers**\n\n| Limit | Workers Free | Workers Paid |\n|---|---|---|\n| URL size | 16 KB | 16 KB (not plan-specific) |\n| Request header size | 128 KB (total) | 128 KB (total) (not plan-specific) |\n| Response header size | 128 KB (total) | 128 KB (total) (not plan-specific) |\n| Cron Triggers per account | 5 | 1,000 |\n\nSource: https://developers.cloudflare.com/workers/platform/limits/"
+      },
+      "skill": {
+        "strategy": "markdown_negotiated",
+        "format_used": "markdown_negotiated",
+        "wire_bytes": 9023,
+        "decoded_bytes": 28849,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 138.94,
+        "extraction_ms": 43.2,
+        "optimization_ms": 44.21,
+        "pipeline_ms": 257.0,
+        "llm_ms": 7799.4,
+        "total_ms": 8056.4,
+        "payload_tokens_tiktoken": 3046,
+        "api_prompt_tokens": 7219,
+        "api_completion_tokens": 1038,
+        "api_cost_usd": 0.0019626,
+        "payload_cost_est_usd": 0.008236,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "requests",
+            "cpu",
+            "memory",
+            "subrequests",
+            "worker_size",
+            "startup",
+            "url_hdr",
+            "cron"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Daily requests, CPU time, and subrequests**\n\nSource: https://developers.cloudflare.com/workers/platform/limits/\n\n| Limit | Workers Free | Workers Paid |\n| --- | --- | --- |\n| Daily requests | 100,000/day | No limit |\n| CPU time | 10 ms per HTTP request | 5 min per HTTP request (default: 30 seconds) |\n| Subrequests | 50 per invocation/request | 10,000 per invocation/request (up to 10M) |\n\n**2. Memory, Worker size, and startup time**\n\nSource: https://developers.cloudflare.com/workers/platform/limits/\n\n| Limit | Workers Free | Workers Paid |\n| --- | --- | --- |\n| Memory | 128 MB | 128 MB |\n| Worker size | 64 MiB | 64 MiB |\n| Worker startup time | 1 second | 1 second |\n\n**3. URL size, header size, and Cron Triggers**\n\nSource: https://developers.cloudflare.com/workers/platform/limits/\n\n| Limit | Workers Free | Workers Paid |\n| --- | --- | --- |\n| URL size | 16 KB | 16 KB |\n| Request header size | 128 KB (total) | 128 KB (total) |\n| Response header size | 128 KB (total) | 128 KB (total) |\n| Cron Triggers per account | 5 | 1,000 |\n\nThe source lists the URL and header limits once under \"Request and response limits,\" which applies to all plans. The table above shows the same value for both plans."
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 77.59,
+        "decoded_bytes_saving_pct": 88.85,
+        "payload_tokens_saving_pct": 79.42,
+        "api_prompt_tokens_saving_pct": 73.46,
+        "time_saving_pct": 0.93,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "08_education_mit_ocw",
+      "sector": "Eğitim",
+      "site_name": "MIT OpenCourseWare (6.0001 Intro to CS & Python)",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "questions": [
+        "Who are the instructors of MIT 6.0001?",
+        "What department, academic level, and term (as taught in) is the course offered under?",
+        "What programming language version is used and what learning resource types are provided?"
+      ],
+      "normal": {
+        "wire_bytes": 10218,
+        "decoded_bytes": 72812,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 105.19,
+        "extraction_ms": 138.73,
+        "llm_ms": 5794.03,
+        "total_ms": 6037.95,
+        "raw_tokens_estimated": 20836,
+        "payload_tokens_tiktoken": 3429,
+        "api_prompt_tokens": 7576,
+        "api_completion_tokens": 532,
+        "api_cost_usd": 0.00034194,
+        "payload_cost_est_usd": 0.006089,
+        "truncated": false,
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "ana_bell",
+            "grimson",
+            "guttag",
+            "dept",
+            "level",
+            "term",
+            "python",
+            "resources"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**Source URL (all answers):** https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n1. **Instructors:** Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.\n\n2. **Department:** Electrical Engineering and Computer Science.\n   **Level:** Undergraduate.\n   **As Taught In:** Fall 2016.\n\n3. **Programming language version:** Python 3.5.\n   **Learning resource types:** Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples."
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 10218,
+        "decoded_bytes": 72812,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 72.67,
+        "extraction_ms": 375.4,
+        "optimization_ms": 2.52,
+        "pipeline_ms": 472.54,
+        "llm_ms": 6305.34,
+        "total_ms": 6777.88,
+        "payload_tokens_tiktoken": 1065,
+        "api_prompt_tokens": 3841,
+        "api_completion_tokens": 624,
+        "api_cost_usd": 0.00108,
+        "payload_cost_est_usd": 0.004185,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 8,
+          "facts_found": 8,
+          "facts_missing": 0,
+          "found_ids": [
+            "ana_bell",
+            "grimson",
+            "guttag",
+            "dept",
+            "level",
+            "term",
+            "python",
+            "resources"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Instructors:** Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.\nSource: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n**2. Department, level, and term:**\n- Department: Electrical Engineering and Computer Science\n- Level: Undergraduate\n- As Taught In: Fall 2016\n\nSource: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n**3. Programming language version and learning resource types:**\n- Language version: Python 3.5 (\"The class uses the Python 3.5 programming language.\")\n- Learning resource types: Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples\n\nSource: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 0.0,
+        "decoded_bytes_saving_pct": 0.0,
+        "payload_tokens_saving_pct": 68.94,
+        "api_prompt_tokens_saving_pct": 49.3,
+        "time_saving_pct": -12.25,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "09_service_digitalocean",
+      "sector": "Hizmet sektörü",
+      "site_name": "DigitalOcean Official Cloud Service (Droplets Pricing)",
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "questions": [
+        "What is the lowest starting monthly price for Bundled Droplet plans and starting hourly price for General Purpose Dedicated CPU?",
+        "What billing granularity change takes effect on January 1, 2026 (including minimum charge)?",
+        "What maximum scale (vCPUs, RAM, network bandwidth) is supported in one Droplet?"
+      ],
+      "normal": {
+        "wire_bytes": 59992,
+        "decoded_bytes": 567065,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 174.3,
+        "extraction_ms": 426.41,
+        "llm_ms": 7879.76,
+        "total_ms": 8480.47,
+        "raw_tokens_estimated": 187660,
+        "payload_tokens_tiktoken": 10356,
+        "api_prompt_tokens": 18755,
+        "api_completion_tokens": 1045,
+        "api_cost_usd": 0.00071023,
+        "payload_cost_est_usd": 0.015581,
+        "truncated": false,
+        "score": {
+          "total_facts": 6,
+          "facts_found": 5,
+          "facts_missing": 1,
+          "found_ids": [
+            "start_mo",
+            "start_hr",
+            "per_sec",
+            "min_charge",
+            "network"
+          ],
+          "missing_ids": [
+            "max_scale"
+          ],
+          "accuracy_pct": 83.3,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Lowest starting prices**\n- **Bundled Droplet plans:** $4.00/mo, for the Basic plan with 512 MiB memory, 1 vCPU, 500 GiB transfer, and 10 GiB SSD ($0.00595/hr). The FAQ also says \"Bundled Plans start from as low as $4 per month.\"\n- **General Purpose Dedicated CPU (v5):** Starting at $0.09/hour, shown on the \"High-traffic web apps & APIs\" card.\n- Source: https://www.digitalocean.com/pricing/droplets\n\n**2. Billing granularity change effective January 1, 2026**\n- Droplets move to per-second billing with a minimum charge of 60 seconds or $0.01, whichever is higher.\n- Source: https://www.digitalocean.com/pricing/droplets\n\n**3. Maximum scale in one Droplet**\n- The source states \"Scale up to 64 vCPUs and 512GB RAM in one Droplet.\"\n- Network: \"Core count and network scale together, up to 50 Gbps.\"\n- Separately, the Premium variants of CPU-Optimized and General Purpose Droplets provide \"up to 10Gbps outbound network speeds.\"\n- Source: https://www.digitalocean.com/pricing/droplets"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "html",
+        "wire_bytes": 59992,
+        "decoded_bytes": 567065,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 111.2,
+        "extraction_ms": 412.42,
+        "optimization_ms": 24.1,
+        "pipeline_ms": 587.08,
+        "llm_ms": 7230.46,
+        "total_ms": 7817.54,
+        "payload_tokens_tiktoken": 3220,
+        "api_prompt_tokens": 7301,
+        "api_completion_tokens": 725,
+        "api_cost_usd": 0.0018225,
+        "payload_cost_est_usd": 0.006845,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 6,
+          "facts_found": 5,
+          "facts_missing": 1,
+          "found_ids": [
+            "start_mo",
+            "start_hr",
+            "per_sec",
+            "min_charge",
+            "network"
+          ],
+          "missing_ids": [
+            "max_scale"
+          ],
+          "accuracy_pct": 83.3,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Starting prices**\n- **Bundled Droplet plans:** Start from as low as **$4 per month**. Source: https://www.digitalocean.com/pricing/droplets\n- **General Purpose Dedicated CPU:** Starting at **$0.09/hour**. Source: https://www.digitalocean.com/pricing/droplets\n\n**2. Billing change effective January 1, 2026**\nDigitalOcean moves Droplets to **per-second billing**, with a **minimum charge of 60 seconds or $0.01, whichever is higher**. Source: https://www.digitalocean.com/pricing/droplets\n\n**3. Maximum scale in one Droplet**\n- **vCPUs:** Up to **64 vCPUs**\n- **RAM:** Up to **512GB**\n- **Network bandwidth:** Up to **50 Gbps** (the source says core count and network scale together)\n\nSource: https://www.digitalocean.com/pricing/droplets"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 0.0,
+        "decoded_bytes_saving_pct": 0.0,
+        "payload_tokens_saving_pct": 68.91,
+        "api_prompt_tokens_saving_pct": 61.07,
+        "time_saving_pct": 7.82,
+        "accuracy_delta_pp": 0.0
+      }
+    },
+    {
+      "id": "10_pdf_arxiv_react",
+      "sector": "PDF ve doküman ağırlıklı",
+      "site_name": "arXiv Academic PDF (ReAct Paper — 33 Pages)",
+      "url": "https://arxiv.org/pdf/2210.03629",
+      "questions": [
+        "Who are the authors and institutions of the ReAct paper, and at which conference was it published?",
+        "What is the core idea of ReAct and what external tool/API does it use on HotpotQA and FEVER?",
+        "What absolute success-rate improvements over imitation/RL baselines are reported on ALFWorld and WebShop?"
+      ],
+      "normal": {
+        "wire_bytes": 633805,
+        "decoded_bytes": 633805,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 157.85,
+        "extraction_ms": 1474.52,
+        "llm_ms": 10652.56,
+        "total_ms": 12284.93,
+        "raw_tokens_estimated": 33638,
+        "payload_tokens_tiktoken": 33747,
+        "api_prompt_tokens": 51074,
+        "api_completion_tokens": 1666,
+        "api_cost_usd": 0.00134392,
+        "payload_cost_est_usd": 0.042077,
+        "truncated": false,
+        "score": {
+          "total_facts": 7,
+          "facts_found": 7,
+          "facts_missing": 0,
+          "found_ids": [
+            "first_author",
+            "coauthor",
+            "venue",
+            "method",
+            "wiki_api",
+            "alfworld",
+            "webshop"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Authors, institutions, and venue**\n- **Authors:** Shunyu Yao (Princeton University; work done during a Google internship), Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, and Yuan Cao (Google Research, Brain team), and Karthik Narasimhan (Princeton University).\n- **Venue:** Published as a conference paper at **ICLR 2023**.\n- **Source:** https://arxiv.org/pdf/2210.03629\n\n**2. Core idea and external tool**\n- **Core idea:** ReAct augments the agent's action space to Â = A ∪ L, where L is the space of language. Thoughts (reasoning traces) are interleaved with task actions. Thoughts update the context to help the model induce, track, and update action plans, and handle exceptions. Actions let the model gather information from external sources.\n- **External tool (HotpotQA and FEVER):** A simple **Wikipedia API** with three actions:\n  - `search[entity]`: returns the first 5 sentences of the entity's page if it exists, or else suggests top-5 similar entities.\n  - `lookup[string]`: returns the next sentence containing the string, simulating Ctrl+F.\n  - `finish[answer]`: ends the task with an answer.\n- **Source:** https://arxiv.org/pdf/2210.03629\n\n**3. Absolute success-rate improvements**\n- **ALFWorld:** ReAct outperforms imitation and RL methods by an **absolute success rate of 34%**. This matches Table 3, where the best ReAct trial reaches 71% versus 37% for the best BUTLER trial. The baseline is BUTLER, an imitation learning agent trained on 10^5 expert trajectories per task type.\n- **WebShop:** The paper reports an **absolute improvement of 10%** in success rate over the previous best. Table 4 gives ReAct SR = 40.0 versus IL = 29.1 and IL+RL = 28.7. The computed gaps are 10.9 points (vs. IL) and 11.3 points (vs. IL+RL). The paper's stated figure is 10%.\n- **Source:** https://arxiv.org/pdf/2210.03629"
+      },
+      "skill": {
+        "strategy": "adaptive_negotiate",
+        "format_used": "pdf",
+        "wire_bytes": 633805,
+        "decoded_bytes": 633805,
+        "http_requests": 1,
+        "pages_fetched": 1,
+        "network_ms": 955.46,
+        "extraction_ms": 1150.15,
+        "optimization_ms": 65.17,
+        "pipeline_ms": 2217.71,
+        "llm_ms": 8758.02,
+        "total_ms": 10975.73,
+        "payload_tokens_tiktoken": 2678,
+        "api_prompt_tokens": 6252,
+        "api_completion_tokens": 1329,
+        "api_cost_usd": 0.0019147000000000003,
+        "payload_cost_est_usd": 0.009323,
+        "completeness_ratio": 1.0,
+        "followups_tried": [],
+        "warnings": [],
+        "score": {
+          "total_facts": 7,
+          "facts_found": 7,
+          "facts_missing": 0,
+          "found_ids": [
+            "first_author",
+            "coauthor",
+            "venue",
+            "method",
+            "wiki_api",
+            "alfworld",
+            "webshop"
+          ],
+          "missing_ids": [],
+          "accuracy_pct": 100.0,
+          "source_accuracy_pct": 100.0,
+          "exact_url_cited": true
+        },
+        "answer": "**1. Authors, institutions, and venue**\n- **Authors:** Shunyu Yao (work done during a Google internship), Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.\n- **Institutions:** Princeton University (Department of Computer Science: Yao and Narasimhan) and Google Research, Brain team (Zhao, Yu, Du, Shafran, Cao).\n- **Venue:** Published as a conference paper at ICLR 2023.\n- **Source:** https://arxiv.org/pdf/2210.03629 (PDF pages 1 and 3)\n\n**2. Core idea and external tool**\n- **Core idea:** The agent's action space is augmented to Â = A ∪ L, where L is the space of language. A language \"thought\" (reasoning trace) does not affect the external environment and produces no observation. It instead composes useful information by reasoning over the current context and updates the context to support later reasoning or acting. The paper prompts a frozen PaLM-540B with few-shot in-context examples to generate both task actions and free-form thoughts, interleaving them.\n- **External tool on HotpotQA and FEVER:** A Wikipedia API that the model interacts with. The abstract describes it as \"a simple Wikipedia API.\"\n- **Source:** https://arxiv.org/pdf/2210.03629 (PDF pages 1, 3)\n\n**3. Absolute success-rate improvements on ALFWorld and WebShop**\n- **ALFWorld:** Absolute success-rate improvement of **34%** over imitation and reinforcement learning methods.\n- **WebShop:** Absolute success-rate improvement of **10%** over imitation and reinforcement learning methods.\n- The paper notes these gains come from one- or two-shot ReAct prompting, compared with baselines trained on 10³ to 10⁵ task instances.\n- The provided excerpt does not give a per-baseline breakdown of these figures, so a more granular comparison is **Not found in provided source**.\n- **Source:** https://arxiv.org/pdf/2210.03629 (PDF pages 1, 3)"
+      },
+      "deltas": {
+        "wire_bytes_saving_pct": 0.0,
+        "decoded_bytes_saving_pct": 0.0,
+        "payload_tokens_saving_pct": 92.06,
+        "api_prompt_tokens_saving_pct": 87.76,
+        "time_saving_pct": 10.66,
+        "accuracy_delta_pp": 0.0
+      }
+    }
+  ]
+}

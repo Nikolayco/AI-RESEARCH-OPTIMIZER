@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Automotive Specifications (Renault Clio)",
+    "url": "https://www.renault.co.uk/cars/clio/specifications.html",
+    "query": "What are the engine options, transmission, fuel consumption, and boot capacity of the Renault Clio?",
+    "facets": ["engine", "transmission", "fuel_consumption", "trunk_volume"]
+  },
+  {
+    "name": "E-Commerce Product via Shopify JSON Shortcut (Bambu Lab A1 mini)",
+    "url": "https://us.store.bambulab.com/products/a1-mini",
+    "query": "What is the price, build volume and technical specs, and warranty/shipping information for Bambu Lab A1 mini?",
+    "facets": ["price", "specifications", "warranty_shipping"]
+  },
+  {
+    "name": "Cloudflare Markdown for Agents (Native text/markdown)",
+    "url": "https://blog.cloudflare.com/markdown-for-agents/",
+    "query": "How does Markdown for Agents work, what Accept header triggers it, what response headers are returned, and what token reduction is reported?",
+    "facets": ["specifications"]
+  },
+  {
+    "name": "Corporate Overview via Native Markdown (Siemens)",
+    "url": "https://www.siemens.com/global/en/company/about.html",
+    "query": "What business areas and services does Siemens offer, what are its key company figures, and how can someone contact Siemens?",
+    "facets": ["services", "contact"]
+  },
+  {
+    "name": "Technical Documentation Limits (Cloudflare Workers)",
+    "url": "https://developers.cloudflare.com/workers/platform/limits/",
+    "query": "What are the CPU time limits, memory limit, and script size limits for Cloudflare Workers on Free vs Paid plans?",
+    "facets": ["limits", "specifications"]
+  },
+  {
+    "name": "Academic PDF Paper (arXiv ReAct)",
+    "url": "https://arxiv.org/pdf/2210.03629",
+    "query": "Who are the authors of the ReAct paper, what is the core method combining reasoning and acting, and what benchmarks (HotpotQA, Fever, ALFWorld, WebShop) are evaluated?",
+    "facets": ["author", "method", "benchmark"]
+  }
+]

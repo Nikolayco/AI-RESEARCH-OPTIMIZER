@@ -1,0 +1,38 @@
+[project]
+name = "ai-research-optimizer"
+version = "0.1.0"
+description = "Universal low-cost web research skill and optimization engine for AI agents (Google Antigravity, OpenAI Codex, Anthropic Claude Code)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "httpx[brotli,http2]>=0.27.0",
+    "lxml>=5.0.0",
+    "markdownify>=0.13.0",
+    "matplotlib>=3.8.0",
+    "pypdf>=5.0.0",
+    "pyyaml>=6.0.0",
+    "tiktoken>=0.7.0",
+    "trafilatura>=2.0.0",
+]
+
+[project.scripts]
+aro = "aro.cli:main"
+ai-research-optimizer = "aro.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "aro"
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

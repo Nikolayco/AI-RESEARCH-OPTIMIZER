@@ -1,0 +1,17 @@
+{
+  "claude_code": {
+    "exit_code": 0,
+    "recognized": true,
+    "response": "YES — ai-research-optimizer"
+  },
+  "codex": {
+    "exit_code": 0,
+    "recognized": true,
+    "response": "YES — ai-research-optimizer"
+  },
+  "antigravity": {
+    "exit_code": 0,
+    "recognized": true,
+    "response": "YES\n\nPath: [/tmp/aro_live_copy_39frlzf1/.agents/skills/ai-research-optimizer/SKILL.md](file:///tmp/aro_live_copy_39frlzf1/.agents/skills/ai-research-optimizer/SKILL.md)\n"
+  }
+}

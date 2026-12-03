@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Research Optimizer"
+  short_description: "Low-cost, high-accuracy web research with Markdown negotiation, smart caching, and verified extraction"
+  default_prompt: "Use $ai-research-optimizer to research this website with minimal tokens and bytes while verifying all requested facts and sources."
