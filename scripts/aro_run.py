@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Portable skill runner for AI Research Optimizer.
 
-Automatically delegates to the project's uv environment or local .venv so agents
-across Antigravity, Codex, and Claude Code can run `python3 scripts/aro_run.py ...`
-without manual virtualenv activation.
+Automatically delegates to the project's .venv (or uv) with a sanitized environment
+so polluted PYTHONPATH / PYTHONHOME values from other Python versions or virtualenvs
+never break C-extensions (such as lxml) when invoked by AI agents.
 """
 
 from __future__ import annotations
@@ -31,25 +31,60 @@ def _find_venv_python() -> Path | None:
     return None
 
 
+def _sanitize_sys_path() -> None:
+    """Drop foreign site-packages injected by a polluted PYTHONPATH."""
+    own_prefix = str(Path(sys.prefix).resolve())
+    cleaned: list[str] = []
+    for entry in sys.path:
+        if not entry:
+            cleaned.append(entry)
+            continue
+        norm = str(Path(entry).resolve()) if Path(entry).exists() else entry
+        is_foreign_site = ("site-packages" in norm or "dist-packages" in norm) and not norm.startswith(own_prefix)
+        if not is_foreign_site:
+            cleaned.append(entry)
+    sys.path[:] = cleaned
+    os.environ.pop("PYTHONPATH", None)
+
+
+def _clean_subprocess_env(project_root: Path) -> dict[str, str]:
+    """Build a clean environment free of foreign PYTHONPATH/PYTHONHOME pollution."""
+    env = dict(os.environ)
+    env.pop("PYTHONHOME", None)
+    env["PYTHONPATH"] = str(project_root)
+    return env
+
+
 def main() -> int:
-    # If already running inside the project venv (or aro + deps are importable), run directly
+    venv_py = _find_venv_python()
+    current_py = Path(sys.executable).resolve()
+
+    # Prefer the dedicated project .venv directly (and isolate from any polluted PYTHONPATH)
+    if venv_py:
+        venv_resolved = venv_py.resolve()
+        has_polluted_env = bool(os.environ.get("PYTHONPATH") or os.environ.get("PYTHONHOME"))
+        if current_py != venv_resolved or has_polluted_env:
+            env = _clean_subprocess_env(ROOT)
+            # Strip -E? No, keep PATH/HOME/SSL certs, just sanitize PYTHONPATH/PYTHONHOME cleanly
+            return subprocess.call([str(venv_py), "-m", "aro.cli", *sys.argv[1:]], env=env)
+
+    # Already running cleanly inside the right interpreter: still guard sys.path
+    _sanitize_sys_path()
     try:
-        sys.path.insert(0, str(ROOT))
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
         from aro.cli import main as cli_main  # noqa: PLC0415
 
         return cli_main(sys.argv[1:])
     except ImportError:
         pass
 
-    venv_py = _find_venv_python()
-    if venv_py and Path(sys.executable).resolve() != venv_py.resolve():
-        env = dict(os.environ)
-        env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
-        return subprocess.call([str(venv_py), "-m", "aro.cli", *sys.argv[1:]], env=env)
-
     uv_bin = shutil.which("uv")
     if uv_bin:
-        return subprocess.call([uv_bin, "run", "--project", str(ROOT), "aro", *sys.argv[1:]])
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        env.pop("PYTHONHOME", None)
+        return subprocess.call([uv_bin, "run", "--project", str(ROOT), "aro", *sys.argv[1:]], env=env)
 
     sys.stderr.write(
         "ERROR: AI Research Optimizer dependencies are not installed.\n"

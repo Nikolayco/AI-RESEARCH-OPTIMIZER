@@ -270,3 +270,30 @@ def test_telemetry_distinguishes_api_vs_estimate():
     t.attach_api_usage(prompt_tokens=1500, completion_tokens=200, model="claude-haiku-4-5", actual_cost_usd=0.0025)
     assert t.summary.token_usage.token_source == "api_usage"
     assert t.summary.token_usage.actual_cost_usd == 0.0025
+
+
+def test_runner_ignores_polluted_pythonpath(tmp_path: Path):
+    """Ensure scripts/aro_run.py isolates itself from foreign PYTHONPATH / broken C-extensions."""
+    import os
+    import subprocess
+    import sys
+
+    fake_site = tmp_path / "foreign_py314" / "site-packages"
+    (fake_site / "lxml").mkdir(parents=True)
+    # Plant a broken shadow lxml module that would crash if PYTHONPATH leaked through
+    (fake_site / "lxml" / "__init__.py").write_text("raise ImportError('polluted pythonpath shadow lxml')", encoding="utf-8")
+
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(fake_site)
+    runner = Path(__file__).resolve().parent.parent / "scripts" / "aro_run.py"
+    proc = subprocess.run(
+        [sys.executable, str(runner), "cache", "stats"],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert proc.returncode == 0, f"Runner failed under polluted PYTHONPATH: {proc.stderr}"
+    data = json.loads(proc.stdout)
+    assert "entries" in data
+

@@ -22,6 +22,7 @@ PLATFORM_TARGETS = {
     "claude-code": Path.home() / ".claude" / "skills" / SKILL_NAME,
     "codex": Path.home() / ".codex" / "skills" / SKILL_NAME,
     "opencode": Path.home() / ".config" / "opencode" / "skills" / SKILL_NAME,
+    "hermes": Path.home() / ".hermes" / "skills" / SKILL_NAME,
 }
 
 
@@ -67,7 +68,7 @@ def main() -> int:
     parser.add_argument(
         "--platforms",
         nargs="+",
-        choices=["antigravity", "claude-code", "codex", "opencode", "all"],
+        choices=["antigravity", "claude-code", "codex", "opencode", "hermes", "all"],
         default=["all"],
     )
     parser.add_argument("--mode", choices=["copy", "symlink"], default="copy")
@@ -83,6 +84,7 @@ def main() -> int:
                 "claude-code": args.workspace / ".claude" / "skills" / SKILL_NAME,
                 "codex": args.workspace / ".codex" / "skills" / SKILL_NAME,
                 "opencode": args.workspace / ".opencode" / "skills" / SKILL_NAME,
+                "hermes": args.workspace / ".hermes" / "skills" / SKILL_NAME,
             }
             target = base_map[p]
         else:
