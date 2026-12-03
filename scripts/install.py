@@ -21,6 +21,7 @@ PLATFORM_TARGETS = {
     "antigravity": Path.home() / ".agents" / "skills" / SKILL_NAME,
     "claude-code": Path.home() / ".claude" / "skills" / SKILL_NAME,
     "codex": Path.home() / ".codex" / "skills" / SKILL_NAME,
+    "opencode": Path.home() / ".config" / "opencode" / "skills" / SKILL_NAME,
 }
 
 
@@ -66,7 +67,7 @@ def main() -> int:
     parser.add_argument(
         "--platforms",
         nargs="+",
-        choices=["antigravity", "claude-code", "codex", "all"],
+        choices=["antigravity", "claude-code", "codex", "opencode", "all"],
         default=["all"],
     )
     parser.add_argument("--mode", choices=["copy", "symlink"], default="copy")
@@ -74,13 +75,14 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    selected = ["antigravity", "claude-code", "codex"] if "all" in args.platforms else args.platforms
+    selected = ["antigravity", "claude-code", "codex", "opencode"] if "all" in args.platforms else args.platforms
     for p in selected:
         if args.workspace:
             base_map = {
                 "antigravity": args.workspace / ".agents" / "skills" / SKILL_NAME,
                 "claude-code": args.workspace / ".claude" / "skills" / SKILL_NAME,
                 "codex": args.workspace / ".codex" / "skills" / SKILL_NAME,
+                "opencode": args.workspace / ".opencode" / "skills" / SKILL_NAME,
             }
             target = base_map[p]
         else:
