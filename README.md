@@ -68,12 +68,17 @@ uv run aro research "https://ocw.mit.edu/courses/6-0001-introduction-to-computer
 
 ## Supported Agent Platforms
 
+Because this project follows the open `SKILL.md` (`agentskills.io`) format, it can be installed on any compatible agent runtime:
+
 ```bash
-# Install for Antigravity, Claude Code, Codex, and OpenCode
+# Install for all supported platforms at once
 python3 scripts/install.py --platforms all
 
 # Or select specific platform(s)
-python3 scripts/install.py --platforms antigravity claude-code codex opencode
+python3 scripts/install.py --platforms antigravity claude-code codex opencode hermes openclaw
+
+# Or install to any custom SKILL.md directory
+python3 scripts/install.py --target /path/to/your-agent/skills/ai-research-optimizer
 
 # Verify setup
 python3 scripts/verify_platforms.py
@@ -85,6 +90,11 @@ python3 scripts/verify_platforms.py
 | Anthropic Claude Code | `~/.claude/skills/ai-research-optimizer/` |
 | OpenAI Codex | `~/.codex/skills/ai-research-optimizer/` |
 | OpenCode | `~/.config/opencode/skills/ai-research-optimizer/` |
+| Hermes | `~/.hermes/skills/ai-research-optimizer/` |
+| OpenClaw | `~/.openclaw/skills/ai-research-optimizer/` *(also discovers `~/.agents/skills/`)* |
+
+> **Note for OpenClaw:** After installing into `~/.openclaw/skills/`, run `openclaw gateway restart` if your gateway is already running.
+> **Note for Hermes:** Also works when cloned under `~/.hermes/plugins/ai-research-optimizer` and symlinked into `~/.hermes/skills/ai-research-optimizer`.
 
 ---
 

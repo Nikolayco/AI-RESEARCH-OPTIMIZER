@@ -70,6 +70,9 @@ def test_staged_workspace_install() -> dict:
             ("antigravity", ".agents/skills/ai-research-optimizer"),
             ("claude-code", ".claude/skills/ai-research-optimizer"),
             ("codex", ".codex/skills/ai-research-optimizer"),
+            ("opencode", ".opencode/skills/ai-research-optimizer"),
+            ("hermes", ".hermes/skills/ai-research-optimizer"),
+            ("openclaw", "skills/ai-research-optimizer"),
         ):
             skill_dir = ws / rel
             assert (skill_dir / "SKILL.md").exists(), f"Missing SKILL.md for {name}"

@@ -68,12 +68,17 @@ uv run aro research "https://ocw.mit.edu/courses/6-0001-introduction-to-computer
 
 ## Desteklenen Agent Platformları
 
+Açık `SKILL.md` (`agentskills.io`) standardına uyduğu için destekleyen tüm agent sistemlerine kurulabilir:
+
 ```bash
-# Antigravity, Claude Code, Codex ve OpenCode için kurulum
+# Desteklenen tüm platformlara kurulum
 python3 scripts/install.py --platforms all
 
-# Veya tek platform seçerek kurulum
-python3 scripts/install.py --platforms antigravity claude-code codex opencode
+# Veya belirli platform(lar) seçerek kurulum
+python3 scripts/install.py --platforms antigravity claude-code codex opencode hermes openclaw
+
+# Veya başka herhangi bir SKILL.md uyumlu dizine kurulum
+python3 scripts/install.py --target /agent/dizininiz/skills/ai-research-optimizer
 
 # Kurulum doğrulaması
 python3 scripts/verify_platforms.py
@@ -85,6 +90,11 @@ python3 scripts/verify_platforms.py
 | Anthropic Claude Code | `~/.claude/skills/ai-research-optimizer/` |
 | OpenAI Codex | `~/.codex/skills/ai-research-optimizer/` |
 | OpenCode | `~/.config/opencode/skills/ai-research-optimizer/` |
+| Hermes | `~/.hermes/skills/ai-research-optimizer/` |
+| OpenClaw | `~/.openclaw/skills/ai-research-optimizer/` *(`~/.agents/skills/` yolunu da tanır)* |
+
+> **OpenClaw notu:** `~/.openclaw/skills/` altına kurulum sonrası gateway açıksa `openclaw gateway restart` çalıştırın.
+> **Hermes notu:** Motor `~/.hermes/plugins/ai-research-optimizer` altında tutulup `~/.hermes/skills/ai-research-optimizer` yoluna sembolik link verilerek de kullanılabilir.
 
 ---
 

@@ -23,17 +23,20 @@ python3 scripts/aro_run.py cache stats
 
 ## 2. Install as an Agent Skill
 
-Install across **Google Antigravity**, **Anthropic Claude Code**, and **OpenAI Codex** in one command:
+Install across **Google Antigravity**, **Anthropic Claude Code**, **OpenAI Codex**, **OpenCode**, **Hermes**, and **OpenClaw** in one command:
 
 ```bash
-# Install globally (~/.agents/skills, ~/.claude/skills, ~/.codex/skills)
+# Install globally for all supported platforms
 python3 scripts/install.py --platforms all
+
+# Or install only for specific platform(s)
+python3 scripts/install.py --platforms antigravity claude-code codex opencode hermes openclaw
+
+# Or install into any custom SKILL.md-compatible directory
+python3 scripts/install.py --target /path/to/agent/skills/ai-research-optimizer
 
 # Or install into a specific project workspace
 python3 scripts/install.py --platforms all --workspace /path/to/project
-
-# Or copy files instead of symlinking (e.g., for Docker/CI portability)
-python3 scripts/install.py --platforms all --mode copy
 ```
 
 ## 3. Verify All Platforms

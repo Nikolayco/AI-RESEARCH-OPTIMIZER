@@ -22,6 +22,29 @@ AI Research Optimizer uses a **single open-standard `SKILL.md` core**, shared Py
   - `user-invocable: true` (enables manual `/ai-research-optimizer` invocation as well as automatic triggering).
 - **Installation**: `scripts/install.py --platforms claude-code` automatically deploys the Claude Code frontmatter variant as `SKILL.md` while sharing `scripts/`, `references/`, and `aro/`.
 
+## 4. OpenCode (`opencode`)
+
+- **Discovery paths**: `~/.config/opencode/skills/ai-research-optimizer/` or workspace `.opencode/skills/ai-research-optimizer/`.
+- **Format**: Uses the standard `SKILL.md` directly.
+
+## 5. Hermes
+
+- **Discovery paths**: `~/.hermes/skills/ai-research-optimizer/` (or cloned under `~/.hermes/plugins/ai-research-optimizer/` and symlinked into `~/.hermes/skills/ai-research-optimizer`).
+- **Environment isolation**: `scripts/aro_run.py` automatically strips foreign `PYTHONPATH`/`PYTHONHOME` entries so Hermes gateway/terminal sessions with another Python version never shadow `lxml` or other compiled dependencies.
+
+## 6. OpenClaw (`openclaw`)
+
+- **Discovery paths**: `~/.openclaw/skills/ai-research-optimizer/` (also discovers `~/.agents/skills/` and `<workspace>/skills/`).
+- **Reload**: Run `openclaw gateway restart` after local installation if the gateway is already running.
+
+## 7. Any Other `SKILL.md` (`agentskills.io`) Runtime
+
+Use `--target` to install directly into any custom skill folder:
+
+```bash
+python3 scripts/install.py --target /path/to/your-agent/skills/ai-research-optimizer
+```
+
 ## Architecture Principle: Minimal Adapter Surface
 
 | Layer | Shared Across All 3 Platforms? | Platform-Specific? |

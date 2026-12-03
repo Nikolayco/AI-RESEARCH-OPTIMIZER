@@ -2,9 +2,13 @@
 """Cross-platform installer for AI Research Optimizer Agent Skill.
 
 Supports:
-- Google Antigravity (.agents/skills/ai-research-optimizer)
-- Anthropic Claude Code (.claude/skills/ai-research-optimizer)
-- OpenAI Codex (.codex/skills/ai-research-optimizer)
+- Google Antigravity (~/.agents/skills/ai-research-optimizer)
+- Anthropic Claude Code (~/.claude/skills/ai-research-optimizer)
+- OpenAI Codex (~/.codex/skills/ai-research-optimizer)
+- OpenCode (~/.config/opencode/skills/ai-research-optimizer)
+- Hermes (~/.hermes/skills/ai-research-optimizer)
+- OpenClaw (~/.openclaw/skills/ai-research-optimizer)
+- Any custom SKILL.md-compatible agent via --target <dir>
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ PLATFORM_TARGETS = {
     "codex": Path.home() / ".codex" / "skills" / SKILL_NAME,
     "opencode": Path.home() / ".config" / "opencode" / "skills" / SKILL_NAME,
     "hermes": Path.home() / ".hermes" / "skills" / SKILL_NAME,
+    "openclaw": Path.home() / ".openclaw" / "skills" / SKILL_NAME,
 }
 
 
@@ -68,15 +73,25 @@ def main() -> int:
     parser.add_argument(
         "--platforms",
         nargs="+",
-        choices=["antigravity", "claude-code", "codex", "opencode", "hermes", "all"],
+        choices=["antigravity", "claude-code", "codex", "opencode", "hermes", "openclaw", "all"],
         default=["all"],
     )
     parser.add_argument("--mode", choices=["copy", "symlink"], default="copy")
     parser.add_argument("--workspace", type=Path, default=None, help="Install into a specific workspace instead of $HOME")
+    parser.add_argument("--target", type=Path, default=None, help="Install directly into any custom SKILL.md directory")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    selected = ["antigravity", "claude-code", "codex", "opencode"] if "all" in args.platforms else args.platforms
+    if args.target:
+        res = install_platform("custom", args.target, mode=args.mode, dry_run=args.dry_run)
+        print(f"[{res['status'].upper()}] {res['platform']} -> {res['target']} ({res['mode']})")
+        return 0
+
+    selected = (
+        ["antigravity", "claude-code", "codex", "opencode", "hermes", "openclaw"]
+        if "all" in args.platforms
+        else args.platforms
+    )
     for p in selected:
         if args.workspace:
             base_map = {
@@ -85,6 +100,7 @@ def main() -> int:
                 "codex": args.workspace / ".codex" / "skills" / SKILL_NAME,
                 "opencode": args.workspace / ".opencode" / "skills" / SKILL_NAME,
                 "hermes": args.workspace / ".hermes" / "skills" / SKILL_NAME,
+                "openclaw": args.workspace / "skills" / SKILL_NAME,
             }
             target = base_map[p]
         else:

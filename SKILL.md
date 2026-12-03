@@ -13,7 +13,7 @@ compatibility: Python 3.11+ with uv (or venv); requires outbound HTTP/HTTPS netw
 metadata:
   author: ai-research-optimizer
   version: "0.1.0"
-  platforms: "google-antigravity,openai-codex,anthropic-claude-code"
+  platforms: "google-antigravity,openai-codex,anthropic-claude-code,opencode,hermes,openclaw"
 ---
 
 # AI Research Optimizer
