@@ -212,17 +212,15 @@ Geliştirme ve test sırasında tespit edilen ve gerçek ölçümlerle kök nede
 
 ---
 
-## 14. Mevcut Projelerden Özgün Farkımız
+## 14. Yaklaşım Farkı ve Tasarım Odakları
 
-| Özellik | `mcp-server-fetch` | `Trafilatura` / `Crawl4AI` | `Firecrawl` / `Jina Reader` | `Tavily` / `Exa` | **AI Research Optimizer** |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Sıfır API anahtarı / Yerel çalışma | Evet | Evet | Hayır (Bulut API) | Hayır (Ücretli API) | **Evet** |
-| `Accept: text/markdown` + `llms.txt` + REST API keşfi | Hayır | Hayır | Kısmi | Hayır | **Evet** |
-| Sorgu/alan bazlı bağlam budama & token bütçesi | Hayır | Hayır | Hayır | Parçalı | **Evet (BM25 + Tablo/JSON-LD)** |
-| HTTP `304 Not Modified` + SHA-256 Bölüm Delta Cache | Hayır | Hayır | Kısmi | Hayır | **Evet + Gizlilik Koruması** |
-| Eksik alan tespiti & hedefli alt sayfa takibi | Hayır | Hayır | Hayır | Hayır | **Evet** |
-| Çelişki / Belirsizlik koruma + Kanıt alıntısı | Hayır | Hayır | Hayır | Hayır | **Evet** |
-| 3 Platformlu Agent Skill (Antigravity + Codex + Claude) | MCP | Kütüphane | Skill/MCP | MCP | **Evet (Canlı Doğrulanmış)** |
+Web araştırma ekosistemindeki araçlar farklı katmanlara odaklanır (doğrudan URL çekiciler, yerel HTML çıkarıcı kütüphaneler, tarayıcı tabanlı tarayıcılar veya arama odaklı servisler). **AI Research Optimizer**, bu araçların yerine geçmekten ziyade **yerel, protokol-farkında bir ön işleme ve bağlam optimizasyon katmanı** olarak şu yetenekleri tek bir `SKILL.md` paketinde birleştirir:
+
+- **İçerik pazarlığı ve hafif kaynak keşfi:** `Accept: text/markdown`, `llms.txt`, JSON-LD, RSS/Atom ve açık JSON uç noktalarını önceliklendirme.
+- **Sorgu ve alan odaklı bağlam paketleme:** Tüm sayfayı modele göndermek yerine BM25 + tablo/JSON-LD önceliğiyle belirli token bütçesinde toplama.
+- **HTTP-doğal önbellek:** SQLite üzerinde SHA-256, `ETag`/`Last-Modified` (`HTTP 304`) ve bölüm bazlı fark tespiti + gizlilik filtresi.
+- **Eksiksizlik kontrolü ve kanıt doğrulama:** Eksik alanlar için aynı alan adında sınırlı alt sayfa takibi, çelişki/belirsizlik koruma ve kaynak alıntısı.
+- **Çoklu agent platformu uyumluluğu:** Google Antigravity, Anthropic Claude Code, OpenAI Codex ve OpenCode için tek çekirdek ve minimal adaptörler.
 
 ---
 
