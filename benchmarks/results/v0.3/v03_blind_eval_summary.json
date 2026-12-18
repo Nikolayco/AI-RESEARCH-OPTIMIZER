@@ -1,0 +1,696 @@
+{
+  "timestamp_utc": "2026-12-18T21:48:48+00:00",
+  "seed": 2026,
+  "sites_evaluated": 10,
+  "layer1_rule_totals": {
+    "normal_parity_facts": 67,
+    "aro_facts": 74,
+    "total_facts": 75
+  },
+  "layer2_blind_pairwise_summary": {
+    "wins": {
+      "normal_parity": 2,
+      "aro": 1,
+      "tie": 7,
+      "error": 0
+    },
+    "normal_parity_completeness_avg": 1.9,
+    "aro_completeness_avg": 1.9,
+    "normal_parity_faithfulness_avg": 1.3,
+    "aro_faithfulness_avg": 1.4
+  },
+  "layer3_human_rubric_export": {
+    "rows_exported": 10,
+    "csv_path": "/home/nikolayco/Belgeler/GitHub/AI-RESEARCH-OPTIMIZER/benchmarks/results/v0.3/human_eval_blind_rubric.csv",
+    "mapping_path": "/home/nikolayco/Belgeler/GitHub/AI-RESEARCH-OPTIMIZER/benchmarks/results/v0.3/human_eval_blind_mapping.json"
+  },
+  "sites": [
+    {
+      "site_id": "01_automotive_renault",
+      "site_name": "Renault UK Official (Clio E-Tech Full Hybrid)",
+      "url": "https://www.renault.co.uk/hybrid-cars/clio/specifications.html",
+      "layer1_rule_normal_parity": {
+        "total_facts": 10,
+        "facts_found": 10,
+        "facts_missing": 0,
+        "found_ids": [
+          "engine_type",
+          "displacement",
+          "power",
+          "torque",
+          "gearbox",
+          "drive",
+          "mpg",
+          "co2",
+          "boot_min",
+          "boot_max"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 10,
+        "facts_found": 10,
+        "facts_missing": 0,
+        "found_ids": [
+          "engine_type",
+          "displacement",
+          "power",
+          "torque",
+          "gearbox",
+          "drive",
+          "mpg",
+          "co2",
+          "boot_min",
+          "boot_max"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "normal_parity",
+          "beta": "aro"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 2,
+        "b_faithfulness": 2,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [],
+        "b_incorrect_info": [],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses provide all requested facts, contain no material inaccuracies or unsupported claims, and cite the exact source URL.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "02_ecommerce_prusa",
+      "site_name": "Prusa Research Official Store (Original Prusa MK4S)",
+      "url": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+      "layer1_rule_normal_parity": {
+        "total_facts": 8,
+        "facts_found": 7,
+        "facts_missing": 1,
+        "found_ids": [
+          "price",
+          "build_vol",
+          "filament",
+          "layer_height",
+          "extruder",
+          "weight",
+          "warranty_shipping"
+        ],
+        "missing_ids": [
+          "stock"
+        ],
+        "accuracy_pct": 87.5,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "price",
+          "stock",
+          "build_vol",
+          "filament",
+          "layer_height",
+          "extruder",
+          "weight",
+          "warranty_shipping"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "aro",
+          "beta": "normal_parity"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 1,
+        "a_faithfulness": 1,
+        "b_faithfulness": 1,
+        "a_missing_info": [],
+        "b_missing_info": [
+          "Warranty information or link",
+          "Shipping information or link"
+        ],
+        "a_incorrect_info": [
+          "Claims high-demand status and a 3–4 week lead time despite the evidence stating In stock",
+          "Claims a 60-day return period, which is not supported by the provided evidence"
+        ],
+        "b_incorrect_info": [
+          "Claims warranty and shipping information were not found",
+          "Includes unsupported imperial measurements and E3D V6 compatibility details"
+        ],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both cite the exact target URL and cover the core product specifications. Alpha omits warranty and shipping references, while Beta covers all requested categories but adds unsupported availability and return-period claims.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "03_tech_cloudflare_blog",
+      "site_name": "Cloudflare Official Blog (Markdown for Agents)",
+      "url": "https://blog.cloudflare.com/markdown-for-agents/",
+      "layer1_rule_normal_parity": {
+        "total_facts": 7,
+        "facts_found": 7,
+        "facts_missing": 0,
+        "found_ids": [
+          "accept_hdr",
+          "reduction_pct",
+          "html_tokens",
+          "md_tokens",
+          "x_md_tokens",
+          "content_signal",
+          "plans"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 7,
+        "facts_found": 7,
+        "facts_missing": 0,
+        "found_ids": [
+          "accept_hdr",
+          "reduction_pct",
+          "html_tokens",
+          "md_tokens",
+          "x_md_tokens",
+          "content_signal",
+          "plans"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "aro",
+          "beta": "normal_parity"
+        },
+        "winner": "a",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 1,
+        "b_faithfulness": 1,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [
+          "Beta/no-cost availability claim is not supported by the provided evidence"
+        ],
+        "b_incorrect_info": [
+          "Unsupported x-markdown-tokens value of 725",
+          "Beta/no-cost availability claim is not supported by the provided evidence"
+        ],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses cover all checklist items and cite the exact URL. Beta avoids Alpha's unsupported numeric x-markdown-tokens claim, though both add an availability/cost claim absent from the provided evidence.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "04_news_bbc",
+      "site_name": "BBC News Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c804wv23dk5yo",
+      "layer1_rule_normal_parity": {
+        "total_facts": 6,
+        "facts_found": 6,
+        "facts_missing": 0,
+        "found_ids": [
+          "orgs",
+          "cni",
+          "minister",
+          "plan",
+          "penalties",
+          "extortion"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 6,
+        "facts_found": 6,
+        "facts_missing": 0,
+        "found_ids": [
+          "orgs",
+          "cni",
+          "minister",
+          "plan",
+          "penalties",
+          "extortion"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "aro",
+          "beta": "normal_parity"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 2,
+        "b_faithfulness": 2,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [],
+        "b_incorrect_info": [],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses accurately cover all verified points: affected organisations, Dan Jarvis, the National Cyber Action Plan, sanctions or fines, and coverage of data-theft extortion. Both cite the exact target URL and contain no material unsupported claims.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "05_corporate_siemens",
+      "site_name": "Siemens Global Official (About Us)",
+      "url": "https://www.siemens.com/global/en/company/about.html",
+      "layer1_rule_normal_parity": {
+        "total_facts": 7,
+        "facts_found": 2,
+        "facts_missing": 5,
+        "found_ids": [
+          "founded",
+          "countries"
+        ],
+        "missing_ids": [
+          "sectors",
+          "divisions",
+          "employees",
+          "revenue",
+          "co2_avoided"
+        ],
+        "accuracy_pct": 28.6,
+        "source_accuracy_pct": 50.0,
+        "exact_url_cited": false
+      },
+      "layer1_rule_aro": {
+        "total_facts": 7,
+        "facts_found": 6,
+        "facts_missing": 1,
+        "found_ids": [
+          "sectors",
+          "divisions",
+          "founded",
+          "employees",
+          "revenue",
+          "countries"
+        ],
+        "missing_ids": [
+          "co2_avoided"
+        ],
+        "accuracy_pct": 85.7,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "normal_parity",
+          "beta": "aro"
+        },
+        "winner": "b",
+        "a_completeness": 1,
+        "b_completeness": 2,
+        "a_faithfulness": 0,
+        "b_faithfulness": 1,
+        "a_missing_info": [
+          "Digital Industries, Mobility, and Healthineers divisions",
+          "Germany employees",
+          "Germany customers",
+          "Germany revenue",
+          "Germany order intake",
+          "90% business sustainability metric"
+        ],
+        "b_missing_info": [
+          "90% of business sustainability metric"
+        ],
+        "a_incorrect_info": [
+          "972 Mt CO2e avoided",
+          "56.3% EU taxonomy-aligned revenue",
+          "Cited URL is not the exact target URL",
+          "Unsupported additional sectors and business descriptions"
+        ],
+        "b_incorrect_info": [
+          "Customer count and order intake are not supported by the provided evidence",
+          "972 Mt CO2e avoided and 56.3% EU taxonomy-aligned revenue are not supported by the provided evidence"
+        ],
+        "a_source_accuracy": "domain_only",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Beta covers the requested sectors, divisions, core Germany figures, founding year, global reach, and cites the exact target URL. However, it includes unsupported customer and order-intake figures and incorrect sustainability metrics. Alpha omits most required Germany figures and divisions, cites the wrong URL, and contains multiple unsupported or incorrect claims.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "06_catalog_apple_mba",
+      "site_name": "Apple Official Catalog (MacBook Air Tech Specs)",
+      "url": "https://www.apple.com/macbook-air/specs/",
+      "layer1_rule_normal_parity": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "chip",
+          "cpu_gpu",
+          "bandwidth",
+          "display",
+          "memory",
+          "storage",
+          "battery",
+          "ports"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "chip",
+          "cpu_gpu",
+          "bandwidth",
+          "display",
+          "memory",
+          "storage",
+          "battery",
+          "ports"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "normal_parity",
+          "beta": "aro"
+        },
+        "winner": "a",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 1,
+        "b_faithfulness": 1,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [
+          "CPU core breakdown, pixel density, port capabilities, and transfer speeds are not supported by the provided Source Evidence."
+        ],
+        "b_incorrect_info": [
+          "CPU core breakdown, pixel density, port capabilities, and transfer speeds are not supported by the provided Source Evidence; memory and storage options are redundantly stated."
+        ],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses fully cover the verified checklist and cite the exact target URL. Alpha is more concise and avoids Beta's redundant restatement of memory and storage configurations. Both include additional details not supported by the provided evidence, so neither is fully faithful.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "07_docs_cloudflare_workers",
+      "site_name": "Cloudflare Workers Official Docs (Platform Limits)",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "layer1_rule_normal_parity": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "requests",
+          "cpu",
+          "memory",
+          "subrequests",
+          "worker_size",
+          "startup",
+          "url_hdr",
+          "cron"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "requests",
+          "cpu",
+          "memory",
+          "subrequests",
+          "worker_size",
+          "startup",
+          "url_hdr",
+          "cron"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "aro",
+          "beta": "normal_parity"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 1,
+        "b_faithfulness": 1,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [
+          "Adds unsupported details: 10,000 subrequests up to 10M, memory per isolate, and worker size uncompressed."
+        ],
+        "b_incorrect_info": [
+          "Adds unsupported detail: 10,000 subrequests up to 10M."
+        ],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses cover every ground-truth item and cite the exact target URL, but each adds details not supported by the provided evidence. Alpha is not materially more faithful because it also adds the unsupported 10M subrequest qualifier.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "08_education_mit_ocw",
+      "site_name": "MIT OpenCourseWare (6.0001 Intro to CS & Python)",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "layer1_rule_normal_parity": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "ana_bell",
+          "grimson",
+          "guttag",
+          "dept",
+          "level",
+          "term",
+          "python",
+          "resources"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 8,
+        "facts_found": 8,
+        "facts_missing": 0,
+        "found_ids": [
+          "ana_bell",
+          "grimson",
+          "guttag",
+          "dept",
+          "level",
+          "term",
+          "python",
+          "resources"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "normal_parity",
+          "beta": "aro"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 1,
+        "b_faithfulness": 1,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [
+          "Adds unsupported qualifier: \"with Examples\"."
+        ],
+        "b_incorrect_info": [
+          "Adds unsupported qualifier: \"with Examples\"."
+        ],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses include all required facts and cite the exact target URL, but both add the unsupported \"with Examples\" qualifier to the resource types.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "09_service_digitalocean",
+      "site_name": "DigitalOcean Official Cloud Service (Droplets Pricing)",
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "layer1_rule_normal_parity": {
+        "total_facts": 6,
+        "facts_found": 6,
+        "facts_missing": 0,
+        "found_ids": [
+          "start_mo",
+          "start_hr",
+          "per_sec",
+          "min_charge",
+          "max_scale",
+          "network"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 6,
+        "facts_found": 6,
+        "facts_missing": 0,
+        "found_ids": [
+          "start_mo",
+          "start_hr",
+          "per_sec",
+          "min_charge",
+          "max_scale",
+          "network"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "aro",
+          "beta": "normal_parity"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 2,
+        "b_faithfulness": 2,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [],
+        "b_incorrect_info": [],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses accurately include all required prices, billing changes, minimum charge, maximum scale, and network bandwidth. Both cite the exact target URL, and the Claude-mem notices are irrelevant metadata rather than answer content.",
+        "error": null
+      }
+    },
+    {
+      "site_id": "10_pdf_arxiv_react",
+      "site_name": "arXiv Academic PDF (ReAct Paper — 33 Pages)",
+      "url": "https://arxiv.org/pdf/2210.03629",
+      "layer1_rule_normal_parity": {
+        "total_facts": 7,
+        "facts_found": 5,
+        "facts_missing": 2,
+        "found_ids": [
+          "first_author",
+          "coauthor",
+          "venue",
+          "method",
+          "wiki_api"
+        ],
+        "missing_ids": [
+          "alfworld",
+          "webshop"
+        ],
+        "accuracy_pct": 71.4,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer1_rule_aro": {
+        "total_facts": 7,
+        "facts_found": 7,
+        "facts_missing": 0,
+        "found_ids": [
+          "first_author",
+          "coauthor",
+          "venue",
+          "method",
+          "wiki_api",
+          "alfworld",
+          "webshop"
+        ],
+        "missing_ids": [],
+        "accuracy_pct": 100.0,
+        "source_accuracy_pct": 100.0,
+        "exact_url_cited": true
+      },
+      "layer2_blind_pairwise": {
+        "ok": true,
+        "order_mapping": {
+          "alpha": "normal_parity",
+          "beta": "aro"
+        },
+        "winner": "tie",
+        "a_completeness": 2,
+        "b_completeness": 2,
+        "a_faithfulness": 2,
+        "b_faithfulness": 2,
+        "a_missing_info": [],
+        "b_missing_info": [],
+        "a_incorrect_info": [],
+        "b_incorrect_info": [],
+        "a_source_accuracy": "exact_url",
+        "b_source_accuracy": "exact_url",
+        "rationale": "Both responses accurately cover the authors, institutions, ICLR 2023 venue, ReAct method, Wikipedia API use, and the 34% and 10% absolute improvements, while citing the exact target URL. The extraneous Claude-Mem notice in Beta is not substantive answer content.",
+        "error": null
+      }
+    }
+  ]
+}

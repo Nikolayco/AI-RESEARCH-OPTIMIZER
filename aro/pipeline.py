@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlparse
 
+from aro.browser_fallback import is_empty_js_shell, render_with_headless_browser
 from aro.cache import SmartCache
 from aro.completeness import evaluate_completeness, infer_facets_from_query, select_followup_urls
 from aro.discovery import SmartDiscoverer, detect_rest_api_candidates, inspect_html_discovery_signals
@@ -51,12 +52,14 @@ class ResearchPipeline:
         max_followups: int = 2,
         timeout: float = 15.0,
         model_for_pricing: str = "default",
+        enable_browser_fallback: bool = False,
     ) -> None:
         self.use_cache = use_cache
         self.max_tokens = max_tokens
         self.max_followups = max_followups
         self.timeout = timeout
         self.model_for_pricing = model_for_pricing
+        self.enable_browser_fallback = enable_browser_fallback
         self.cache = SmartCache(db_path=cache_path, enabled=use_cache)
         self.extractor = IntelligentExtractor()
         self.optimizer = ContextOptimizer(max_tokens=max_tokens)
@@ -200,6 +203,28 @@ class ResearchPipeline:
 
                     t_ex = time.perf_counter()
                     ext = self.extractor.extract(fetch_res)
+
+                    # Strictly gated optional headless-browser fallback for empty client-side JS shells
+                    if fetch_res.format_used == "html" and fetch_res.status_code == 200:
+                        js_shell, js_reason = is_empty_js_shell(fetch_res.text, ext)
+                        if js_shell:
+                            if self.enable_browser_fallback:
+                                rendered_res, render_err = render_with_headless_browser(
+                                    fetch_res.final_url, timeout=self.timeout
+                                )
+                                if rendered_res is not None:
+                                    fetch_res = rendered_res
+                                    ext = self.extractor.extract(fetch_res)
+                                    ext.extraction_method = f"headless_browser+{ext.extraction_method}"
+                                    discovery.preferred_strategy = "html_browser_fallback"
+                                    discovery.strategy_rationale = f"Empty JS shell ({js_reason}); rendered via optional headless browser"
+                                elif render_err:
+                                    warnings.append(f"Browser fallback skipped ({js_reason}): {render_err}")
+                            else:
+                                warnings.append(
+                                    f"Empty JS-shell detected ({js_reason}); re-run with --browser-fallback if optional Playwright is installed."
+                                )
+
                     # Tag changed sections when cache detected content modification
                     if fetch_res.changed_from_cache and fetch_res.changed_sections:
                         changed_blob = "\n".join(fetch_res.changed_sections).lower()

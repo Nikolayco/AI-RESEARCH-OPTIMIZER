@@ -361,14 +361,16 @@ AI-RESEARCH-OPTIMIZER/
 │   ├── optimizer.py              # E. Context Optimizer (dedup, BM25, budget, conflicts)
 │   ├── verifier.py               # F. Source Verification & verbatim quotes
 │   ├── completeness.py           # G. Facet Completeness Check & follow-up selector
-│   ├── telemetry.py              # H. Token, byte, and latency telemetry
+│   ├── telemetry.py              # H. Token, byte, CPU, and peak-memory telemetry
+│   ├── browser_fallback.py       # Optional Playwright fallback gated to empty JS shells
+│   ├── evaluator.py              # Multi-layer rule + blind pairwise LLM judge + human rubric
 │   ├── pipeline.py               # End-to-end orchestrator
 │   ├── models.py                 # Dataclasses
 │   └── cli.py                    # `aro` CLI entry point
 ├── scripts/                      # Portable runner (`aro_run.py`), installer, platform verifier
 ├── references/                   # Progressive-disclosure technical references for agents
-├── benchmarks/                   # 10-site A/B suite, advanced stress tests, charts, raw JSON
-├── tests/                        # Automated pytest suite (12 tests + PYTHONPATH isolation)
+├── benchmarks/                   # 10-site A/B suite, V0.2 5× validation, V0.3 blind eval, charts
+├── tests/                        # Automated pytest suite (18 tests + PYTHONPATH isolation)
 ├── examples/                     # Sample research task definitions
 └── docs/                         # Architecture, benchmarks, installation, usage, platform guides
 ```
@@ -377,7 +379,7 @@ AI-RESEARCH-OPTIMIZER/
 
 ## Limitations and Known Issues
 
-- **No Headless Browser / JS Execution:** Purely client-side SPAs that serve an empty HTML shell without SSR, JSON-LD, REST JSON, or `Accept: text/markdown` may yield incomplete content.
+- **Headless Browser / JS Execution (Opt-In Only):** By default, ARO stays lightweight with pure HTTP extraction and warns when an empty client-side JS shell is detected. Pass `--browser-fallback` (with optional `playwright` installed) to enable headless rendering strictly for empty JS shells — anti-bot, CAPTCHA, and login walls are always refused.
 - **No Anti-Bot or CAPTCHA Bypass:** Sites enforcing WAF blocks or rate limits (`403`/`429`) are reported honestly without attempting circumvention.
 - **Scanned Image-Only PDFs:** `pypdf` extracts embedded text layers only; scanned documents require external OCR.
 - **Cold-Cache Bandwidth on HTML-Only Origins:** When a server exposes only a single HTML representation, first-visit wire bytes cannot be reduced; bandwidth savings come from `text/markdown`/API origins and repeat-visit caching (`0 B` / `HTTP 304`).
@@ -400,10 +402,10 @@ AI-RESEARCH-OPTIMIZER/
 - [x] Fix short KPI stat card retention and corporate-metric price-conflict false positives
 - [x] Multi-layer accuracy evaluation (rule-based + blind structured judge + blank human evaluation rubric CSV) and live end-to-end agent tests ([docs/V02_VALIDATION_REPORT.md](./docs/V02_VALIDATION_REPORT.md))
 
-### V0.3 — Better Content Completeness and Semantic Verification *(Planned)*
-- [ ] Multi-layer accuracy evaluation combining rule checks, blind LLM-as-a-Judge auditing, and human evaluation rubrics
-- [ ] Optional headless-browser fallback strictly gated to empty JS-shell detection
-- [ ] Improved multi-question balanced section packing and PDF table parsing
+### V0.3 — Better Content Completeness and Semantic Verification *(Completed)*
+- [x] Multi-layer accuracy evaluation combining rule checks, position-bias-mitigated blind pairwise LLM-as-a-Judge auditing, and blinded human evaluation rubrics (`aro/evaluator.py`, `benchmarks/results/v0.3/`)
+- [x] Optional headless-browser fallback strictly gated to empty JS-shell detection (`aro/browser_fallback.py`, `--browser-fallback`, with hard anti-bot/CAPTCHA refusal)
+- [x] Improved multi-question balanced section packing (`split_subquestions` in `aro/optimizer.py`) and layout-aware PDF table parsing (`extract_pdf_tables` in `aro/extractor.py`)
 
 ### V0.4 — Improved Agent Platform Integrations *(Planned)*
 - [ ] Automated end-to-end live agent execution tests (verifying actual skill trigger + script invocation + output fidelity) across Antigravity, Codex, Claude Code, and OpenCode

@@ -10,12 +10,19 @@ from pathlib import Path
 
 import pytest
 
+from aro.browser_fallback import is_empty_js_shell
 from aro.cache import SmartCache, compute_section_delta, infer_ttl, is_cacheable
 from aro.completeness import evaluate_completeness, infer_facets_from_query, select_followup_urls
 from aro.discovery import detect_rest_api_candidates, parse_llms_txt, parse_sitemap_urls
-from aro.extractor import IntelligentExtractor, parse_vtt_or_srt
+from aro.evaluator import (
+    evaluate_blind_pairwise,
+    export_human_rubric_csv,
+    score_rule_based,
+    summarize_human_rubric_csv,
+)
+from aro.extractor import IntelligentExtractor, extract_pdf_tables, parse_vtt_or_srt
 from aro.models import DiscoveryProfile, ExtractedContent, FetchResult, SectionChunk
-from aro.optimizer import ContextOptimizer, detect_conflicts
+from aro.optimizer import ContextOptimizer, detect_conflicts, split_subquestions
 from aro.pipeline import ResearchPipeline
 from aro.telemetry import TelemetryTracker, count_tokens
 
@@ -128,6 +135,19 @@ class _MockHandler(BaseHTTPRequestHandler):
             </table>
             <video><track kind="captions" srclang="en" src="/captions.vtt"/></video>
             </main></body></html>""".encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(html)
+            return
+
+        if self.path == "/js-shell":
+            html = (
+                b'<!doctype html><html><head><title>SPA App</title></head><body>'
+                b'<div id="root"></div><noscript>You need to enable JavaScript to run this app.</noscript>'
+                b'<script src="/bundle.js"></script></body></html>'
+            )
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
@@ -367,5 +387,220 @@ def test_telemetry_records_cpu_and_peak_memory(local_server: str, tmp_path: Path
     report = pipe.research(f"{local_server}/overview.html", "What is the engine?")
     assert report.telemetry.cpu_time_ms >= 0.0
     assert report.telemetry.peak_memory_kb > 0.0
+
+
+def test_split_subquestions_and_balanced_packing():
+    """Multi-question queries must guarantee section coverage for every sub-question under tight budgets."""
+    query = (
+        "What are the engine power and torque specifications? "
+        "What is the warranty duration? "
+        "What is the charging connector type?"
+    )
+    sqs = split_subquestions(query)
+    assert len(sqs) == 3
+
+    # Create 4 verbose engine sections + 1 warranty section + 1 charging section
+    sections = [
+        SectionChunk(
+            heading=f"Engine Power & Torque Details Part {i}",
+            content=("Engine power 145 hp torque 205 Nm hybrid powertrain specifications. " * 25),
+            source_url="https://example.com/specs",
+        )
+        for i in range(1, 5)
+    ] + [
+        SectionChunk(
+            heading="Warranty Coverage",
+            content="Standard manufacturer warranty duration is 5 years or 100,000 miles.",
+            source_url="https://example.com/specs",
+        ),
+        SectionChunk(
+            heading="Charging Port",
+            content="Supports Type 2 AC charging connector up to 11 kW.",
+            source_url="https://example.com/specs",
+        ),
+    ]
+    page = ExtractedContent(
+        url="https://example.com/specs",
+        final_url="https://example.com/specs",
+        title="Specs",
+        extraction_method="html_clean",
+        raw_token_estimate=2000,
+        sections=sections,
+    )
+    # Tight budget that cannot fit all 4 engine sections + warranty + charging
+    opt = ContextOptimizer(max_tokens=850)
+    ctx = opt.optimize(query, [page])
+    assert "145 hp" in ctx.markdown
+    assert "5 years" in ctx.markdown
+    assert "Type 2 AC" in ctx.markdown
+
+
+def test_pdf_table_extraction():
+    """Layout-aligned PDF text with numeric columns must be parsed into clean Markdown tables."""
+    sample_layout = """
+    Table 1: Benchmark Comparison Results
+
+    Method          HotpotQA    FEVER    ALFWorld
+    Standard        28.7        57.1     45.0
+    CoT             29.4        56.3     50.0
+    ReAct           35.1        64.6     71.0
+
+    This is normal prose paragraph text that should not be converted into a table.
+    """
+    tables = extract_pdf_tables(sample_layout)
+    assert len(tables) == 1
+    assert "| Method | HotpotQA | FEVER | ALFWorld |" in tables[0]
+    assert "| ReAct | 35.1 | 64.6 | 71.0 |" in tables[0]
+
+
+def test_js_shell_detection_and_antibot_guard():
+    """JS-shell detector must trigger on empty SPA shells and strictly refuse CAPTCHA/anti-bot pages."""
+    empty_ext = ExtractedContent(url="https://spa.example", final_url="https://spa.example", sections=[])
+    spa_html = '<html><body><div id="root"></div><script src="/app.js"></script></body></html>'
+    is_shell, reason = is_empty_js_shell(spa_html, empty_ext)
+    assert is_shell is True
+    assert "empty_js_shell" in reason
+
+    # Rich static page must NOT trigger browser fallback
+    rich_ext = ExtractedContent(
+        url="https://docs.example",
+        final_url="https://docs.example",
+        sections=[SectionChunk(heading="Docs", content="x" * 500, source_url="https://docs.example")],
+    )
+    is_shell2, reason2 = is_empty_js_shell(spa_html, rich_ext)
+    assert is_shell2 is False
+    assert reason2 == "sufficient_static_content"
+
+    # Anti-bot / CAPTCHA challenge must NEVER trigger headless browser fallback
+    cf_html = '<html><body><div id="root"></div><p>Just a moment... Verify you are human (Turnstile)</p></body></html>'
+    is_shell3, reason3 = is_empty_js_shell(cf_html, empty_ext)
+    assert is_shell3 is False
+    assert reason3 == "blocked_by_antibot_or_auth_guard"
+
+
+def test_pipeline_js_shell_warning_and_optional_fallback(local_server: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Pipeline warns by default on empty JS shells and uses optional fallback only when enabled."""
+    url = f"{local_server}/js-shell"
+
+    # Default: browser fallback disabled -> clean warning, no browser invoked
+    pipe_off = ResearchPipeline(cache_path=tmp_path / "off.sqlite3", use_cache=False, enable_browser_fallback=False)
+    r_off = pipe_off.research(url, "What is the product price?")
+    assert any("Empty JS-shell detected" in w for w in r_off.warnings)
+
+    # Enabled: mock headless render returns hydrated HTML
+    hydrated_html = (
+        "<!doctype html><html><head><title>Hydrated Product</title></head>"
+        "<body><main><h1>Hydrated Product</h1>"
+        "<p>The official retail price is $499 with a 2-year warranty included.</p></main></body></html>"
+    )
+    fake_fetch = FetchResult(
+        url=url,
+        final_url=url,
+        status_code=200,
+        content_type="text/html; charset=utf-8",
+        body=hydrated_html.encode("utf-8"),
+        text=hydrated_html,
+        format_used="html_browser_fallback",
+        wire_bytes=len(hydrated_html),
+        decoded_bytes=len(hydrated_html),
+        elapsed_ms=120.0,
+    )
+    monkeypatch.setattr("aro.pipeline.render_with_headless_browser", lambda u, timeout=15.0: (fake_fetch, None))
+
+    pipe_on = ResearchPipeline(cache_path=tmp_path / "on.sqlite3", use_cache=False, enable_browser_fallback=True)
+    r_on = pipe_on.research(url, "What is the product price?")
+    assert r_on.discovery.preferred_strategy == "html_browser_fallback"
+    assert r_on.pages_processed[0]["extraction_method"].startswith("headless_browser+")
+    assert "$499" in r_on.optimized_context.markdown
+
+
+def test_evaluator_rule_and_blind_pairwise_unblinding():
+    """Layer 1 rule scorer + Layer 2 blind pairwise judge must normalize markdown and unblind accurately."""
+    facts = [
+        {"id": "vcpu", "label": "64 vCPU", "patterns": ["64 vcpu"]},
+        {"id": "ram", "label": "512 GB RAM", "patterns": ["512 gb"]},
+    ]
+    score = score_rule_based(
+        "Supports up to **64 vCPUs** and 512 GB RAM. Source: https://example.com/pricing",
+        facts,
+        "https://example.com/pricing",
+    )
+    assert score.facts_found == 2
+    assert score.accuracy_pct == 100.0
+    assert score.exact_url_cited is True
+
+    # Blind judge always selects whichever slot contains "EXACT_GROUNDED_ANSWER"
+    def fake_judge(prompt: str, system_prompt: str) -> str:
+        alpha_part = prompt.split("=== Response Alpha ===")[1].split("=== Response Beta ===")[0]
+        winner = "alpha" if "EXACT_GROUNDED_ANSWER" in alpha_part else "beta"
+        return json.dumps({
+            "alpha": {"completeness": 2 if winner == "alpha" else 1, "faithfulness": 2, "source_accuracy": "exact_url", "missing_info": [], "incorrect_info": []},
+            "beta": {"completeness": 2 if winner == "beta" else 1, "faithfulness": 2, "source_accuracy": "exact_url", "missing_info": [], "incorrect_info": []},
+            "winner": winner,
+            "rationale": "Grounded answer wins.",
+        })
+
+    for seed in (1, 2, 3, 42):
+        res = evaluate_blind_pairwise(
+            target_url="https://example.com/pricing",
+            questions=["What are the max vCPUs and RAM?"],
+            source_evidence="Max 64 vCPUs and 512 GB RAM.",
+            answer_a="Partial answer.",
+            answer_b="EXACT_GROUNDED_ANSWER: 64 vCPUs and 512 GB RAM.",
+            judge_fn=fake_judge,
+            seed=seed,
+        )
+        assert res.ok is True
+        assert res.winner == "b"
+        assert res.b_completeness == 2
+        assert res.a_completeness == 1
+
+
+def test_evaluator_human_rubric_export_and_summarize(tmp_path: Path):
+    """Layer 3 human rubric export must stay blank on export and accurately unblind once filled."""
+    import csv
+
+    csv_path = tmp_path / "rubric.csv"
+    map_path = tmp_path / "mapping.json"
+    export_human_rubric_csv(
+        items=[
+            {"id": "q1", "url": "https://a.test", "question": "Q1?", "ground_truth": "fact1", "answer_a": "Normal ans", "answer_b": "ARO ans"},
+            {"id": "q2", "url": "https://b.test", "question": "Q2?", "ground_truth": "fact2", "answer_a": "Normal ans 2", "answer_b": "ARO ans 2"},
+        ],
+        csv_path=csv_path,
+        mapping_path=map_path,
+        seed=7,
+    )
+    # Before human fills scores, scored_rows must be 0
+    empty_summary = summarize_human_rubric_csv(csv_path, map_path)
+    assert empty_summary["total_rows"] == 2
+    assert empty_summary["scored_rows"] == 0
+
+    # Simulate human scoring: always give 2/2 and winner to whichever response contains "ARO"
+    rows = list(csv.DictReader(csv_path.open("r", encoding="utf-8")))
+    for r in rows:
+        if "ARO" in r["response_alpha"]:
+            r["human_alpha_completeness_0_2"] = "2"
+            r["human_alpha_faithfulness_0_2"] = "2"
+            r["human_beta_completeness_0_2"] = "1"
+            r["human_beta_faithfulness_0_2"] = "2"
+            r["human_winner_alpha_beta_tie"] = "alpha"
+        else:
+            r["human_alpha_completeness_0_2"] = "1"
+            r["human_alpha_faithfulness_0_2"] = "2"
+            r["human_beta_completeness_0_2"] = "2"
+            r["human_beta_faithfulness_0_2"] = "2"
+            r["human_winner_alpha_beta_tie"] = "beta"
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+    filled = summarize_human_rubric_csv(csv_path, map_path)
+    assert filled["scored_rows"] == 2
+    assert filled["wins"]["b"] == 2
+    assert filled["b_completeness_avg"] == 2.0
+    assert filled["a_completeness_avg"] == 1.0
+
 
 

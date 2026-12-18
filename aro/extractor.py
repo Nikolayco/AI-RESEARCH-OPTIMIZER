@@ -340,6 +340,76 @@ def parse_vtt_or_srt(caption_text: str) -> str:
     return " ".join(lines)
 
 
+def extract_pdf_tables(raw_page_text: str, max_tables: int = 4) -> list[str]:
+    """Detect column-aligned tabular blocks in layout-extracted PDF page text and convert to Markdown tables."""
+    if not raw_page_text:
+        return []
+
+    def _split_row(line: str) -> list[str]:
+        s = line.strip()
+        if not s:
+            return []
+        if "|" in s and s.count("|") >= 2:
+            cells = [c.strip() for c in s.strip("|").split("|") if c.strip()]
+            return cells if 2 <= len(cells) <= 10 else []
+        cells = [re.sub(r"\s+", " ", c).strip() for c in re.split(r"\s{2,}|\t+", s) if c.strip()]
+        if 2 <= len(cells) <= 10 and all(len(c) <= 80 for c in cells):
+            return cells
+        return []
+
+    def _finalize_block(rows: list[list[str]]) -> str | None:
+        if len(rows) < 3:
+            return None
+        col_counts = [len(r) for r in rows]
+        # Require consistent columnar alignment across rows and at least one numeric cell
+        target_cols = max(set(col_counts), key=col_counts.count)
+        aligned = [r for r in rows if abs(len(r) - target_cols) <= 1]
+        if len(aligned) < 3 or target_cols < 2:
+            return None
+        has_digits = sum(1 for r in aligned[1:] if any(re.search(r"\d", c) for c in r))
+        if has_digits == 0:
+            return None
+        norm_rows = [
+            (r + [""] * target_cols)[:target_cols]
+            for r in aligned[:25]
+        ]
+        header = "| " + " | ".join(c.replace("|", "\\|") for c in norm_rows[0]) + " |"
+        sep = "| " + " | ".join("---" for _ in range(target_cols)) + " |"
+        body = [
+            "| " + " | ".join(c.replace("|", "\\|") for c in r) + " |"
+            for r in norm_rows[1:]
+        ]
+        return "\n".join([header, sep, *body])
+
+    tables: list[str] = []
+    current_rows: list[list[str]] = []
+    for line in raw_page_text.splitlines():
+        cells = _split_row(line)
+        if cells:
+            if current_rows and abs(len(cells) - len(current_rows[-1])) > 2:
+                tbl = _finalize_block(current_rows)
+                if tbl:
+                    tables.append(tbl)
+                    if len(tables) >= max_tables:
+                        return tables
+                current_rows = [cells]
+            else:
+                current_rows.append(cells)
+        else:
+            if current_rows:
+                tbl = _finalize_block(current_rows)
+                if tbl:
+                    tables.append(tbl)
+                    if len(tables) >= max_tables:
+                        return tables
+                current_rows = []
+    if current_rows and len(tables) < max_tables:
+        tbl = _finalize_block(current_rows)
+        if tbl:
+            tables.append(tbl)
+    return tables
+
+
 class IntelligentExtractor:
     """Multi-format extractor preserving high-value facts while stripping page noise."""
 
@@ -585,6 +655,7 @@ class IntelligentExtractor:
 
     def _extract_pdf(self, fetch: FetchResult) -> ExtractedContent:
         sections: list[SectionChunk] = []
+        tables: list[str] = []
         title = ""
         pub_date = None
         full_text_len = 0
@@ -597,7 +668,8 @@ class IntelligentExtractor:
             num_pages = len(reader.pages)
 
             for idx, page in enumerate(reader.pages, start=1):
-                page_text = _clean_ws(page.extract_text() or "")
+                raw_plain = page.extract_text() or ""
+                page_text = _clean_ws(raw_plain)
                 if not page_text:
                     continue
                 full_text_len += len(page_text)
@@ -613,6 +685,26 @@ class IntelligentExtractor:
                         token_estimate=count_tokens(page_text),
                     )
                 )
+                # Detect structured tables using layout-preserving extraction when available
+                if len(tables) < 12:
+                    try:
+                        layout_text = page.extract_text(extraction_mode="layout") or raw_plain
+                    except TypeError:
+                        layout_text = raw_plain
+                    except Exception:
+                        layout_text = raw_plain
+                    page_tables = extract_pdf_tables(layout_text, max_tables=2)
+                    for t_idx, tbl_md in enumerate(page_tables, start=1):
+                        tables.append(tbl_md)
+                        sections.append(
+                            SectionChunk(
+                                heading=f"PDF Table {len(tables)} (Page {idx}/{num_pages})",
+                                content=tbl_md,
+                                kind="table",
+                                source_url=f"{fetch.final_url}#page={idx}",
+                                token_estimate=count_tokens(tbl_md),
+                            )
+                        )
         except Exception as exc:
             sections.append(
                 SectionChunk(
@@ -624,7 +716,9 @@ class IntelligentExtractor:
                 )
             )
 
-        raw_tok = sum(s.token_estimate for s in sections)
+        raw_tok = sum(s.token_estimate for s in sections if s.kind == "pdf_page") or sum(
+            s.token_estimate for s in sections
+        )
         return ExtractedContent(
             url=fetch.url,
             final_url=fetch.final_url,
@@ -632,8 +726,9 @@ class IntelligentExtractor:
             published_date=pub_date,
             modified_date=fetch.last_modified,
             accessed_at=fetch.accessed_at,
-            extraction_method="pdf_selective",
+            extraction_method="pdf_selective+tables" if tables else "pdf_selective",
             sections=sections,
+            tables=tables,
             raw_text_length=full_text_len,
             raw_token_estimate=raw_tok,
         )

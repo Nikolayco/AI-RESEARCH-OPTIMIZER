@@ -1,6 +1,6 @@
 # Usage Guide
 
-This guide covers all CLI commands, flags, Python API patterns, and cache workflows supported by **AI Research Optimizer (`aro`)** `v0.1.0`.
+This guide covers all CLI commands, flags, Python API patterns, and cache workflows supported by **AI Research Optimizer (`aro`)** `v0.3.0`.
 
 ---
 
@@ -31,6 +31,7 @@ uv run aro research "<URL>" \
   [--full-discovery] \
   [--revalidate] \
   [--no-cache] \
+  [--browser-fallback] \
   [--extra-url "<URL2>"] \
   [--format markdown|json]
 ```
@@ -46,6 +47,7 @@ uv run aro research "<URL>" \
 | `--full-discovery` | `false` | Run full domain discovery (`robots.txt`, `llms.txt`) upfront even on deep URLs |
 | `--revalidate` | `false` | Bypass fresh TTL and send conditional `If-None-Match` / `If-Modified-Since` (`HTTP 304`) |
 | `--no-cache` | `false` | Disable cache for this run |
+| `--browser-fallback` | `false` | Opt-in headless-browser fallback (`playwright`) triggered strictly when an empty JS shell is detected (refuses CAPTCHA/anti-bot/auth pages) |
 | `--extra-url` *(repeatable)* | `[]` | Additional known URL(s) to fetch and optimize together |
 | `--format` | `markdown` | Output format: human/LLM-ready `markdown` (with telemetry footer) or full machine-readable `json` |
 

@@ -1,0 +1,45 @@
+{
+  "seed": 2026,
+  "mapping": {
+    "01_automotive_renault": {
+      "alpha": "a",
+      "beta": "b"
+    },
+    "02_ecommerce_prusa": {
+      "alpha": "b",
+      "beta": "a"
+    },
+    "03_tech_cloudflare_blog": {
+      "alpha": "a",
+      "beta": "b"
+    },
+    "04_news_bbc": {
+      "alpha": "a",
+      "beta": "b"
+    },
+    "05_corporate_siemens": {
+      "alpha": "b",
+      "beta": "a"
+    },
+    "06_catalog_apple_mba": {
+      "alpha": "b",
+      "beta": "a"
+    },
+    "07_docs_cloudflare_workers": {
+      "alpha": "b",
+      "beta": "a"
+    },
+    "08_education_mit_ocw": {
+      "alpha": "a",
+      "beta": "b"
+    },
+    "09_service_digitalocean": {
+      "alpha": "a",
+      "beta": "b"
+    },
+    "10_pdf_arxiv_react": {
+      "alpha": "a",
+      "beta": "b"
+    }
+  }
+}

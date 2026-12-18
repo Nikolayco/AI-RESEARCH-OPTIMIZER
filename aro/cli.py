@@ -27,6 +27,7 @@ def _cmd_research(args: argparse.Namespace) -> int:
         max_tokens=args.max_tokens,
         max_followups=args.max_followups,
         timeout=args.timeout,
+        enable_browser_fallback=args.browser_fallback,
     )
     report = pipe.research(
         url=args.url,
@@ -92,6 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_res.add_argument("--full-discovery", action="store_true", help="Run full domain discovery probes first")
     p_res.add_argument("--revalidate", action="store_true", help="Force conditional HTTP 304 revalidation")
     p_res.add_argument("--no-cache", action="store_true", default=argparse.SUPPRESS, help="Disable local cache")
+    p_res.add_argument("--browser-fallback", action="store_true", help="Enable optional headless-browser fallback strictly for empty JS shells")
     p_res.add_argument("--extra-url", action="append", help="Additional known URL(s) to include")
     p_res.add_argument("--format", choices=["markdown", "json"], default="markdown", help="Output format")
     p_res.set_defaults(func=_cmd_research)

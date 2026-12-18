@@ -74,6 +74,24 @@ def tokenize_terms(text: str) -> list[str]:
     return [t for t in raw if t not in STOPWORDS]
 
 
+def split_subquestions(query: str) -> list[str]:
+    """Split a multi-question query into distinct sub-questions for balanced section packing."""
+    q = query.strip()
+    if not q:
+        return []
+    # Split on explicit '?' boundaries or numbered/newline/semicolon boundaries
+    if "?" in q:
+        parts = [p.strip() + "?" for p in q.split("?") if len(p.strip()) >= 8]
+    elif re.search(r"(?:^|\s)\d+[.)]\s+", q):
+        parts = [p.strip() for p in re.split(r"(?:^|\s)\d+[.)]\s+", q) if len(p.strip()) >= 8]
+    elif "\n" in q or ";" in q:
+        parts = [p.strip() for p in re.split(r"[\n;]+", q) if len(p.strip()) >= 8]
+    else:
+        return [q]
+    deduped = list(dict.fromkeys(parts))
+    return deduped if len(deduped) >= 2 else [q]
+
+
 def expand_query_terms(query: str, required_facets: list[str] | None = None) -> list[str]:
     base = tokenize_terms(query)
     if required_facets:
@@ -316,6 +334,36 @@ class ContextOptimizer:
                             selected_ids.add(i)
                             used_tokens += sec.token_estimate + 15
                         break
+
+        # Balanced multi-question pass: ensure every sub-question gets dedicated evidence coverage
+        subquestions = split_subquestions(query)
+        if len(subquestions) >= 2:
+            for sq in subquestions:
+                sq_core = set(tokenize_terms(sq))
+                sq_exp = set(expand_query_terms(sq))
+                if not sq_exp:
+                    continue
+                best_idx = -1
+                best_sq_score = 0.0
+                for i, sec in enumerate(ranked):
+                    if i in selected_ids:
+                        continue
+                    if used_tokens + sec.token_estimate > budget and selected:
+                        continue
+                    blob_terms = set(tokenize_terms(f"{sec.heading} {sec.content}"))
+                    core_hits = len(sq_core & blob_terms)
+                    exp_hits = len(sq_exp & blob_terms)
+                    if core_hits == 0 and exp_hits == 0:
+                        continue
+                    sq_score = core_hits * 3.0 + exp_hits * 0.8 + min(sec.score, 10.0) * 0.25
+                    if sq_score > best_sq_score:
+                        best_sq_score = sq_score
+                        best_idx = i
+                if best_idx >= 0:
+                    sec = ranked[best_idx]
+                    selected.append(sec)
+                    selected_ids.add(best_idx)
+                    used_tokens += sec.token_estimate + 15
 
         # Second pass: fill remaining budget by highest relevance score
         for i, sec in enumerate(ranked):
