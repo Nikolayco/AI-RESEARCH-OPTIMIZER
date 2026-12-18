@@ -61,7 +61,7 @@ def main() -> int:
     ax.set_ylabel("Network Wire Transfer (KB, 5-trial mean)")
     ax.set_title(
         "V0.2 Network Wire Transfer Across 10 Sites (5× Trials) — Cold vs. Warm Cache vs. HTTP 304\n"
-        f"10-Site Total vs. Normal Parity: Cold -6.3% | Warm -70.7% | 304 Revalidate -60.7%"
+        "10-Site Total vs. Normal Parity: Cold -6.3% | Warm -70.7% | 304 Revalidate -60.7%"
     )
     ax.legend(loc="upper left", frameon=True)
     fig.tight_layout()

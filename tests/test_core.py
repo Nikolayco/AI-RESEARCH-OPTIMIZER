@@ -11,8 +11,7 @@ from pathlib import Path
 import pytest
 
 from aro.browser_fallback import is_empty_js_shell
-from aro.cache import SmartCache, compute_section_delta, infer_ttl, is_cacheable
-from aro.completeness import evaluate_completeness, infer_facets_from_query, select_followup_urls
+from aro.cache import SmartCache, infer_ttl, is_cacheable
 from aro.discovery import detect_rest_api_candidates, parse_llms_txt, parse_sitemap_urls
 from aro.evaluator import (
     evaluate_blind_pairwise,
@@ -20,11 +19,11 @@ from aro.evaluator import (
     score_rule_based,
     summarize_human_rubric_csv,
 )
-from aro.extractor import IntelligentExtractor, extract_pdf_tables, parse_vtt_or_srt
-from aro.models import DiscoveryProfile, ExtractedContent, FetchResult, SectionChunk
+from aro.extractor import extract_pdf_tables, parse_vtt_or_srt
+from aro.models import ExtractedContent, FetchResult, SectionChunk
 from aro.optimizer import ContextOptimizer, detect_conflicts, split_subquestions
 from aro.pipeline import ResearchPipeline
-from aro.telemetry import TelemetryTracker, count_tokens
+from aro.telemetry import TelemetryTracker
 
 
 class _MockServerState:
@@ -601,6 +600,67 @@ def test_evaluator_human_rubric_export_and_summarize(tmp_path: Path):
     assert filled["wins"]["b"] == 2
     assert filled["b_completeness_avg"] == 2.0
     assert filled["a_completeness_avg"] == 1.0
+
+
+def test_mcp_server_protocol_and_tools(local_server: str, tmp_path: Path):
+    """Thin stdio MCP server must handle initialize, tools/list, aro_cache_stats, and aro_research."""
+    from aro.mcp_server import handle_jsonrpc_message, serve_stdio
+
+    # 1. initialize
+    init_resp = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init_resp is not None
+    assert init_resp["result"]["serverInfo"]["name"] == "ai-research-optimizer"
+
+    # 2. notifications/initialized produces no response
+    assert handle_jsonrpc_message({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
+
+    # 3. tools/list exposes aro_discover, aro_research, aro_cache_stats
+    list_resp = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    tool_names = {t["name"] for t in list_resp["result"]["tools"]}
+    assert {"aro_discover", "aro_research", "aro_cache_stats"}.issubset(tool_names)
+
+    # 4. tools/call -> aro_research against local mock server
+    res_resp = handle_jsonrpc_message({
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+            "name": "aro_research",
+            "arguments": {"url": f"{local_server}/markdown-page", "query": "What is the engine and price?"},
+        },
+    })
+    assert res_resp["result"]["isError"] is False
+    text = res_resp["result"]["content"][0]["text"]
+    assert "ARO Telemetry" in text
+    assert "hp" in text
+
+    # 5. stdio framing round-trip
+    stdin_buf = io.StringIO(
+        json.dumps({"jsonrpc": "2.0", "id": 10, "method": "ping"}) + "\n"
+        + json.dumps({
+            "jsonrpc": "2.0",
+            "id": 11,
+            "method": "tools/call",
+            "params": {"name": "aro_cache_stats", "arguments": {"cache_path": str(tmp_path / "mcp.sqlite3")}},
+        }) + "\n"
+    )
+    stdout_buf = io.StringIO()
+    assert serve_stdio(stdin_buf, stdout_buf) == 0
+    out_lines = [json.loads(line) for line in stdout_buf.getvalue().splitlines() if line.strip()]
+    assert len(out_lines) == 2
+    assert out_lines[0]["id"] == 10
+    assert out_lines[1]["result"]["isError"] is False
+
+
+def test_public_api_exports_and_semver():
+    """All symbols in aro.__all__ must be importable and __version__ must be valid SemVer."""
+    import re
+    import aro
+
+    assert re.match(r"^\d+\.\d+\.\d+$", aro.__version__)
+    for sym in aro.__all__:
+        assert hasattr(aro, sym), f"Missing exported symbol: {sym}"
+
 
 
 

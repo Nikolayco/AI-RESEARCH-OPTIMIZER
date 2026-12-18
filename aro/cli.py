@@ -67,6 +67,12 @@ def _cmd_cache(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mcp(_args: argparse.Namespace) -> int:
+    from aro.mcp_server import serve_stdio
+
+    return serve_stdio()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="aro",
@@ -101,6 +107,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_cache = sub.add_parser("cache", help="Inspect or clear the smart cache")
     p_cache.add_argument("action", choices=["stats", "clear"], default="stats", nargs="?")
     p_cache.set_defaults(func=_cmd_cache)
+
+    p_mcp = sub.add_parser("mcp", help="Run thin stdio MCP server exposing aro_discover, aro_research, and aro_cache_stats")
+    p_mcp.set_defaults(func=_cmd_mcp)
 
     return p
 

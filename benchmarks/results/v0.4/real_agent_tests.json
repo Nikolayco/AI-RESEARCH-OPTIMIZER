@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-12-18T21:52:15+00:00",
+  "target_url": "https://blog.cloudflare.com/markdown-for-agents/",
+  "results": [
+    {
+      "platform": "claude-code",
+      "available": true,
+      "returncode": 0,
+      "elapsed_ms": 17039.34,
+      "cache_side_effect_verified": true,
+      "script_invoked": true,
+      "facts": {
+        "checks": {
+          "accept_header": true,
+          "reduction_80pct": true,
+          "html_tokens_16180": true,
+          "md_tokens_3150": true,
+          "source_url": true
+        },
+        "facts_passed": 5,
+        "facts_total": 5,
+        "all_facts_passed": true
+      },
+      "passed": true,
+      "answer_preview": "**1. Request header:** `Accept: text/markdown`. The client adds it to the request, and Cloudflare converts the HTML to Markdown on the fly. Example: `curl https://blog.cloudflare.com/markdown-for-agents/ -H \"Accept: text/markdown\"`.\n\n**2. Token reduction:** The post reports **80% reduction**, with this blog post at **16,180 tokens in HTML vs 3,150 tokens in Markdown**. The post also gives a small example: `## About Us` is about 3 tokens in Markdown, while `<h2 class=\"section-title\" id=\"about\">About Us</h2>` is 12–15 tokens.\n\nSource: https://blog.cloudflare.com/markdown-for-agents/\n\nNote: ARO's"
+    },
+    {
+      "platform": "codex",
+      "available": true,
+      "returncode": 0,
+      "elapsed_ms": 43278.93,
+      "cache_side_effect_verified": true,
+      "commands_observed": [
+        "/bin/bash -lc \"sed -n '1,240p' /home/nikolayco/.codex/skills/ai-research-optimizer/SKILL.md && printf '\\\\n--- CLAUDE MEM RULES ---\\\\n' && sed -n '1,240p' ~/.claude-mem/RULES-AND-TOOLS.md\"",
+        "/bin/bash -lc \"sed -n '1,240p' /home/nikolayco/.codex/skills/ai-research-optimizer/SKILL.md && printf '\\\\n--- CLAUDE MEM RULES ---\\\\n' && sed -n '1,240p' ~/.claude-mem/RULES-AND-TOOLS.md\"",
+        "/bin/bash -lc 'python3 scripts/aro_run.py research \"https://blog.cloudflare.com/markdown-for-agents/\" --query \"What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?\" --facets \"trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count,exact source URL\" --cache-path /tmp/aro_agent_codex_r360d7z7/codex_cache.sqlite3 --format json --max-tokens 2800'",
+        "/bin/bash -lc 'python3 scripts/aro_run.py research \"https://blog.cloudflare.com/markdown-for-agents/\" --query \"What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?\" --facets \"trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count,exact source URL\" --cache-path /tmp/aro_agent_codex_r360d7z7/codex_cache.sqlite3 --format json --max-tokens 2800'",
+        "/bin/bash -lc 'python3 scripts/aro_run.py --cache-path /tmp/aro_agent_codex_r360d7z7/codex_cache.sqlite3 research \"https://blog.cloudflare.com/markdown-for-agents/\" --query \"What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?\" --facets \"trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count,exact source URL\" --format json --max-tokens 2800'"
+      ],
+      "script_invoked": true,
+      "facts": {
+        "checks": {
+          "accept_header": true,
+          "reduction_80pct": true,
+          "html_tokens_16180": true,
+          "md_tokens_3150": true,
+          "source_url": true
+        },
+        "facts_passed": 5,
+        "facts_total": 5,
+        "all_facts_passed": true
+      },
+      "passed": true,
+      "answer_preview": "I’m using the `ai-research-optimizer` skill and its `aro_run.py` helper with the specified cache path to verify the Cloudflare article and extract the exact figures.\nThe helper rejected the cache flag’s position (it is a global option), so I’m rerunning with `--cache-path` before the `research` subcommand.\n1. **HTTP header:** `Accept: text/markdown`\n\n2. **Reported reduction:** **80%** — the article is **16,180 tokens in HTML** versus **3,150 tokens in Markdown**. It also gives a simple example: Markdown costs roughly **3 tokens**, compared with **12–15 tokens** for equivalent HTML.\n\nSource: [h"
+    },
+    {
+      "platform": "antigravity",
+      "available": true,
+      "returncode": 0,
+      "elapsed_ms": 30092.37,
+      "cache_side_effect_verified": true,
+      "script_invoked": true,
+      "facts": {
+        "checks": {
+          "accept_header": true,
+          "reduction_80pct": true,
+          "html_tokens_16180": true,
+          "md_tokens_3150": true,
+          "source_url": true
+        },
+        "facts_passed": 5,
+        "facts_total": 5,
+        "all_facts_passed": true
+      },
+      "passed": true,
+      "answer_preview": "1. **Triggering HTTP request header**: The `Accept` content negotiation header with `text/markdown` included — e.g., `Accept: text/markdown` (or `Accept: text/markdown, text/html`).\n2. **Reported token reduction and example token counts**:\n   - **Token reduction**: **80%** reduction in token usage.\n   - **Full blog post example**: **16,180 tokens** (HTML) vs **3,150 tokens** (Markdown).\n   - **Heading snippet example**: **12–15 tokens** for `<h2 class=\"section-title\" id=\"about\">About Us</h2>` (HTML) vs roughly **3 tokens** for `## About Us` (Markdown).\n\n**Source**: https://blog.cloudflare.com/"
+    },
+    {
+      "platform": "opencode",
+      "available": true,
+      "returncode": 1,
+      "elapsed_ms": 3382.42,
+      "cache_side_effect_verified": false,
+      "script_invoked": false,
+      "facts": {
+        "checks": {
+          "accept_header": false,
+          "reduction_80pct": false,
+          "html_tokens_16180": false,
+          "md_tokens_3150": false,
+          "source_url": false
+        },
+        "facts_passed": 0,
+        "facts_total": 5,
+        "all_facts_passed": false
+      },
+      "passed": false,
+      "answer_preview": "\u001b[0m\n> build · oc/iceman-free\n\u001b[91m\u001b[1mError: \u001b[0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+    }
+  ],
+  "all_passed": false
+}

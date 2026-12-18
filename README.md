@@ -364,13 +364,15 @@ AI-RESEARCH-OPTIMIZER/
 │   ├── telemetry.py              # H. Token, byte, CPU, and peak-memory telemetry
 │   ├── browser_fallback.py       # Optional Playwright fallback gated to empty JS shells
 │   ├── evaluator.py              # Multi-layer rule + blind pairwise LLM judge + human rubric
+│   ├── mcp_server.py             # Thin zero-dependency JSON-RPC 2.0 stdio MCP server
+│   ├── py.typed                  # PEP 561 typed package marker
 │   ├── pipeline.py               # End-to-end orchestrator
 │   ├── models.py                 # Dataclasses
-│   └── cli.py                    # `aro` CLI entry point
-├── scripts/                      # Portable runner (`aro_run.py`), installer, platform verifier
+│   └── cli.py                    # `aro` CLI entry point (`discover`, `research`, `cache`, `mcp`)
+├── scripts/                      # Portable runner (`aro_run.py`), installer, link & platform verifiers
 ├── references/                   # Progressive-disclosure technical references for agents
-├── benchmarks/                   # 10-site A/B suite, V0.2 5× validation, V0.3 blind eval, charts
-├── tests/                        # Automated pytest suite (18 tests + PYTHONPATH isolation)
+├── benchmarks/                   # Versioned benchmark archive (`v0.1`–`v0.4`), charts, raw JSON/CSV
+├── tests/                        # Automated pytest suite (20 tests + PYTHONPATH isolation)
 ├── examples/                     # Sample research task definitions
 └── docs/                         # Architecture, benchmarks, installation, usage, platform guides
 ```
@@ -407,14 +409,14 @@ AI-RESEARCH-OPTIMIZER/
 - [x] Optional headless-browser fallback strictly gated to empty JS-shell detection (`aro/browser_fallback.py`, `--browser-fallback`, with hard anti-bot/CAPTCHA refusal)
 - [x] Improved multi-question balanced section packing (`split_subquestions` in `aro/optimizer.py`) and layout-aware PDF table parsing (`extract_pdf_tables` in `aro/extractor.py`)
 
-### V0.4 — Improved Agent Platform Integrations *(Planned)*
-- [ ] Automated end-to-end live agent execution tests (verifying actual skill trigger + script invocation + output fidelity) across Antigravity, Codex, Claude Code, and OpenCode
-- [ ] Optional thin MCP wrapper exposing `aro discover` and `aro research` for MCP-only clients
+### V0.4 — Improved Agent Platform Integrations *(Completed)*
+- [x] Automated end-to-end live agent execution tests (`benchmarks/run_real_agent_tests.py`, [`benchmarks/results/v0.4/real_agent_tests.json`](./benchmarks/results/v0.4/real_agent_tests.json)) — **3/3 PASS** (`5/5` facts + cache side-effect verified) across **Claude Code**, **OpenAI Codex**, and **Google Antigravity** (OpenCode harness included; local run hit OpenCode free-tier quota limit)
+- [x] Optional thin zero-dependency stdio MCP wrapper (`aro/mcp_server.py`, `aro-mcp` / `aro mcp`) exposing `aro_discover`, `aro_research`, and `aro_cache_stats`
 
-### V1.0 — Stable, Documented, Production-Ready Release *(Planned)*
-- [ ] Stable public Python API and semantic versioning guarantees
-- [ ] Continuous Integration (`pytest`, linting, link checks) via GitHub Actions
-- [ ] Published PyPI package (`pip install ai-research-optimizer`) and versioned benchmark archive
+### V1.0 — Stable, Documented, Production-Ready Release *(Ready for Tag & PyPI Publish)*
+- [x] Stable public Python API (`aro.__all__`, `aro/py.typed`), `v1.0.0` release, and Semantic Versioning 2.0.0 guarantees ([docs/API_STABILITY.md](./docs/API_STABILITY.md), [CHANGELOG.md](./CHANGELOG.md))
+- [x] Continuous Integration (`pytest`, `ruff`, link checks via `scripts/check_links.py`, `uv build`) in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
+- [x] PyPI wheel/sdist packaging verified locally (`uv build`), Trusted Publisher OIDC workflow ready in [`.github/workflows/publish.yml`](./.github/workflows/publish.yml) (publishes `pip install ai-research-optimizer` on `v*` tag push), and versioned benchmark archive ([benchmarks/ARCHIVE.md](./benchmarks/ARCHIVE.md))
 
 ---
 

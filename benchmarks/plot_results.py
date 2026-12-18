@@ -61,8 +61,8 @@ def generate_charts() -> list[str]:
     norm_ptok = [r["normal"]["payload_tokens_tiktoken"] for r in rows]
     skill_ptok = [r["skill"]["payload_tokens_tiktoken"] for r in rows]
 
-    b1 = ax1.bar(x - w / 2, norm_ptok, w, label="Test A: Normal Fetch", color=COLOR_NORMAL, zorder=3)
-    b2 = ax1.bar(x + w / 2, skill_ptok, w, label="Test B: AI Research Optimizer", color=COLOR_SKILL, zorder=3)
+    ax1.bar(x - w / 2, norm_ptok, w, label="Test A: Normal Fetch", color=COLOR_NORMAL, zorder=3)
+    ax1.bar(x + w / 2, skill_ptok, w, label="Test B: AI Research Optimizer", color=COLOR_SKILL, zorder=3)
     ax1.set_title("Research Payload Tokens Sent to LLM (tiktoken cl100k_base) — Lower is Better", fontsize=13, fontweight="bold", pad=10)
     ax1.set_ylabel("Tokens")
     ax1.set_xticks(x)

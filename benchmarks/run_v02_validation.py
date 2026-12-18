@@ -24,7 +24,6 @@ import csv
 import hashlib
 import io
 import json
-import os
 import platform
 import re
 import statistics
@@ -471,7 +470,6 @@ def run_validation(trials: int = 5, skip_judge: bool = False, llm_backend: str =
             site_trials: list[dict[str, Any]] = []
             # Keep trial 1 contexts for LLM evaluation & judge
             t1_aro_md = ""
-            t1_aro_hash = ""
             t1_norm_single_payload = ""
             t1_norm_single_url = url
             t1_norm_parity_payload = ""
@@ -549,7 +547,6 @@ def run_validation(trials: int = 5, skip_judge: bool = False, llm_backend: str =
 
                     if trial_num == 1:
                         t1_aro_md = r_cold.optimized_context.markdown
-                        t1_aro_hash = cold_hash
                         t1_norm_single_payload = norm_single["payload_text"]
                         t1_norm_single_url = norm_single["final_url"]
                         t1_norm_parity_payload = norm_parity["payload_text"]

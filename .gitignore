@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 *.sqlite3
 .aro_source_root
+dist/
+build/
+*.egg-info/
+.ruff_cache/

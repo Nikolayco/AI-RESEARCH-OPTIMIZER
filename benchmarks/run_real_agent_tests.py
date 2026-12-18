@@ -15,7 +15,6 @@ Verifies three concrete execution criteria (not merely skill listing):
 from __future__ import annotations
 
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -26,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_PATH = ROOT / "benchmarks" / "results" / "v0.2" / "real_agent_tests.json"
+OUT_PATH = ROOT / "benchmarks" / "results" / "v0.4" / "real_agent_tests.json"
 OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 TARGET_URL = "https://blog.cloudflare.com/markdown-for-agents/"
@@ -204,13 +203,46 @@ def run_agy_test() -> dict[str, Any]:
         }
 
 
+def run_opencode_test() -> dict[str, Any]:
+    if not shutil.which("opencode"):
+        return {"platform": "opencode", "available": False, "passed": False, "error": "opencode CLI not found"}
+    with tempfile.TemporaryDirectory(prefix="aro_agent_opencode_") as tmp:
+        cache_file = Path(tmp) / "opencode_cache.sqlite3"
+        prompt = make_prompt(cache_file)
+        t0 = time.perf_counter()
+        proc = subprocess.run(
+            ["opencode", "run", "--archived", "--auto", prompt],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=150,
+        )
+        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        cache_created = cache_file.exists() and cache_file.stat().st_size > 0
+        answer = proc.stdout.strip() or proc.stderr.strip()
+        facts = check_facts(answer)
+        script_invoked = cache_created or ("aro_run.py" in (proc.stdout + proc.stderr))
+        return {
+            "platform": "opencode",
+            "available": True,
+            "returncode": proc.returncode,
+            "elapsed_ms": elapsed_ms,
+            "cache_side_effect_verified": cache_created,
+            "script_invoked": script_invoked,
+            "facts": facts,
+            "passed": bool(proc.returncode == 0 and script_invoked and facts["all_facts_passed"]),
+            "answer_preview": answer[:600],
+        }
+
+
 def main() -> int:
-    print("=== V0.2 Real End-to-End Agent Integration Tests ===", flush=True)
+    print("=== V0.4 Real End-to-End 4-Platform Agent Integration Tests ===", flush=True)
     results = []
     for name, fn in [
         ("claude-code", run_claude_test),
         ("codex", run_codex_test),
         ("antigravity", run_agy_test),
+        ("opencode", run_opencode_test),
     ]:
         print(f"Testing {name}...", flush=True)
         try:
