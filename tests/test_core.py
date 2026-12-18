@@ -297,3 +297,75 @@ def test_runner_ignores_polluted_pythonpath(tmp_path: Path):
     data = json.loads(proc.stdout)
     assert "entries" in data
 
+
+def test_optimizer_retains_short_kpi_stat_cards():
+    """Short KPI stat cards whose metric is in the heading must not be dropped or falsely deduplicated."""
+    page = ExtractedContent(
+        url="https://example.com/about",
+        final_url="https://example.com/about",
+        title="About Example Corp",
+        extraction_method="markdown_negotiated",
+        raw_token_estimate=200,
+        sections=[
+            SectionChunk(
+                heading="90% of our business enables positive sustainability impact",
+                content="for our customers",
+                source_url="https://example.com/about",
+            ),
+            SectionChunk(
+                heading="327,000 employees worldwide across 190 countries",
+                content="for our customers",
+                source_url="https://example.com/about",
+            ),
+        ],
+    )
+    opt = ContextOptimizer(max_tokens=1500)
+    ctx = opt.optimize("What is the sustainability impact and employee count?", [page])
+    assert "90% of our business enables positive sustainability impact" in ctx.markdown
+    assert "327,000 employees worldwide" in ctx.markdown
+    assert ctx.kept_sections == 2
+
+
+def test_detect_conflicts_ignores_corporate_financial_metrics():
+    """Distinct corporate financial figures (revenue, order intake, net income) are not product price conflicts."""
+    corp_sections = [
+        SectionChunk(
+            heading="FY2025 Financial Highlights",
+            content="Revenue reached €11.6 billion while order intake was €11.4 billion and net income totaled €2.1B.",
+            source_url="https://example.com/about",
+        ),
+        SectionChunk(
+            heading="Q1 Outlook",
+            content="Free cash flow improved to $1.8 billion; market cap stands at $140 billion.",
+            source_url="https://example.com/about",
+        ),
+    ]
+    assert detect_conflicts(corp_sections) == []
+
+    # Actual product pricing differences must still be flagged
+    product_sections = [
+        SectionChunk(
+            heading="Kit Option",
+            content="MK4S Kit price is $929.",
+            source_url="https://example.com/product",
+        ),
+        SectionChunk(
+            heading="Assembled Option",
+            content="MK4S Assembled price is $1,199.",
+            source_url="https://example.com/product",
+        ),
+    ]
+    conflicts = detect_conflicts(product_sections)
+    assert len(conflicts) == 1
+    assert "$929" in conflicts[0].values
+    assert "$1,199" in conflicts[0].values
+
+
+def test_telemetry_records_cpu_and_peak_memory(local_server: str, tmp_path: Path):
+    """ResearchPipeline must populate CPU time and peak Python heap memory metrics."""
+    pipe = ResearchPipeline(cache_path=tmp_path / "mem.sqlite3", use_cache=False)
+    report = pipe.research(f"{local_server}/overview.html", "What is the engine?")
+    assert report.telemetry.cpu_time_ms >= 0.0
+    assert report.telemetry.peak_memory_kb > 0.0
+
+

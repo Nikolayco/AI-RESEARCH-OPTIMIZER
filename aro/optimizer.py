@@ -54,7 +54,19 @@ UNCERTAINTY_RE = re.compile(
     re.IGNORECASE,
 )
 
-PRICE_VALUE_RE = re.compile(r"(?:USD|EUR|GBP|TRY|\$|€|£|₺)\s?\d[\d.,]*", re.IGNORECASE)
+PRICE_VALUE_RE = re.compile(
+    r"(?:USD|EUR|GBP|TRY|\$|€|£|₺)\s?\d[\d.,]*(?:\s?(?:billion|million|trillion|bn|mn|b|m)\b)?",
+    re.IGNORECASE,
+)
+
+CORPORATE_FINANCE_RE = re.compile(
+    r"\b(revenue|order intake|orders|net income|profit|ebitda?|free cash flow|cash flow|"
+    r"market cap|valuation|funding|earnings|dividend|sales|fiscal|quarter|q[1-4]\s*fy|fy\s*\d{2,4}|"
+    r"billion|million|trillion)\b",
+    re.IGNORECASE,
+)
+
+LARGE_SCALE_CURRENCY_RE = re.compile(r"(?:billion|million|trillion|bn|mn|\d[bm])$", re.IGNORECASE)
 
 
 def tokenize_terms(text: str) -> list[str]:
@@ -109,13 +121,24 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 
 
 def detect_conflicts(sections: list[SectionChunk]) -> list[ConflictNotice]:
-    """Detect conflicting numeric/pricing values across sections or sources instead of hiding them."""
+    """Detect conflicting numeric/pricing values across sections or sources instead of hiding them.
+
+    Excludes corporate financial statement metrics (e.g., revenue, order intake, net income,
+    billion/million-scale figures) so distinct financial KPIs are not mislabeled as product price conflicts.
+    """
     conflicts: list[ConflictNotice] = []
     price_sources: dict[str, set[str]] = {}
     for sec in sections:
-        for m in PRICE_VALUE_RE.findall(sec.content):
-            norm = re.sub(r"\s+", " ", m.strip().upper())
-            price_sources.setdefault(norm, set()).add(sec.source_url)
+        heading_is_corporate = bool(CORPORATE_FINANCE_RE.search(sec.heading))
+        for line in sec.content.splitlines():
+            if heading_is_corporate or CORPORATE_FINANCE_RE.search(line):
+                continue
+            for m in PRICE_VALUE_RE.findall(line):
+                cleaned_m = m.strip().rstrip(".,")
+                if LARGE_SCALE_CURRENCY_RE.search(cleaned_m):
+                    continue
+                norm = re.sub(r"\s+", " ", cleaned_m.upper())
+                price_sources.setdefault(norm, set()).add(sec.source_url)
 
     # If multiple distinct prices appear across different sources or alongside structured data, note them transparently
     if len(price_sources) >= 2:
@@ -184,13 +207,20 @@ class ContextOptimizer:
         for page in extracted_pages:
             for sec in page.sections:
                 cleaned = _strip_boilerplate_lines(sec.content)
-                if len(cleaned) < 20:
+                if not cleaned:
                     continue
-                h = hashlib.sha256(cleaned.lower().encode("utf-8")).hexdigest()
+                # Preserve short KPI stat cards when the heading itself carries substantive/numeric context
+                is_kpi_card = len(sec.heading) >= 12 and (
+                    bool(re.search(r"\d", sec.heading)) or (len(sec.heading) + len(cleaned) >= 30)
+                )
+                if len(cleaned) < 20 and not is_kpi_card:
+                    continue
+                dedup_text = f"{sec.heading}\n{cleaned}" if len(cleaned) < 40 else cleaned
+                h = hashlib.sha256(dedup_text.lower().encode("utf-8")).hexdigest()
                 if h in seen_hashes:
                     deduped += 1
                     continue
-                sig = _shingle_signature(cleaned)
+                sig = _shingle_signature(dedup_text)
                 if sig and any(_jaccard(sig, prev) >= 0.78 for prev in seen_sigs):
                     deduped += 1
                     continue

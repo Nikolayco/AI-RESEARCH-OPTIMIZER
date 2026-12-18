@@ -1,8 +1,10 @@
 # Benchmarks & Empirical Evaluation
 
-This document presents the complete benchmark methodology, raw dataset metrics, per-site breakdowns, advanced stress test results, and known methodological caveats for **AI Research Optimizer `v0.1.0`**.
+This document presents the initial `v0.1.0` benchmark methodology, raw dataset metrics, per-site breakdowns, and advanced stress test results.
 
-All numbers on this page are taken directly from committed raw JSON artifacts:
+> **V0.2 Repeated Validation Available:** For the **5× repeated cold/warm/304 validation**, equal-scope parity baseline, CPU/memory telemetry, multi-layer structured judge evaluation, and live end-to-end agent execution tests, see **[`docs/V02_VALIDATION_REPORT.md`](./V02_VALIDATION_REPORT.md)** and raw artifacts in [`benchmarks/results/v0.2/`](../benchmarks/results/v0.2/).
+
+All V0.1.0 numbers on this page are taken directly from committed raw JSON artifacts:
 - [`benchmarks/results/ab_benchmark_results.json`](../benchmarks/results/ab_benchmark_results.json) (Round 3 — current shipping behavior)
 - [`benchmarks/results/ab_benchmark_results_round1.json`](../benchmarks/results/ab_benchmark_results_round1.json) & [`ab_benchmark_results_round2.json`](../benchmarks/results/ab_benchmark_results_round2.json) (earlier iterations preserved for transparency)
 - [`benchmarks/results/advanced_tests_results.json`](../benchmarks/results/advanced_tests_results.json) (10 edge-case scenarios)

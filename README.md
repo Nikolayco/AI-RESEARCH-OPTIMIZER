@@ -307,6 +307,16 @@ Source data: [`benchmarks/results/ab_benchmark_results.json`](./benchmarks/resul
 ![Overall Cold-Cache Impact](./benchmarks/results/charts/04_overall_savings_summary.png)
 ![Token Comparison per Site](./benchmarks/results/charts/01_token_comparison.png)
 
+### V0.2 Repeated Validation Highlights (5× Trials × 10 Sites, Equal-Scope Parity)
+
+Full methodology, cold vs. warm vs. HTTP 304 statistics (mean/median/min/max), CPU/memory telemetry, structured judge audit, and live agent execution tests are published in [docs/V02_VALIDATION_REPORT.md](./docs/V02_VALIDATION_REPORT.md) (`benchmarks/results/v0.2/`):
+
+- **Network Wire Transfer vs. Equal-Scope Parity (5× mean):** Cold **`-6.34%`** (`1,296.6 KB → 1,214.4 KB`), Warm Local Cache **`-70.71%`** (`379.7 KB`, 7/10 sites `0 B`; 3/10 honor `Cache-Control: private/no-store`), Forced HTTP 304 Revalidation **`-60.70%`** (`509.6 KB`).
+- **Content Payload Tokens (`tiktoken`):** **`-76.96%`** (`116,527 → 26,847`).
+- **Local Resource Footprint (5× mean):** Pipeline wall time **`-25.96%`** cold / **`-34.04%`** warm; Python CPU time **`-31.42%`** cold; peak Python heap memory **`-17.50%`** cold.
+- **Multi-Layer Accuracy:** Rule-based accuracy **`89.33% → 98.67%`** (`74/75` facts, `+9.33 pp`; 9/10 sites `100%`). Independent structured judge (30 questions): Normal Parity `24 correct / 6 partial / 7 errors` vs. ARO V0.2 **`28 correct / 2 partial / 0 errors`**.
+- **Real End-to-End Agent Tests:** Confirmed live script invocation (`aro_run.py`), SQLite cache side-effect, and `5/5` factual accuracy on **OpenAI Codex** and **Google Antigravity** (`Claude Code` was quota-blocked during the run window and is reported honestly in [`real_agent_tests.json`](./benchmarks/results/v0.2/real_agent_tests.json)).
+
 ### Repeat-Visit Cache & Advanced Edge-Case Suite (10/10 Passed)
 
 - **Live Repeat Visit (`ocw.mit.edu`):** Cold fetch `10,218 B` (`517.7 ms`) → Warm local cache **`0 B`** (`133.3 ms`, `-74.3%` time) → Forced live **`HTTP 304 Not Modified`** **`0 B`** body (`195.4 ms`, `-62.3%` time).
@@ -358,7 +368,7 @@ AI-RESEARCH-OPTIMIZER/
 ├── scripts/                      # Portable runner (`aro_run.py`), installer, platform verifier
 ├── references/                   # Progressive-disclosure technical references for agents
 ├── benchmarks/                   # 10-site A/B suite, advanced stress tests, charts, raw JSON
-├── tests/                        # Automated pytest suite (9 tests + PYTHONPATH isolation)
+├── tests/                        # Automated pytest suite (12 tests + PYTHONPATH isolation)
 ├── examples/                     # Sample research task definitions
 └── docs/                         # Architecture, benchmarks, installation, usage, platform guides
 ```
@@ -371,8 +381,7 @@ AI-RESEARCH-OPTIMIZER/
 - **No Anti-Bot or CAPTCHA Bypass:** Sites enforcing WAF blocks or rate limits (`403`/`429`) are reported honestly without attempting circumvention.
 - **Scanned Image-Only PDFs:** `pypdf` extracts embedded text layers only; scanned documents require external OCR.
 - **Cold-Cache Bandwidth on HTML-Only Origins:** When a server exposes only a single HTML representation, first-visit wire bytes cannot be reduced; bandwidth savings come from `text/markdown`/API origins and repeat-visit caching (`0 B` / `HTTP 304`).
-- **Short KPI Stat Cards (Known V0.1 Issue):** In `aro/optimizer.py`, sections with body text shorter than 20 characters are currently filtered out, which can drop short KPI stat cards whose primary figure lives in the heading (observed on Siemens' `90%` sustainability card in V0.1).
-- **Benchmark Sample Size:** Current A/B results reflect a single cold-cache pass per site and rule-based fact matching rather than multi-run repeated trials with human/blind-judge auditing.
+- **Live-Web Benchmark Drift:** Static keyword rubrics decay when live websites update published figures (observed in V0.2 when Siemens updated its sustainability figure from `694 Mt` to `972 Mt CO₂e`). Independent human scoring columns remain blank in [`human_eval_rubric.csv`](./benchmarks/results/v0.2/human_eval_rubric.csv) for external reviewers.
 
 ---
 
@@ -384,11 +393,12 @@ AI-RESEARCH-OPTIMIZER/
 - [x] Platform adapters and installer (`Antigravity`, `Claude Code`, `Codex`, `OpenCode`, `Hermes`, `OpenClaw`, `--target`)
 - [x] Initial 10-site A/B benchmark, 10 advanced edge-case tests, and automated `pytest` suite (9/9)
 
-### V0.2 — Improved Benchmark Reliability and Repeated Testing *(Planned)*
-- [ ] 5× repeated trials per site with mean, median, min, and max statistics (cold vs. warm cache)
-- [ ] Equal-scope parity baseline when follow-up pages are fetched
-- [ ] CPU time and peak memory telemetry alongside network and token metrics
-- [ ] Fix short KPI stat card retention and corporate-metric price-conflict false positives
+### V0.2 — Improved Benchmark Reliability and Repeated Testing *(Completed)*
+- [x] 5× repeated trials per site with mean, median, min, and max statistics (cold vs. warm cache vs. HTTP 304)
+- [x] Equal-scope parity baseline when follow-up pages are fetched
+- [x] CPU time and peak memory telemetry alongside network and token metrics
+- [x] Fix short KPI stat card retention and corporate-metric price-conflict false positives
+- [x] Multi-layer accuracy evaluation (rule-based + blind structured judge + blank human evaluation rubric CSV) and live end-to-end agent tests ([docs/V02_VALIDATION_REPORT.md](./docs/V02_VALIDATION_REPORT.md))
 
 ### V0.3 — Better Content Completeness and Semantic Verification *(Planned)*
 - [ ] Multi-layer accuracy evaluation combining rule checks, blind LLM-as-a-Judge auditing, and human evaluation rubrics

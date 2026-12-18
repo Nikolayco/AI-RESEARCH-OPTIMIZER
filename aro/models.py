@@ -52,6 +52,8 @@ class TelemetrySummary:
     extraction_ms: float = 0.0
     optimization_ms: float = 0.0
     total_ms: float = 0.0
+    cpu_time_ms: float = 0.0
+    peak_memory_kb: float = 0.0
     payload_tokens_estimated: int = 0
     raw_content_tokens_estimated: int = 0
     token_reduction_pct: float = 0.0

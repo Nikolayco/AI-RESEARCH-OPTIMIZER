@@ -1,0 +1,4331 @@
+{
+  "aggregate": {
+    "aro_version": "0.2.0",
+    "timestamp_utc": "2026-12-18T20:28:43+00:00",
+    "environment": {
+      "python": "3.13.5",
+      "os": "Linux 6.12.118+deb13-amd64",
+      "machine": "x86_64",
+      "llm_backend": "codex",
+      "llm_model_flag": "codex (gpt-5.6-luna, reasoning=low)",
+      "judge_model_flag": "codex (gpt-5.6-luna, reasoning=low)",
+      "hardware_energy_rapl": {
+        "available": false,
+        "path": "/sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj",
+        "reason": "Permission denied for non-root user; hardware energy is NOT measured or fabricated"
+      }
+    },
+    "sites_tested": 10,
+    "questions_tested": 30,
+    "trials_per_site": 5,
+    "total_facts_evaluated": 75,
+    "ten_site_totals_across_trials": {
+      "normal_single": {
+        "wire_bytes": {
+          "mean": 1118258.2,
+          "median": 1118276,
+          "min": 1118186,
+          "max": 1118366
+        },
+        "payload_tokens_tiktoken": {
+          "mean": 107792.4,
+          "median": 107791,
+          "min": 107784,
+          "max": 107801
+        },
+        "pipeline_ms": {
+          "mean": 21660.21,
+          "median": 20732.32,
+          "min": 19368.4,
+          "max": 26594.52
+        },
+        "cpu_time_ms": {
+          "mean": 19020.0,
+          "median": 18245.98,
+          "min": 16999.1,
+          "max": 23203.25
+        },
+        "peak_memory_kb_per_run": {
+          "mean": 6800.42,
+          "median": 7403.04,
+          "min": 1986.06,
+          "max": 11679.91
+        }
+      },
+      "normal_parity": {
+        "wire_bytes": {
+          "mean": 1296551,
+          "median": 1295990,
+          "min": 1295906,
+          "max": 1298189
+        },
+        "payload_tokens_tiktoken": {
+          "mean": 116526.8,
+          "median": 116526,
+          "min": 116511,
+          "max": 116540
+        },
+        "pipeline_ms": {
+          "mean": 23788.82,
+          "median": 22826.64,
+          "min": 22155.68,
+          "max": 28498.72
+        },
+        "cpu_time_ms": {
+          "mean": 20647.41,
+          "median": 19877.07,
+          "min": 19197.11,
+          "max": 24587.48
+        },
+        "peak_memory_kb_per_run": {
+          "mean": 8375.29,
+          "median": 7403.04,
+          "min": 1986.06,
+          "max": 27445.01
+        },
+        "llm_ms_total": 136498.06,
+        "end_to_end_ms_mean": 160286.88
+      },
+      "aro_cold": {
+        "wire_bytes": {
+          "mean": 1214378.4,
+          "median": 1214281,
+          "min": 1214225,
+          "max": 1214617
+        },
+        "payload_tokens_tiktoken": {
+          "mean": 26847,
+          "median": 26847,
+          "min": 26847,
+          "max": 26847
+        },
+        "pipeline_ms": {
+          "mean": 17613.03,
+          "median": 17549.96,
+          "min": 15399.71,
+          "max": 20260.96
+        },
+        "cpu_time_ms": {
+          "mean": 14159.76,
+          "median": 14090.71,
+          "min": 12527.62,
+          "max": 15460.78
+        },
+        "peak_memory_kb_per_run": {
+          "mean": 6909.96,
+          "median": 5740.92,
+          "min": 567.39,
+          "max": 25801.06
+        },
+        "llm_ms_total": 146038.35,
+        "end_to_end_ms_mean": 163651.38
+      },
+      "aro_warm": {
+        "wire_bytes": {
+          "mean": 379699.2,
+          "median": 379740,
+          "min": 379476,
+          "max": 379846
+        },
+        "pipeline_ms": {
+          "mean": 15690.52,
+          "median": 16189.45,
+          "min": 14036.06,
+          "max": 16799.13
+        },
+        "cpu_time_ms": {
+          "mean": 13804.57,
+          "median": 14311.31,
+          "min": 12190.88,
+          "max": 14886.68
+        },
+        "peak_memory_kb_per_run": {
+          "mean": 6072.97,
+          "median": 5564.56,
+          "min": 573.52,
+          "max": 24180.82
+        },
+        "end_to_end_ms_mean": 161728.87
+      },
+      "aro_revalidate_304": {
+        "wire_bytes": {
+          "mean": 509589,
+          "median": 509436,
+          "min": 507457,
+          "max": 511794
+        },
+        "pipeline_ms": {
+          "mean": 17366.44,
+          "median": 16963.81,
+          "min": 16100.95,
+          "max": 19847.63
+        }
+      }
+    },
+    "llm_and_accuracy": {
+      "normal_single": {
+        "api_prompt_tokens": 280763,
+        "api_completion_tokens": 2583,
+        "list_price_cost_usd": 0.293678,
+        "facts_found_v02": 67,
+        "accuracy_pct_v02": 89.33
+      },
+      "normal_parity": {
+        "api_prompt_tokens": 289474,
+        "api_completion_tokens": 2620,
+        "list_price_cost_usd": 0.302574,
+        "facts_found_v02": 67,
+        "accuracy_pct_v02": 89.33,
+        "judge_correct": 24,
+        "judge_partial": 6,
+        "judge_incorrect": 0,
+        "judge_hallucination_items": 7
+      },
+      "aro": {
+        "api_prompt_tokens": 200963,
+        "api_completion_tokens": 3058,
+        "list_price_cost_usd": 0.216253,
+        "facts_found_v01_rules": 73,
+        "accuracy_pct_v01_rules": 97.33,
+        "facts_found_v02": 74,
+        "accuracy_pct_v02": 98.67,
+        "judge_correct": 28,
+        "judge_partial": 2,
+        "judge_incorrect": 0,
+        "judge_hallucination_items": 0
+      }
+    },
+    "savings_vs_normal_parity": {
+      "cold_wire_bytes_saving_pct": 6.34,
+      "warm_wire_bytes_saving_pct": 70.71,
+      "revalidate_wire_bytes_saving_pct": 60.7,
+      "payload_tokens_saving_pct": 76.96,
+      "api_prompt_tokens_saving_pct": 30.58,
+      "list_price_cost_saving_pct": 28.53,
+      "cold_pipeline_time_saving_pct": 25.96,
+      "warm_pipeline_time_saving_pct": 34.04,
+      "accuracy_delta_pp_v02": 9.33
+    },
+    "v01_reference_aggregate": {
+      "sites_tested": 10,
+      "model": "haiku",
+      "total_facts_evaluated": 75,
+      "normal_totals": {
+        "wire_bytes": 1114619,
+        "decoded_bytes": 3959465,
+        "http_requests": 10,
+        "payload_tokens_tiktoken": 107253,
+        "api_prompt_tokens": 189743,
+        "api_completion_tokens": 11981,
+        "total_ms": 91839.33,
+        "facts_found": 69,
+        "facts_missing": 6,
+        "accuracy_pct": 92.0,
+        "avg_source_accuracy_pct": 100.0,
+        "api_cost_usd": 0.013663,
+        "list_price_cost_usd": 0.249648
+      },
+      "skill_totals": {
+        "wire_bytes": 1209999,
+        "decoded_bytes": 4576785,
+        "http_requests": 18,
+        "payload_tokens_tiktoken": 26761,
+        "api_prompt_tokens": 64471,
+        "api_completion_tokens": 10961,
+        "total_ms": 89881.37,
+        "facts_found": 73,
+        "facts_missing": 2,
+        "accuracy_pct": 97.33,
+        "avg_source_accuracy_pct": 100.0,
+        "api_cost_usd": 0.018373,
+        "list_price_cost_usd": 0.119276
+      },
+      "overall_savings": {
+        "wire_bytes_saving_pct": -8.56,
+        "decoded_bytes_saving_pct": -15.59,
+        "payload_tokens_saving_pct": 75.05,
+        "api_prompt_tokens_saving_pct": 66.02,
+        "time_saving_pct": 2.13,
+        "accuracy_delta_pp": 5.33
+      }
+    }
+  },
+  "sites": [
+    {
+      "id": "01_automotive_renault",
+      "sector": "Otomotiv",
+      "site_name": "Renault UK Official (Clio E-Tech Full Hybrid)",
+      "url": "https://www.renault.co.uk/hybrid-cars/clio/specifications.html",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 0,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 62334,
+            "median": 62334,
+            "min": 62334,
+            "max": 62334
+          },
+          "decoded_bytes": {
+            "mean": 432262,
+            "median": 432262,
+            "min": 432262,
+            "max": 432262
+          },
+          "pipeline_ms": {
+            "mean": 1487.15,
+            "median": 1535.37,
+            "min": 1266.8,
+            "max": 1627.71
+          },
+          "cpu_time_ms": {
+            "mean": 1300.78,
+            "median": 1340.11,
+            "min": 1067.0,
+            "max": 1419.53
+          },
+          "peak_memory_kb": {
+            "mean": 6903.57,
+            "median": 6876.08,
+            "min": 6873.56,
+            "max": 7015.6
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 4843,
+            "median": 4843,
+            "min": 4843,
+            "max": 4843
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 62334,
+            "median": 62334,
+            "min": 62334,
+            "max": 62334
+          },
+          "decoded_bytes": {
+            "mean": 432262,
+            "median": 432262,
+            "min": 432262,
+            "max": 432262
+          },
+          "pipeline_ms": {
+            "mean": 1487.15,
+            "median": 1535.37,
+            "min": 1266.8,
+            "max": 1627.71
+          },
+          "cpu_time_ms": {
+            "mean": 1300.78,
+            "median": 1340.11,
+            "min": 1067.0,
+            "max": 1419.53
+          },
+          "peak_memory_kb": {
+            "mean": 6903.57,
+            "median": 6876.08,
+            "min": 6873.56,
+            "max": 7015.6
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 4843,
+            "median": 4843,
+            "min": 4843,
+            "max": 4843
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 62334,
+            "median": 62334,
+            "min": 62334,
+            "max": 62334
+          },
+          "decoded_bytes": {
+            "mean": 432262,
+            "median": 432262,
+            "min": 432262,
+            "max": 432262
+          },
+          "pipeline_ms": {
+            "mean": 1199.83,
+            "median": 996.85,
+            "min": 784.38,
+            "max": 2385.88
+          },
+          "cpu_time_ms": {
+            "mean": 1052.41,
+            "median": 823.58,
+            "min": 699.76,
+            "max": 2090.15
+          },
+          "peak_memory_kb": {
+            "mean": 12626.35,
+            "median": 9334.57,
+            "min": 9328.61,
+            "max": 25801.06
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2422,
+            "median": 2422,
+            "min": 2422,
+            "max": 2422
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 737.9,
+            "median": 665.72,
+            "min": 610.45,
+            "max": 908.88
+          },
+          "cpu_time_ms": {
+            "mean": 722.18,
+            "median": 660.56,
+            "min": 608.77,
+            "max": 874.5
+          },
+          "peak_memory_kb": {
+            "mean": 7121.45,
+            "median": 7118.54,
+            "min": 7112.86,
+            "max": 7129.68
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2422,
+            "median": 2422,
+            "min": 2422,
+            "max": 2422
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 62334,
+            "median": 62334,
+            "min": 62334,
+            "max": 62334
+          },
+          "decoded_bytes": {
+            "mean": 432262,
+            "median": 432262,
+            "min": 432262,
+            "max": 432262
+          },
+          "pipeline_ms": {
+            "mean": 1025.42,
+            "median": 936.52,
+            "min": 811.83,
+            "max": 1267.2
+          },
+          "cpu_time_ms": {
+            "mean": 847.82,
+            "median": 753.5,
+            "min": 689.08,
+            "max": 1042.81
+          },
+          "peak_memory_kb": {
+            "mean": 9329.01,
+            "median": 9328.0,
+            "min": 9325.27,
+            "max": 9335.06
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 22178,
+          "api_completion_tokens": 221,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.023283,
+          "llm_ms": 11650.57,
+          "score_v01": {
+            "total_facts": 10,
+            "facts_found": 10,
+            "facts_missing": 0,
+            "found_ids": [
+              "engine_type",
+              "displacement",
+              "power",
+              "torque",
+              "gearbox",
+              "drive",
+              "mpg",
+              "co2",
+              "boot_min",
+              "boot_max"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 10,
+            "facts_found": 10,
+            "facts_missing": 0,
+            "found_ids": [
+              "engine_type",
+              "displacement",
+              "power",
+              "torque",
+              "gearbox",
+              "drive",
+              "mpg",
+              "co2",
+              "boot_min",
+              "boot_max"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour usage limit has been reached.\n\n1. Engine type: full hybrid E-Tech 145 auto; displacement: 1,598 cc; maximum power: 145 hp / 105 kW; maximum torque: 205 Nm.\n\n2. Gearbox: automatic; forward gears: 4-speed gearbox with 2 additional motors; driven wheels: FWD.\n\n3. Combined WLTP fuel consumption: 65.7 MPG; CO₂ emissions: 95 g/km; boot volume: minimum 254 litres, maximum 1,006 litres.\n\nSource: [Renault Clio specifications](https://www.renault.co.uk/hybrid-cars/clio/specifications.html)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 22178,
+          "api_completion_tokens": 221,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.023283,
+          "llm_ms": 11650.57,
+          "score_v02": {
+            "total_facts": 10,
+            "facts_found": 10,
+            "facts_missing": 0,
+            "found_ids": [
+              "engine_type",
+              "displacement",
+              "power",
+              "torque",
+              "gearbox",
+              "drive",
+              "mpg",
+              "co2",
+              "boot_min",
+              "boot_max"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Engine type: full hybrid E-Tech 145 auto; induction capacity: 1598 cc; maximum power: 145 hp / 105 kW; maximum torque: 205 Nm.",
+                "model_answer": "Full hybrid E-Tech 145 auto; 1,598 cc; 145 hp / 105 kW; 205 Nm.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Gearbox type: automatic; number of forward gears: 4 speed gearbox with 2 additional motors; wheels driven: FWD.",
+                "model_answer": "Automatic gearbox; 4-speed gearbox with 2 additional motors; FWD.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Configured MPG Combined: 65.7; Combined CO2: 95 g/km; minimum boot volume: 254 litres; maximum boot volume: 1006 litres.",
+                "model_answer": "65.7 MPG combined; 95 g/km CO₂; minimum boot volume 254 litres and maximum 1,006 litres.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour usage limit has been reached.\n\n1. Engine type: full hybrid E-Tech 145 auto; displacement: 1,598 cc; maximum power: 145 hp / 105 kW; maximum torque: 205 Nm.\n\n2. Gearbox: automatic; forward gears: 4-speed gearbox with 2 additional motors; driven wheels: FWD.\n\n3. Combined WLTP fuel consumption: 65.7 MPG; CO₂ emissions: 95 g/km; boot volume: minimum 254 litres, maximum 1,006 litres.\n\nSource: [Renault Clio specifications](https://www.renault.co.uk/hybrid-cars/clio/specifications.html)"
+        },
+        "aro": {
+          "api_prompt_tokens": 19838,
+          "api_completion_tokens": 216,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.020918,
+          "llm_ms": 11960.65,
+          "score_v01": {
+            "total_facts": 10,
+            "facts_found": 10,
+            "facts_missing": 0,
+            "found_ids": [
+              "engine_type",
+              "displacement",
+              "power",
+              "torque",
+              "gearbox",
+              "drive",
+              "mpg",
+              "co2",
+              "boot_min",
+              "boot_max"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 10,
+            "facts_found": 10,
+            "facts_missing": 0,
+            "found_ids": [
+              "engine_type",
+              "displacement",
+              "power",
+              "torque",
+              "gearbox",
+              "drive",
+              "mpg",
+              "co2",
+              "boot_min",
+              "boot_max"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Engine type: full hybrid E-Tech 145 auto; displacement: 1598 cc; maximum power: 145 hp / 105 kW; maximum torque: 205 Nm.",
+                "model_answer": "Full hybrid E-Tech 145 auto; 1598 cc; 145 hp / 105 kW; 205 Nm.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Gearbox: automatic; 4-speed gearbox with 2 additional motors; wheels driven: FWD.",
+                "model_answer": "Automatic; 4-speed gearbox with 2 additional motors; FWD.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Configured MPG Combined: 65.7; Combined CO2: 95 g/km; minimum boot volume: 254 litres; maximum boot volume: 1006 litres; emissions test method: WLTP.",
+                "model_answer": "65.7 MPG combined; 95 g/km CO2; boot volume 254 litres minimum and 1006 litres maximum.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been used.\n\n1. Engine: full hybrid E-Tech 145 auto; displacement: 1598 cc; maximum power: 145 hp / 105 kW; maximum torque: 205 Nm.\n\n2. Gearbox: automatic; forward gears: 4-speed gearbox with 2 additional motors; driven wheels: FWD.\n\n3. Combined WLTP fuel consumption: 65.7 MPG; CO₂ emissions: 95 g/km; boot volume: minimum 254 litres, maximum 1006 litres.\n\nSource: [Renault Clio specifications](https://www.renault.co.uk/hybrid-cars/clio/specifications.html)"
+        }
+      }
+    },
+    {
+      "id": "02_ecommerce_prusa",
+      "sector": "E-ticaret",
+      "site_name": "Prusa Research Official Store (Original Prusa MK4S)",
+      "url": "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [
+        "https://help.prusa3d.com/article/refunds-returns_2286"
+      ],
+      "parity_distinct_from_single": true,
+      "warm_context_identical_trials": 0,
+      "aro_conflicts_count": 1,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 122147.4,
+            "median": 122158,
+            "min": 122039,
+            "max": 122200
+          },
+          "decoded_bytes": {
+            "mean": 836018.6,
+            "median": 836019,
+            "min": 836018,
+            "max": 836019
+          },
+          "pipeline_ms": {
+            "mean": 2043.14,
+            "median": 2100.81,
+            "min": 1921.07,
+            "max": 2129.43
+          },
+          "cpu_time_ms": {
+            "mean": 1473.23,
+            "median": 1447.69,
+            "min": 1391.79,
+            "max": 1569.91
+          },
+          "peak_memory_kb": {
+            "mean": 11676.91,
+            "median": 11676.51,
+            "min": 11674.11,
+            "max": 11679.91
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 12493.4,
+            "median": 12492,
+            "min": 12485,
+            "max": 12502
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 300440.2,
+            "median": 299916,
+            "min": 299758,
+            "max": 302113
+          },
+          "decoded_bytes": {
+            "mean": 2079764,
+            "median": 2079018,
+            "min": 2078996,
+            "max": 2080907
+          },
+          "pipeline_ms": {
+            "mean": 4171.75,
+            "median": 4102.32,
+            "min": 3852.89,
+            "max": 4840.63
+          },
+          "cpu_time_ms": {
+            "mean": 3100.64,
+            "median": 3078.78,
+            "min": 2776.02,
+            "max": 3638.72
+          },
+          "peak_memory_kb": {
+            "mean": 27425.68,
+            "median": 27425.15,
+            "min": 27406.96,
+            "max": 27445.01
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 21227.8,
+            "median": 21227,
+            "min": 21212,
+            "max": 21241
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 299893.4,
+            "median": 299821,
+            "min": 299772,
+            "max": 300061
+          },
+          "decoded_bytes": {
+            "mean": 2078997.6,
+            "median": 2078997,
+            "min": 2078996,
+            "max": 2079002
+          },
+          "pipeline_ms": {
+            "mean": 3283.3,
+            "median": 3060.61,
+            "min": 3032.68,
+            "max": 4212.03
+          },
+          "cpu_time_ms": {
+            "mean": 2304.35,
+            "median": 2166.08,
+            "min": 2146.82,
+            "max": 2859.13
+          },
+          "peak_memory_kb": {
+            "mean": 24233.78,
+            "median": 24186.67,
+            "min": 24183.08,
+            "max": 24413.91
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3255,
+            "median": 3255,
+            "min": 3255,
+            "max": 3255
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 299978.4,
+            "median": 300017,
+            "min": 299751,
+            "max": 300123
+          },
+          "decoded_bytes": {
+            "mean": 2078998.2,
+            "median": 2078996,
+            "min": 2078996,
+            "max": 2079002
+          },
+          "pipeline_ms": {
+            "mean": 3382.48,
+            "median": 3466.31,
+            "min": 2972.01,
+            "max": 3677.92
+          },
+          "cpu_time_ms": {
+            "mean": 2413.03,
+            "median": 2437.64,
+            "min": 2124.04,
+            "max": 2642.84
+          },
+          "peak_memory_kb": {
+            "mean": 24176.85,
+            "median": 24177.21,
+            "min": 24172.3,
+            "max": 24180.82
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3255,
+            "median": 3255,
+            "min": 3255,
+            "max": 3255
+          },
+          "local_cache_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 300019.2,
+            "median": 299831,
+            "min": 297900,
+            "max": 302228
+          },
+          "decoded_bytes": {
+            "mean": 2079805.4,
+            "median": 2079223,
+            "min": 2078995,
+            "max": 2080908
+          },
+          "pipeline_ms": {
+            "mean": 3236.95,
+            "median": 3295.23,
+            "min": 2871.29,
+            "max": 3588.34
+          },
+          "cpu_time_ms": {
+            "mean": 2280.04,
+            "median": 2343.84,
+            "min": 2016.14,
+            "max": 2539.38
+          },
+          "peak_memory_kb": {
+            "mean": 24190.52,
+            "median": 24184.18,
+            "min": 24178.36,
+            "max": 24205.69
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 29865,
+          "api_completion_tokens": 389,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.03181,
+          "llm_ms": 16842.8,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 7,
+            "facts_missing": 1,
+            "found_ids": [
+              "price",
+              "build_vol",
+              "filament",
+              "layer_height",
+              "extruder",
+              "weight",
+              "warranty_shipping"
+            ],
+            "missing_ids": [
+              "stock"
+            ],
+            "accuracy_pct": 87.5,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 7,
+            "facts_missing": 1,
+            "found_ids": [
+              "price",
+              "build_vol",
+              "filament",
+              "layer_height",
+              "extruder",
+              "weight",
+              "warranty_shipping"
+            ],
+            "missing_ids": [
+              "stock"
+            ],
+            "accuracy_pct": 87.5,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. **Price and availability:** **$929** for the assembled Original Prusa MK4S 3D Printer. Status: **High Demand — Estimated leadtime 3–4 weeks**.  \n   Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n2. **Specifications:**\n\n   - Build volume: **250 × 210 × 220 mm** (**9.84 × 8.3 × 8.6 in**)\n   - Filament diameter: **1.75 mm**\n   - Layer height range: **0.05–0.30 mm**\n   - Extruder: **Nextruder, Direct Drive, E3D V6 compatible (with adapter)**\n   - Weight: **7 kg**\n\n   Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n3. **Store links/policies:**\n\n   - Warranty: **Yes** — https://help.prusa3d.com/article/warranty_2288\n   - Shipping information: **Yes** — https://help.prusa3d.com/article/shipping-information_2297\n   - Refunds/returns: **Yes** — https://help.prusa3d.com/article/refunds-returns_2286\n\n   Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 38576,
+          "api_completion_tokens": 426,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.040706,
+          "llm_ms": 15506.08,
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 7,
+            "facts_missing": 1,
+            "found_ids": [
+              "price",
+              "build_vol",
+              "filament",
+              "layer_height",
+              "extruder",
+              "weight",
+              "warranty_shipping"
+            ],
+            "missing_ids": [
+              "stock"
+            ],
+            "accuracy_pct": 87.5,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Assembled price is $929; reference checklist says stock is In stock.",
+                "model_answer": "Reported $929 and claimed High Demand with an estimated 3–4 week lead time.",
+                "missing_info": [
+                  "In stock availability status"
+                ],
+                "incorrect_info": [
+                  "High Demand status and estimated 3–4 week lead time are not supported and conflict with the listed In stock status."
+                ],
+                "source_accuracy": "exact_url",
+                "verdict": "partial"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Build volume 250 × 210 × 220 mm; filament diameter 1.75 mm; layer height 0.05–0.30 mm; extruder Nextruder Direct Drive; weight 7 kg.",
+                "model_answer": "Provided all five required specifications and added imperial dimensions and E3D V6 compatibility details.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Links are provided for Warranty, Shipping information, and Refunds & returns.",
+                "model_answer": "Correctly provided all three policy links and additionally claimed eligible returns may be made within 60 days after delivery.",
+                "missing_info": [],
+                "incorrect_info": [
+                  "The 60-day return-period claim is not supported by the provided source excerpt."
+                ],
+                "source_accuracy": "exact_url",
+                "verdict": "partial"
+              }
+            ],
+            "correct_count": 1,
+            "partial_count": 2,
+            "incorrect_count": 0,
+            "hallucination_items": 2
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. **Price and availability:** **$929** for the assembled Original Prusa MK4S 3D Printer. Availability: **High Demand — Estimated lead time 3–4 weeks.**  \n   Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n2. **Specifications:**\n\n   - Build volume: **250 × 210 × 220 mm** (**9.84 × 8.3 × 8.6 in**)\n   - Filament diameter: **1.75 mm**\n   - Layer height: **0.05–0.30 mm**\n   - Extruder: **Nextruder, Direct Drive, E3D V6 compatible (with adapter)**\n   - Weight: **7 kg**\n\n   Source: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/\n\n3. **Links and policies:** Yes. The store provides links for:\n\n   - Warranty: https://help.prusa3d.com/article/warranty_2288\n   - Shipping information: https://help.prusa3d.com/article/shipping-information_2297\n   - Refunds and returns: https://help.prusa3d.com/article/refunds-returns_2286\n\n   The refunds and returns source states that eligible returns may be made within **60 days after delivery**."
+        },
+        "aro": {
+          "api_prompt_tokens": 20675,
+          "api_completion_tokens": 434,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022845,
+          "llm_ms": 16344.13,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "price",
+              "stock",
+              "build_vol",
+              "filament",
+              "layer_height",
+              "extruder",
+              "weight",
+              "warranty_shipping"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "price",
+              "stock",
+              "build_vol",
+              "filament",
+              "layer_height",
+              "extruder",
+              "weight",
+              "warranty_shipping"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "The product is listed at USD 929.000000 and marked InStock.",
+                "model_answer": "USD 929.000000; InStock.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Build volume 250 x 210 x 220 mm; filament diameter 1.75 mm; layer height 0.05-0.30 mm; extruder Nextruder Direct Drive, E3D V6 compatible; weight 7 kg.",
+                "model_answer": "Correctly provided all five requested specifications, including equivalent unit conversions.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "The sources include a refunds/returns policy link and policy details. The provided excerpt does not show a warranty or general shipping-information link or policy.",
+                "model_answer": "Reported that warranty and shipping information were not found, and that refunds/returns information was provided with a link and policy summary.",
+                "missing_info": [
+                  "Whether the store provides warranty and shipping links or policies, as required by the checklist."
+                ],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "partial"
+              }
+            ],
+            "correct_count": 2,
+            "partial_count": 1,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. **Price and availability:** USD 929.000000; **InStock**.  \n   Source: [https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/](https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/)\n\n2. **Specifications:**\n\n   - Build volume: 250 × 210 × 220 mm (9.84 × 8.3 × 8.6 in)\n   - Filament diameter: 1.75 mm\n   - Layer height range: 0.05–0.30 mm\n   - Extruder: Nextruder, Direct Drive, E3D V6 compatible (with adapter)\n   - Weight: 7 kg\n\n   Source: [https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/](https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/)\n\n3. **Policies and links:**\n\n   - Warranty: Not found in provided source.\n   - Shipping information: Not found in provided source.\n   - Refunds/returns: Yes. The provided source includes a refunds and returns policy stating that only the initial shipping cost is refunded and return shipping is not covered.  \n     Source: [https://help.prusa3d.com/article/refunds-returns_2286](https://help.prusa3d.com/article/refunds-returns_2286)"
+        }
+      }
+    },
+    {
+      "id": "03_tech_cloudflare_blog",
+      "sector": "Teknoloji",
+      "site_name": "Cloudflare Official Blog (Markdown for Agents)",
+      "url": "https://blog.cloudflare.com/markdown-for-agents/",
+      "trials": 5,
+      "strategy": "markdown_negotiated",
+      "format_used": "markdown_negotiated",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 5,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 55095,
+            "median": 55098,
+            "min": 55026,
+            "max": 55150
+          },
+          "decoded_bytes": {
+            "mean": 324716,
+            "median": 324716,
+            "min": 324716,
+            "max": 324716
+          },
+          "pipeline_ms": {
+            "mean": 1919.7,
+            "median": 1937.23,
+            "min": 1790.19,
+            "max": 2049.13
+          },
+          "cpu_time_ms": {
+            "mean": 1756.81,
+            "median": 1765.51,
+            "min": 1632.14,
+            "max": 1893.83
+          },
+          "peak_memory_kb": {
+            "mean": 9219.95,
+            "median": 9219.86,
+            "min": 9219.75,
+            "max": 9220.35
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 13183,
+            "median": 13183,
+            "min": 13183,
+            "max": 13183
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 55095,
+            "median": 55098,
+            "min": 55026,
+            "max": 55150
+          },
+          "decoded_bytes": {
+            "mean": 324716,
+            "median": 324716,
+            "min": 324716,
+            "max": 324716
+          },
+          "pipeline_ms": {
+            "mean": 1919.7,
+            "median": 1937.23,
+            "min": 1790.19,
+            "max": 2049.13
+          },
+          "cpu_time_ms": {
+            "mean": 1756.81,
+            "median": 1765.51,
+            "min": 1632.14,
+            "max": 1893.83
+          },
+          "peak_memory_kb": {
+            "mean": 9219.95,
+            "median": 9219.86,
+            "min": 9219.75,
+            "max": 9220.35
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 13183,
+            "median": 13183,
+            "min": 13183,
+            "max": 13183
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 6176.6,
+            "median": 6183,
+            "min": 6130,
+            "max": 6221
+          },
+          "decoded_bytes": {
+            "mean": 18845,
+            "median": 18845,
+            "min": 18845,
+            "max": 18845
+          },
+          "pipeline_ms": {
+            "mean": 505.92,
+            "median": 305.17,
+            "min": 288.21,
+            "max": 1312.03
+          },
+          "cpu_time_ms": {
+            "mean": 137.28,
+            "median": 137.13,
+            "min": 104.42,
+            "max": 176.18
+          },
+          "peak_memory_kb": {
+            "mean": 696.06,
+            "median": 690.44,
+            "min": 690.4,
+            "max": 718.49
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3200,
+            "median": 3200,
+            "min": 3200,
+            "max": 3200
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 75.29,
+            "median": 70.03,
+            "min": 68.94,
+            "max": 90.2
+          },
+          "cpu_time_ms": {
+            "mean": 75.27,
+            "median": 70.02,
+            "min": 68.93,
+            "max": 90.17
+          },
+          "peak_memory_kb": {
+            "mean": 641.74,
+            "median": 641.69,
+            "min": 641.69,
+            "max": 641.92
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3200,
+            "median": 3200,
+            "min": 3200,
+            "max": 3200
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 6165.4,
+            "median": 6163,
+            "min": 6152,
+            "max": 6191
+          },
+          "decoded_bytes": {
+            "mean": 18845,
+            "median": 18845,
+            "min": 18845,
+            "max": 18845
+          },
+          "pipeline_ms": {
+            "mean": 293.78,
+            "median": 295.73,
+            "min": 266.25,
+            "max": 333.37
+          },
+          "cpu_time_ms": {
+            "mean": 128.92,
+            "median": 130.05,
+            "min": 98.04,
+            "max": 159.93
+          },
+          "peak_memory_kb": {
+            "mean": 680.19,
+            "median": 679.8,
+            "min": 679.79,
+            "max": 681.67
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 30441,
+          "api_completion_tokens": 215,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.031516,
+          "llm_ms": 12444.89,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "accept_hdr",
+              "reduction_pct",
+              "html_tokens",
+              "md_tokens",
+              "x_md_tokens",
+              "content_signal",
+              "plans"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "accept_hdr",
+              "reduction_pct",
+              "html_tokens",
+              "md_tokens",
+              "x_md_tokens",
+              "content_signal",
+              "plans"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. The `Accept` HTTP request header with `text/markdown` as an option triggers Markdown for Agents.\n\n2. The blog post reports an **80% reduction**: **16,180 tokens in HTML** versus **3,150 tokens in Markdown**.\n\n3. Returned headers:\n\n   - `x-markdown-tokens`: estimated Markdown token count\n   - `content-signal: ai-train=yes, search=yes, ai-input=yes`: permits AI training, search, and AI input/agentic use\n\n   Available in Beta at no cost for **Pro, Business, Enterprise, and SSL for SaaS** customers.\n\nSource: [Cloudflare — Introducing Markdown for Agents](https://blog.cloudflare.com/markdown-for-agents/)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 30441,
+          "api_completion_tokens": 215,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.031516,
+          "llm_ms": 12444.89,
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "accept_hdr",
+              "reduction_pct",
+              "html_tokens",
+              "md_tokens",
+              "x_md_tokens",
+              "content_signal",
+              "plans"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Accept: text/markdown triggers Markdown for Agents.",
+                "model_answer": "The Accept HTTP request header with text/markdown triggers Markdown for Agents.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "80% token reduction; 16,180 HTML tokens versus 3,150 Markdown tokens.",
+                "model_answer": "Reports an 80% reduction, with 16,180 HTML tokens versus 3,150 Markdown tokens.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Returns x-markdown-tokens and content-signal headers; available for Pro, Business, Enterprise, and SSL for SaaS plans.",
+                "model_answer": "Lists x-markdown-tokens, content-signal with ai-train=yes, search=yes, ai-input=yes, and availability for Pro, Business, Enterprise, and SSL for SaaS customers.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. The `Accept` HTTP request header with `text/markdown` as an option triggers Markdown for Agents.\n\n2. The blog post reports an **80% reduction**: **16,180 tokens in HTML** versus **3,150 tokens in Markdown**.\n\n3. Returned headers:\n\n   - `x-markdown-tokens`: estimated Markdown token count\n   - `content-signal: ai-train=yes, search=yes, ai-input=yes`: permits AI training, search, and AI input/agentic use\n\n   Available in Beta at no cost for **Pro, Business, Enterprise, and SSL for SaaS** customers.\n\nSource: [Cloudflare — Introducing Markdown for Agents](https://blog.cloudflare.com/markdown-for-agents/)"
+        },
+        "aro": {
+          "api_prompt_tokens": 20644,
+          "api_completion_tokens": 271,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.021999,
+          "llm_ms": 13223.52,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "accept_hdr",
+              "reduction_pct",
+              "html_tokens",
+              "md_tokens",
+              "x_md_tokens",
+              "content_signal",
+              "plans"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "accept_hdr",
+              "reduction_pct",
+              "html_tokens",
+              "md_tokens",
+              "x_md_tokens",
+              "content_signal",
+              "plans"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "The client must add the Accept negotiation header with text/markdown, shown as Accept: text/markdown.",
+                "model_answer": "Accept: text/markdown, or Accept with text/markdown as an option.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "The post reports an 80% reduction: 16,180 HTML tokens versus 3,150 Markdown tokens.",
+                "model_answer": "80% reduction; 16,180 HTML tokens versus 3,150 Markdown tokens.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Responses include x-markdown-tokens, illustrated as 725, and content-signal: ai-train=yes, search=yes, ai-input=yes. The feature is available at no cost for Pro, Business, Enterprise, and SSL for SaaS customers.",
+                "model_answer": "Lists x-markdown-tokens: 725, content-signal with ai-train=yes, search=yes, ai-input=yes, and Pro, Business, Enterprise, plus SSL for SaaS customers.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been used.\n\n1. The HTTP request header is `Accept: text/markdown` (or `Accept` with `text/markdown` as an option).  \n   Source: https://blog.cloudflare.com/markdown-for-agents/\n\n2. The post reports an **80% reduction**: **16,180 tokens in HTML** versus **3,150 tokens in Markdown**.  \n   Source: https://blog.cloudflare.com/markdown-for-agents/\n\n3. Returned headers:\n\n   - `x-markdown-tokens: 725` — estimated Markdown token count.\n   - `content-signal: ai-train=yes, search=yes, ai-input=yes` — permits AI training, search results, and AI input, including agentic use.\n\n   Markdown for Agents is available in Beta at no cost for **Pro, Business, and Enterprise plans**, as well as **SSL for SaaS customers**.  \n   Source: https://blog.cloudflare.com/markdown-for-agents/"
+        }
+      }
+    },
+    {
+      "id": "04_news_bbc",
+      "sector": "Haber",
+      "site_name": "BBC News Technology",
+      "url": "https://www.bbc.co.uk/news/articles/c804wv23dk5yo",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 1,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [
+        "Incomplete facet coverage (50%); missing: specifications"
+      ],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 65565.8,
+            "median": 65568,
+            "min": 65553,
+            "max": 65570
+          },
+          "decoded_bytes": {
+            "mean": 416288,
+            "median": 416288,
+            "min": 416288,
+            "max": 416288
+          },
+          "pipeline_ms": {
+            "mean": 882.84,
+            "median": 825.69,
+            "min": 778.85,
+            "max": 1131.89
+          },
+          "cpu_time_ms": {
+            "mean": 791.09,
+            "median": 744.61,
+            "min": 681.18,
+            "max": 1017.24
+          },
+          "peak_memory_kb": {
+            "mean": 5761.23,
+            "median": 5760.13,
+            "min": 5758.65,
+            "max": 5765.26
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 4616,
+            "median": 4616,
+            "min": 4616,
+            "max": 4616
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 65565.8,
+            "median": 65568,
+            "min": 65553,
+            "max": 65570
+          },
+          "decoded_bytes": {
+            "mean": 416288,
+            "median": 416288,
+            "min": 416288,
+            "max": 416288
+          },
+          "pipeline_ms": {
+            "mean": 882.84,
+            "median": 825.69,
+            "min": 778.85,
+            "max": 1131.89
+          },
+          "cpu_time_ms": {
+            "mean": 791.09,
+            "median": 744.61,
+            "min": 681.18,
+            "max": 1017.24
+          },
+          "peak_memory_kb": {
+            "mean": 5761.23,
+            "median": 5760.13,
+            "min": 5758.65,
+            "max": 5765.26
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 4616,
+            "median": 4616,
+            "min": 4616,
+            "max": 4616
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 66436.8,
+            "median": 66439,
+            "min": 66424,
+            "max": 66441
+          },
+          "decoded_bytes": {
+            "mean": 422383,
+            "median": 422383,
+            "min": 422383,
+            "max": 422383
+          },
+          "pipeline_ms": {
+            "mean": 900.12,
+            "median": 811.4,
+            "min": 703.36,
+            "max": 1310.43
+          },
+          "cpu_time_ms": {
+            "mean": 592.61,
+            "median": 576.13,
+            "min": 527.05,
+            "max": 684.13
+          },
+          "peak_memory_kb": {
+            "mean": 6954.41,
+            "median": 6954.59,
+            "min": 6952.65,
+            "max": 6955.54
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1703,
+            "median": 1703,
+            "min": 1703,
+            "max": 1703
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 65565.8,
+            "median": 65568,
+            "min": 65553,
+            "max": 65570
+          },
+          "decoded_bytes": {
+            "mean": 416288,
+            "median": 416288,
+            "min": 416288,
+            "max": 416288
+          },
+          "pipeline_ms": {
+            "mean": 708.64,
+            "median": 659.8,
+            "min": 646.28,
+            "max": 871.78
+          },
+          "cpu_time_ms": {
+            "mean": 573.48,
+            "median": 531.4,
+            "min": 506.35,
+            "max": 735.98
+          },
+          "peak_memory_kb": {
+            "mean": 6953.14,
+            "median": 6950.95,
+            "min": 6950.89,
+            "max": 6956.55
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1703,
+            "median": 1703,
+            "min": 1703,
+            "max": 1703
+          },
+          "local_cache_hits": {
+            "mean": 2,
+            "median": 2,
+            "min": 2,
+            "max": 2
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 65565.8,
+            "median": 65568,
+            "min": 65553,
+            "max": 65570
+          },
+          "decoded_bytes": {
+            "mean": 416288,
+            "median": 416288,
+            "min": 416288,
+            "max": 416288
+          },
+          "pipeline_ms": {
+            "mean": 764.41,
+            "median": 828.07,
+            "min": 623.4,
+            "max": 860.73
+          },
+          "cpu_time_ms": {
+            "mean": 608.31,
+            "median": 666.48,
+            "min": 480.22,
+            "max": 696.62
+          },
+          "peak_memory_kb": {
+            "mean": 6951.94,
+            "median": 6951.03,
+            "min": 6950.9,
+            "max": 6953.43
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 21985,
+          "api_completion_tokens": 148,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022725,
+          "llm_ms": 12082.7,
+          "score_v01": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "orgs",
+              "cni",
+              "minister",
+              "plan",
+              "penalties",
+              "extortion"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "orgs",
+              "cni",
+              "minister",
+              "plan",
+              "penalties",
+              "extortion"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. Publicly funded organisations and firms behind critical national infrastructure, including hospitals, schools, councils, power stations and train companies.\n\n2. Security Minister Dan Jarvis, as part of the government’s forthcoming National Cyber Action Plan.\n\n3. Organisations could face sanctions or fines for paying hackers. Yes, the ban also covers extortion attacks involving stolen private data when IT systems are left intact.\n\nSource: [BBC News](https://www.bbc.co.uk/news/articles/c804wv23dk5yo)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 21985,
+          "api_completion_tokens": 148,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022725,
+          "llm_ms": 12082.7,
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "orgs",
+              "cni",
+              "minister",
+              "plan",
+              "penalties",
+              "extortion"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Hospitals, schools, councils, power stations and train companies are among organisations barred from paying hacker ransoms; publicly funded organisations and firms behind critical national infrastructure are covered.",
+                "model_answer": "Publicly funded organisations and critical national infrastructure firms, including hospitals, schools, councils, power stations and train companies.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Security Minister Dan Jarvis will unveil the measures as part of the government's forthcoming National Cyber Action Plan.",
+                "model_answer": "Security Minister Dan Jarvis, as part of the government's forthcoming National Cyber Action Plan.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Organisations could face sanctions or fines for paying hackers; the ban also applies to extortion attacks involving stolen private data while IT systems remain intact.",
+                "model_answer": "Organisations could face sanctions or fines, and the ban covers extortion attacks involving stolen private data when IT systems are left intact.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. Publicly funded organisations and firms behind critical national infrastructure, including hospitals, schools, councils, power stations and train companies.\n\n2. Security Minister Dan Jarvis, as part of the government’s forthcoming National Cyber Action Plan.\n\n3. Organisations could face sanctions or fines for paying hackers. Yes, the ban also covers extortion attacks involving stolen private data when IT systems are left intact.\n\nSource: [BBC News](https://www.bbc.co.uk/news/articles/c804wv23dk5yo)"
+        },
+        "aro": {
+          "api_prompt_tokens": 19094,
+          "api_completion_tokens": 193,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.020059,
+          "llm_ms": 16329.4,
+          "score_v01": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "orgs",
+              "cni",
+              "minister",
+              "plan",
+              "penalties",
+              "extortion"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "orgs",
+              "cni",
+              "minister",
+              "plan",
+              "penalties",
+              "extortion"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Hospitals, schools, councils, power stations and train companies are among the organisations barred from paying hacker ransoms; publicly funded organisations and firms behind critical national infrastructure are covered.",
+                "model_answer": "Publicly funded organisations and firms behind critical national infrastructure, including hospitals, schools, councils, power stations and train companies, will be barred from paying hacker ransoms.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Security Minister Dan Jarvis will unveil the measures in the government's forthcoming National Cyber Action Plan.",
+                "model_answer": "Security Minister Dan Jarvis is unveiling the measures as part of the government's forthcoming National Cyber Action Plan.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Organisations that pay hackers could face sanctions or fines. The bans also apply to extortion attacks involving stolen private data while IT systems remain intact.",
+                "model_answer": "Organisations could face sanctions or fines if they pay hackers. The ban also covers extortion attacks involving stolen private data while IT systems remain intact.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. Publicly funded organisations and firms behind critical national infrastructure, including hospitals, schools, councils, power stations and train companies, will be barred from paying hacker ransoms.\n\n2. Security Minister Dan Jarvis is unveiling the measures as part of the government’s forthcoming National Cyber Action Plan.\n\n3. Organisations could face sanctions or fines if they pay hackers. Yes, the ban also covers extortion attacks involving stolen private data while IT systems remain intact.\n\nSource: [BBC News](https://www.bbc.co.uk/news/articles/c804wv23dk5yo)"
+        }
+      }
+    },
+    {
+      "id": "05_corporate_siemens",
+      "sector": "Kurumsal şirket",
+      "site_name": "Siemens Global Official (About Us)",
+      "url": "https://www.siemens.com/global/en/company/about.html",
+      "trials": 5,
+      "strategy": "markdown_negotiated",
+      "format_used": "markdown_negotiated",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 1,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 16204,
+            "median": 16204,
+            "min": 16204,
+            "max": 16204
+          },
+          "decoded_bytes": {
+            "mean": 111788,
+            "median": 111788,
+            "min": 111788,
+            "max": 111788
+          },
+          "pipeline_ms": {
+            "mean": 1209.83,
+            "median": 1188.6,
+            "min": 1132.95,
+            "max": 1287.29
+          },
+          "cpu_time_ms": {
+            "mean": 435.13,
+            "median": 430.43,
+            "min": 375.73,
+            "max": 517.62
+          },
+          "peak_memory_kb": {
+            "mean": 1996.05,
+            "median": 1997.46,
+            "min": 1986.06,
+            "max": 2000.06
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1717,
+            "median": 1717,
+            "min": 1717,
+            "max": 1717
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 16204,
+            "median": 16204,
+            "min": 16204,
+            "max": 16204
+          },
+          "decoded_bytes": {
+            "mean": 111788,
+            "median": 111788,
+            "min": 111788,
+            "max": 111788
+          },
+          "pipeline_ms": {
+            "mean": 1209.83,
+            "median": 1188.6,
+            "min": 1132.95,
+            "max": 1287.29
+          },
+          "cpu_time_ms": {
+            "mean": 435.13,
+            "median": 430.43,
+            "min": 375.73,
+            "max": 517.62
+          },
+          "peak_memory_kb": {
+            "mean": 1996.05,
+            "median": 1997.46,
+            "min": 1986.06,
+            "max": 2000.06
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1717,
+            "median": 1717,
+            "min": 1717,
+            "max": 1717
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "decoded_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "pipeline_ms": {
+            "mean": 950.25,
+            "median": 1010.57,
+            "min": 650.84,
+            "max": 1310.32
+          },
+          "cpu_time_ms": {
+            "mean": 128.7,
+            "median": 138.71,
+            "min": 93.96,
+            "max": 166.25
+          },
+          "peak_memory_kb": {
+            "mean": 572.27,
+            "median": 567.52,
+            "min": 567.39,
+            "max": 591.14
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3267,
+            "median": 3267,
+            "min": 3267,
+            "max": 3267
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "decoded_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "pipeline_ms": {
+            "mean": 805.33,
+            "median": 724.03,
+            "min": 678.23,
+            "max": 978.12
+          },
+          "cpu_time_ms": {
+            "mean": 115.58,
+            "median": 112.64,
+            "min": 87.38,
+            "max": 153.28
+          },
+          "peak_memory_kb": {
+            "mean": 573.71,
+            "median": 573.7,
+            "min": 573.52,
+            "max": 573.95
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3267,
+            "median": 3267,
+            "min": 3267,
+            "max": 3267
+          },
+          "local_cache_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "decoded_bytes": {
+            "mean": 14155,
+            "median": 14155,
+            "min": 14155,
+            "max": 14155
+          },
+          "pipeline_ms": {
+            "mean": 820.75,
+            "median": 900.58,
+            "min": 570.6,
+            "max": 928.19
+          },
+          "cpu_time_ms": {
+            "mean": 136.35,
+            "median": 117.04,
+            "min": 98.04,
+            "max": 187.66
+          },
+          "peak_memory_kb": {
+            "mean": 573.57,
+            "median": 573.57,
+            "min": 573.39,
+            "max": 573.8
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 19102,
+          "api_completion_tokens": 260,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.020402,
+          "llm_ms": 13539.26,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 2,
+            "facts_missing": 5,
+            "found_ids": [
+              "founded",
+              "countries"
+            ],
+            "missing_ids": [
+              "sectors",
+              "divisions",
+              "employees",
+              "revenue",
+              "co2_avoided"
+            ],
+            "accuracy_pct": 28.6,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 2,
+            "facts_missing": 5,
+            "found_ids": [
+              "founded",
+              "countries"
+            ],
+            "missing_ids": [
+              "sectors",
+              "divisions",
+              "employees",
+              "revenue",
+              "co2_avoided"
+            ],
+            "accuracy_pct": 28.6,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. **Core sectors/businesses highlighted:** Industrial AI, smart factories, sustainable cities, digital transformation, automation, electrification, and sustainable transport solutions. Specific Siemens businesses or divisions are **Not found in provided source**.\n\n2. **FY2025 Germany figures:** Employees: **Not found in provided source**. Customers: **Not found in provided source**. Revenue: **Not found in provided source**. Order intake: **Not found in provided source**. Founding year: **1847**.\n\n3. **Global reach and sustainability impact:** Siemens operates in **over 200 countries**. Its technologies have avoided **972 Mt of CO₂e** over their lifetime since fiscal year 2023. **56.3%** of revenue is EU taxonomy aligned. Exact source: [https://www.siemens.com/en-us/company/about/](https://www.siemens.com/en-us/company/about/)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 19102,
+          "api_completion_tokens": 260,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.020402,
+          "llm_ms": 13539.26,
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 2,
+            "facts_missing": 5,
+            "found_ids": [
+              "founded",
+              "countries"
+            ],
+            "missing_ids": [
+              "sectors",
+              "divisions",
+              "employees",
+              "revenue",
+              "co2_avoided"
+            ],
+            "accuracy_pct": 28.6,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "The checklist identifies sectors as Industry, infrastructure, transportation, and industrial AI, with divisions Digital Industries, Mobility, and Healthineers.",
+                "model_answer": "Listed industrial AI, smart factories, sustainable cities, digital transformation, automation, electrification, and sustainable transport; stated specific divisions were not found.",
+                "missing_info": [
+                  "Industry",
+                  "Infrastructure",
+                  "Transportation as a core sector",
+                  "Digital Industries",
+                  "Mobility",
+                  "Healthineers"
+                ],
+                "incorrect_info": [
+                  "Claim that specific Siemens businesses or divisions were not found."
+                ],
+                "source_accuracy": "missing_or_wrong",
+                "verdict": "partial"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Founded in 1847; approximately 86,000 Germany employees, €11.6 billion FY2025 revenue, plus FY2025 customers and order intake figures are required by the checklist.",
+                "model_answer": "Reported only the founding year, 1847, and said employees, customers, revenue, and order intake were not found.",
+                "missing_info": [
+                  "Approximately 86,000 employees in Germany",
+                  "FY2025 Germany customers figure",
+                  "€11.6 billion FY2025 Germany revenue",
+                  "FY2025 Germany order intake figure"
+                ],
+                "incorrect_info": [
+                  "Claim that the required FY2025 Germany figures were not found."
+                ],
+                "source_accuracy": "missing_or_wrong",
+                "verdict": "partial"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Siemens operates in over 200 countries; the checklist reports 694 million metric tons CO2e avoided and 90% of business.",
+                "model_answer": "Correctly reported over 200 countries, but reported 972 Mt CO2e avoided and 56.3% EU taxonomy-aligned revenue.",
+                "missing_info": [
+                  "694 million metric tons CO2e avoided",
+                  "90% of business"
+                ],
+                "incorrect_info": [
+                  "Reported 972 Mt CO2e avoided instead of the required 694 million metric tons.",
+                  "Presented 56.3% EU taxonomy-aligned revenue instead of the required 90% business metric."
+                ],
+                "source_accuracy": "domain_only",
+                "verdict": "partial"
+              }
+            ],
+            "correct_count": 0,
+            "partial_count": 3,
+            "incorrect_count": 0,
+            "hallucination_items": 4
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. **Core sectors/businesses highlighted:** Industrial AI, smart factories, sustainable cities, digital transformation, automation, electrification, and sustainable transport solutions. Specific Siemens businesses or divisions are **Not found in provided source**.\n\n2. **FY2025 Germany figures:** Employees: **Not found in provided source**. Customers: **Not found in provided source**. Revenue: **Not found in provided source**. Order intake: **Not found in provided source**. Founding year: **1847**.\n\n3. **Global reach and sustainability impact:** Siemens operates in **over 200 countries**. Its technologies have avoided **972 Mt of CO₂e** over their lifetime since fiscal year 2023. **56.3%** of revenue is EU taxonomy aligned. Exact source: [https://www.siemens.com/en-us/company/about/](https://www.siemens.com/en-us/company/about/)"
+        },
+        "aro": {
+          "api_prompt_tokens": 20657,
+          "api_completion_tokens": 326,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022287,
+          "llm_ms": 14275.78,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 6,
+            "facts_missing": 1,
+            "found_ids": [
+              "sectors",
+              "divisions",
+              "founded",
+              "employees",
+              "revenue",
+              "countries"
+            ],
+            "missing_ids": [
+              "co2_avoided"
+            ],
+            "accuracy_pct": 85.7,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 6,
+            "facts_missing": 1,
+            "found_ids": [
+              "sectors",
+              "divisions",
+              "founded",
+              "employees",
+              "revenue",
+              "countries"
+            ],
+            "missing_ids": [
+              "co2_avoided"
+            ],
+            "accuracy_pct": 85.7,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Siemens highlights industry, infrastructure, and transportation, plus industrial AI; German industrial businesses include Siemens Digital Industries, Siemens Mobility, and Siemens Healthineers.",
+                "model_answer": "Industry, infrastructure, transportation; Siemens Digital Industries, Siemens Mobility, and Siemens Healthineers.",
+                "missing_info": [
+                  "Industrial AI"
+                ],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "partial"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Approximately 86,000 employees, over 50,000 customers, €11.6 billion revenue, and €11.4 billion order intake in fiscal year 2025; Siemens has a history since 1847.",
+                "model_answer": "Approximately 86,000 employees, over 50,000 customers, €11.6 billion revenue, €11.4 billion order intake, and founding year 1847.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "Siemens operates in over 200 countries; customer avoided emissions are 972 million metric tons CO2e, and 56.3% of revenue is EU taxonomy aligned.",
+                "model_answer": "Over 200 countries; 972 Mt CO2e avoided; 56.3% EU taxonomy-aligned revenue.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 2,
+            "partial_count": 1,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been used up.\n\n1. **Core sectors:** Industry, infrastructure, and transportation.  \n   **Named Siemens businesses/divisions:** Siemens Digital Industries, Siemens Mobility, and Siemens Healthineers.  \n   **Source:** [Siemens About Us](https://www.siemens.com/global/en/company/about.html)\n\n2. **FY2025 Germany figures and founding year:**\n   - Employees: approximately **86,000**\n   - Customers: **over 50,000**\n   - Revenue: **€11.6 billion**\n   - Order intake: **€11.4 billion**\n   - Founding year: **1847**  \n   **Source:** [Siemens About Us](https://www.siemens.com/global/en/company/about.html)\n\n3. **Global reach and sustainability metrics:**\n   - Global reach: **over 200 countries**\n   - Customer avoided emissions: **972 Mt CO₂e**, over the lifetime of technologies sold since fiscal year 2023\n   - EU taxonomy-aligned revenue: **56.3%**  \n   **Source:** [Siemens About Us](https://www.siemens.com/global/en/company/about.html)"
+        }
+      }
+    },
+    {
+      "id": "06_catalog_apple_mba",
+      "sector": "Ürün katalogları",
+      "site_name": "Apple Official Catalog (MacBook Air Tech Specs)",
+      "url": "https://www.apple.com/macbook-air/specs/",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 2,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 52242,
+            "median": 52242,
+            "min": 52242,
+            "max": 52242
+          },
+          "decoded_bytes": {
+            "mean": 324609,
+            "median": 324609,
+            "min": 324609,
+            "max": 324609
+          },
+          "pipeline_ms": {
+            "mean": 1287.53,
+            "median": 1279.38,
+            "min": 1183.2,
+            "max": 1391.19
+          },
+          "cpu_time_ms": {
+            "mean": 1235.73,
+            "median": 1224.27,
+            "min": 1134.31,
+            "max": 1337.15
+          },
+          "peak_memory_kb": {
+            "mean": 7794.38,
+            "median": 7793.85,
+            "min": 7793.7,
+            "max": 7796.5
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 8297,
+            "median": 8297,
+            "min": 8297,
+            "max": 8297
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 52242,
+            "median": 52242,
+            "min": 52242,
+            "max": 52242
+          },
+          "decoded_bytes": {
+            "mean": 324609,
+            "median": 324609,
+            "min": 324609,
+            "max": 324609
+          },
+          "pipeline_ms": {
+            "mean": 1287.53,
+            "median": 1279.38,
+            "min": 1183.2,
+            "max": 1391.19
+          },
+          "cpu_time_ms": {
+            "mean": 1235.73,
+            "median": 1224.27,
+            "min": 1134.31,
+            "max": 1337.15
+          },
+          "peak_memory_kb": {
+            "mean": 7794.38,
+            "median": 7793.85,
+            "min": 7793.7,
+            "max": 7796.5
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 8297,
+            "median": 8297,
+            "min": 8297,
+            "max": 8297
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 52242,
+            "median": 52242,
+            "min": 52242,
+            "max": 52242
+          },
+          "decoded_bytes": {
+            "mean": 324609,
+            "median": 324609,
+            "min": 324609,
+            "max": 324609
+          },
+          "pipeline_ms": {
+            "mean": 954.22,
+            "median": 888.25,
+            "min": 817.72,
+            "max": 1268.37
+          },
+          "cpu_time_ms": {
+            "mean": 825.76,
+            "median": 823.87,
+            "min": 771.62,
+            "max": 871.19
+          },
+          "peak_memory_kb": {
+            "mean": 5739.95,
+            "median": 5739.69,
+            "min": 5738.67,
+            "max": 5741.11
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2891,
+            "median": 2891,
+            "min": 2891,
+            "max": 2891
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 736.83,
+            "median": 743.96,
+            "min": 696.88,
+            "max": 775.49
+          },
+          "cpu_time_ms": {
+            "mean": 735.25,
+            "median": 743.7,
+            "min": 696.33,
+            "max": 773.22
+          },
+          "peak_memory_kb": {
+            "mean": 5371.03,
+            "median": 5370.37,
+            "min": 5366.68,
+            "max": 5379.7
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2891,
+            "median": 2891,
+            "min": 2891,
+            "max": 2891
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 52242,
+            "median": 52242,
+            "min": 52242,
+            "max": 52242
+          },
+          "decoded_bytes": {
+            "mean": 324609,
+            "median": 324609,
+            "min": 324609,
+            "max": 324609
+          },
+          "pipeline_ms": {
+            "mean": 936.4,
+            "median": 879.33,
+            "min": 773.78,
+            "max": 1149.79
+          },
+          "cpu_time_ms": {
+            "mean": 886.02,
+            "median": 833.36,
+            "min": 728.8,
+            "max": 1090.7
+          },
+          "peak_memory_kb": {
+            "mean": 5738.06,
+            "median": 5738.09,
+            "min": 5737.94,
+            "max": 5738.14
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 25687,
+          "api_completion_tokens": 361,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.027492,
+          "llm_ms": 15569.07,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "chip",
+              "cpu_gpu",
+              "bandwidth",
+              "display",
+              "memory",
+              "storage",
+              "battery",
+              "ports"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "chip",
+              "cpu_gpu",
+              "bandwidth",
+              "display",
+              "memory",
+              "storage",
+              "battery",
+              "ports"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. **Base chip:** Apple M5 chip; **10-core CPU** (4 super cores, 6 efficiency cores), **8-core GPU**, **16-core Neural Engine**, and **153GB/s memory bandwidth**.\n\n2. **13.6-inch display:** **13.6-inch** diagonal; **2560-by-1664** native resolution at 224 pixels per inch; **500 nits** brightness.\n\n3. **Options and connectivity:**  \n   - Unified memory: **16GB**, configurable to **24GB or 32GB**  \n   - SSD storage: **512GB**, configurable to **1TB, 2TB, or 4TB**  \n   - Battery life: **Up to 18 hours** video streaming; **up to 15 hours** wireless web  \n   - Charging/ports: **MagSafe 3 charging port**, **two Thunderbolt 4 (USB-C) ports** supporting charging, DisplayPort, Thunderbolt 4 up to **40Gb/s**, and USB 4 up to **40Gb/s**; **3.5 mm headphone jack**\n\nSource: [https://www.apple.com/macbook-air/specs/](https://www.apple.com/macbook-air/specs/)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 25687,
+          "api_completion_tokens": 361,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.027492,
+          "llm_ms": 15569.07,
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "chip",
+              "cpu_gpu",
+              "bandwidth",
+              "display",
+              "memory",
+              "storage",
+              "battery",
+              "ports"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Apple M5 chip; 10-core CPU; 8-core GPU; 16-core Neural Engine; 153GB/s memory bandwidth.",
+                "model_answer": "Apple M5 chip with 10-core CPU, 8-core GPU, 16-core Neural Engine, and 153GB/s memory bandwidth.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "13.6-inch display; 2560-by-1664 native resolution; 500 nits brightness.",
+                "model_answer": "13.6-inch display, 2560-by-1664 native resolution, and 500 nits brightness.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "16GB unified memory configurable to 24GB or 32GB; 512GB SSD configurable to 1TB, 2TB, or 4TB; up to 18 hours video streaming and 15 hours wireless web; MagSafe 3, two Thunderbolt 4 USB-C ports, and 3.5mm headphone jack.",
+                "model_answer": "16GB unified memory configurable to 24GB or 32GB; 512GB SSD configurable to 1TB, 2TB, or 4TB; up to 18 hours video streaming and 15 hours wireless web; MagSafe 3, two Thunderbolt 4 USB-C ports, and 3.5mm headphone jack.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. **Base chip:** Apple M5 chip; **10-core CPU** (4 super cores, 6 efficiency cores), **8-core GPU**, **16-core Neural Engine**, and **153GB/s memory bandwidth**.\n\n2. **13.6-inch display:** **13.6-inch** diagonal; **2560-by-1664** native resolution at 224 pixels per inch; **500 nits** brightness.\n\n3. **Options and connectivity:**  \n   - Unified memory: **16GB**, configurable to **24GB or 32GB**  \n   - SSD storage: **512GB**, configurable to **1TB, 2TB, or 4TB**  \n   - Battery life: **Up to 18 hours** video streaming; **up to 15 hours** wireless web  \n   - Charging/ports: **MagSafe 3 charging port**, **two Thunderbolt 4 (USB-C) ports** supporting charging, DisplayPort, Thunderbolt 4 up to **40Gb/s**, and USB 4 up to **40Gb/s**; **3.5 mm headphone jack**\n\nSource: [https://www.apple.com/macbook-air/specs/](https://www.apple.com/macbook-air/specs/)"
+        },
+        "aro": {
+          "api_prompt_tokens": 20312,
+          "api_completion_tokens": 386,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022242,
+          "llm_ms": 15846.97,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "chip",
+              "cpu_gpu",
+              "bandwidth",
+              "display",
+              "memory",
+              "storage",
+              "battery",
+              "ports"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "chip",
+              "cpu_gpu",
+              "bandwidth",
+              "display",
+              "memory",
+              "storage",
+              "battery",
+              "ports"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Apple M5 chip; 10-core CPU with 4 super cores and 6 efficiency cores; 8-core GPU; 16-core Neural Engine; 153GB/s memory bandwidth.",
+                "model_answer": "States Apple M5, 10-core CPU, 8-core GPU, 16-core Neural Engine, and 153GB/s memory bandwidth.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "13.6-inch display; 2560-by-1664 native resolution at 224 pixels per inch; 500 nits brightness.",
+                "model_answer": "States 13.6-inch diagonal, 2560-by-1664 native resolution, and 500 nits brightness.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "16GB unified memory configurable to 24GB or 32GB; 512GB SSD configurable to 1TB, 2TB, or 4TB; up to 18 hours video streaming and 15 hours wireless web; MagSafe 3 charging port, 3.5 mm headphone jack, and two Thunderbolt 4 USB-C ports supporting charging, DisplayPort, Thunderbolt 4 up to 40Gb/s, and USB 4 up to 40Gb/s.",
+                "model_answer": "Lists the unified memory, SSD, battery life, MagSafe 3, headphone jack, and two Thunderbolt 4 ports with their supported functions and speeds.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because the 5-hour Claude limit has been reached; saving will resume after 11:46 PM.\n\n1. **Base chip:** Apple M5 chip; **10-core CPU** with 4 super cores and 6 efficiency cores; **8-core GPU**; **16-core Neural Engine**; **153GB/s memory bandwidth**.  \n   Source: https://www.apple.com/macbook-air/specs/\n\n2. **13.6-inch model display:** 13.6-inch diagonal; **2560-by-1664 native resolution** at 224 pixels per inch; **500 nits brightness**.  \n   Source: https://www.apple.com/macbook-air/specs/\n\n3. **Options and connectivity:**\n\n   - Unified memory: **16GB**, configurable to **24GB or 32GB**; also **24GB**, configurable to **32GB**.\n   - SSD storage: **512GB**, configurable to **1TB, 2TB, or 4TB**; or **1TB**, configurable to **2TB or 4TB**.\n   - Battery life: **Up to 18 hours video streaming** and **up to 15 hours wireless web**.\n   - Charging/ports: **MagSafe 3 charging port**, **3.5 mm headphone jack**, and **two Thunderbolt 4 (USB-C) ports** supporting charging, DisplayPort, Thunderbolt 4 up to **40Gb/s**, and USB 4 up to **40Gb/s**.  \n   Source: https://www.apple.com/macbook-air/specs/"
+        }
+      }
+    },
+    {
+      "id": "07_docs_cloudflare_workers",
+      "sector": "Teknik dokümantasyon",
+      "site_name": "Cloudflare Workers Official Docs (Platform Limits)",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "trials": 5,
+      "strategy": "markdown_negotiated",
+      "format_used": "markdown_negotiated",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 5,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 40639,
+            "median": 40639,
+            "min": 40639,
+            "max": 40639
+          },
+          "decoded_bytes": {
+            "mean": 262285,
+            "median": 262285,
+            "min": 262285,
+            "max": 262285
+          },
+          "pipeline_ms": {
+            "mean": 1745.35,
+            "median": 1725.77,
+            "min": 1668.06,
+            "max": 1930.58
+          },
+          "cpu_time_ms": {
+            "mean": 1574.51,
+            "median": 1531.14,
+            "min": 1497.08,
+            "max": 1761.81
+          },
+          "peak_memory_kb": {
+            "mean": 8858.44,
+            "median": 8860.99,
+            "min": 8847.06,
+            "max": 8862.38
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 15111,
+            "median": 15111,
+            "min": 15111,
+            "max": 15111
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 40639,
+            "median": 40639,
+            "min": 40639,
+            "max": 40639
+          },
+          "decoded_bytes": {
+            "mean": 262285,
+            "median": 262285,
+            "min": 262285,
+            "max": 262285
+          },
+          "pipeline_ms": {
+            "mean": 1745.35,
+            "median": 1725.77,
+            "min": 1668.06,
+            "max": 1930.58
+          },
+          "cpu_time_ms": {
+            "mean": 1574.51,
+            "median": 1531.14,
+            "min": 1497.08,
+            "max": 1761.81
+          },
+          "peak_memory_kb": {
+            "mean": 8858.44,
+            "median": 8860.99,
+            "min": 8847.06,
+            "max": 8862.38
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 15111,
+            "median": 15111,
+            "min": 15111,
+            "max": 15111
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 9109.6,
+            "median": 9104,
+            "min": 9104,
+            "max": 9132
+          },
+          "decoded_bytes": {
+            "mean": 29400,
+            "median": 29400,
+            "min": 29400,
+            "max": 29400
+          },
+          "pipeline_ms": {
+            "mean": 332.13,
+            "median": 333.24,
+            "min": 315.23,
+            "max": 344.45
+          },
+          "cpu_time_ms": {
+            "mean": 155.71,
+            "median": 157.89,
+            "min": 134.44,
+            "max": 169.22
+          },
+          "peak_memory_kb": {
+            "mean": 927.25,
+            "median": 920.9,
+            "min": 911.85,
+            "max": 951.9
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3148,
+            "median": 3148,
+            "min": 3148,
+            "max": 3148
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 102.33,
+            "median": 101.64,
+            "min": 100.74,
+            "max": 105.96
+          },
+          "cpu_time_ms": {
+            "mean": 102.32,
+            "median": 101.63,
+            "min": 100.71,
+            "max": 105.93
+          },
+          "peak_memory_kb": {
+            "mean": 874.88,
+            "median": 874.77,
+            "min": 874.77,
+            "max": 875.24
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3148,
+            "median": 3148,
+            "min": 3148,
+            "max": 3148
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 9107.6,
+            "median": 9104,
+            "min": 9104,
+            "max": 9113
+          },
+          "decoded_bytes": {
+            "mean": 29400,
+            "median": 29400,
+            "min": 29400,
+            "max": 29400
+          },
+          "pipeline_ms": {
+            "mean": 332.64,
+            "median": 330.28,
+            "min": 316.71,
+            "max": 356.58
+          },
+          "cpu_time_ms": {
+            "mean": 164.08,
+            "median": 160.03,
+            "min": 156.76,
+            "max": 173.39
+          },
+          "peak_memory_kb": {
+            "mean": 909.83,
+            "median": 911.09,
+            "min": 907.7,
+            "max": 911.29
+          },
+          "http_304_hits": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 32480,
+          "api_completion_tokens": 291,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.033935,
+          "llm_ms": 15997.84,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "requests",
+              "cpu",
+              "memory",
+              "subrequests",
+              "worker_size",
+              "startup",
+              "url_hdr",
+              "cron"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "requests",
+              "cpu",
+              "memory",
+              "subrequests",
+              "worker_size",
+              "startup",
+              "url_hdr",
+              "cron"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "claude-mem has paused saving memories because its 5-hour Claude usage limit was reached; saving resumes after 11:46 PM.\n\n1. **Daily requests, CPU time, and subrequests**\n\n| Limit | Workers Free | Workers Paid |\n|---|---:|---:|\n| Daily requests | 100,000 requests/day | No limit |\n| CPU time per HTTP request | 10 ms | 5 min |\n| Subrequests per invocation | 50 | 10,000 (up to 10M) |\n\n2. **Memory, Worker size, and startup time**\n\n- Memory per isolate: **128 MB** for both Workers Free and Workers Paid.\n- Worker size: **64 MiB uncompressed** for both plans.\n- Worker startup time: **1 second**.\n\n3. **URL, headers, and Cron Triggers**\n\n- URL size: **16 KB**.\n- Request header size: **128 KB total**.\n- Response header size: **128 KB total**.\n- Cron Triggers per account:\n  - Workers Free: **5**\n  - Workers Paid: **1,000**\n\nSource: [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 32480,
+          "api_completion_tokens": 291,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.033935,
+          "llm_ms": 15997.84,
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "requests",
+              "cpu",
+              "memory",
+              "subrequests",
+              "worker_size",
+              "startup",
+              "url_hdr",
+              "cron"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Workers Free: 100,000 requests/day, 10 ms CPU time per HTTP request, 50 subrequests per invocation. Workers Paid: no request limit, 5 min CPU time, 10,000 subrequests per invocation (up to 10M).",
+                "model_answer": "Reports all daily request, CPU time, and subrequest limits accurately, including the paid-plan 10M maximum.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Memory per isolate: 128 MB. Worker size: 64 MiB. Worker startup time: 1 second.",
+                "model_answer": "Reports 128 MB memory, 64 MiB uncompressed Worker size, and 1 second startup time.",
+                "missing_info": [],
+                "incorrect_info": [
+                  "The source states a 64 MiB Worker size limit but does not specify that it is uncompressed."
+                ],
+                "source_accuracy": "exact_url",
+                "verdict": "partial"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "URL size: 16 KB. Request header size: 128 KB total. Response header size: 128 KB total. Cron Triggers per account: 5 Free and 1,000 Paid.",
+                "model_answer": "Reports all URL, request/response header, and Free/Paid Cron Trigger limits accurately.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 2,
+            "partial_count": 1,
+            "incorrect_count": 0,
+            "hallucination_items": 1
+          },
+          "answer": "claude-mem has paused saving memories because its 5-hour Claude usage limit was reached; saving resumes after 11:46 PM.\n\n1. **Daily requests, CPU time, and subrequests**\n\n| Limit | Workers Free | Workers Paid |\n|---|---:|---:|\n| Daily requests | 100,000 requests/day | No limit |\n| CPU time per HTTP request | 10 ms | 5 min |\n| Subrequests per invocation | 50 | 10,000 (up to 10M) |\n\n2. **Memory, Worker size, and startup time**\n\n- Memory per isolate: **128 MB** for both Workers Free and Workers Paid.\n- Worker size: **64 MiB uncompressed** for both plans.\n- Worker startup time: **1 second**.\n\n3. **URL, headers, and Cron Triggers**\n\n- URL size: **16 KB**.\n- Request header size: **128 KB total**.\n- Response header size: **128 KB total**.\n- Cron Triggers per account:\n  - Workers Free: **5**\n  - Workers Paid: **1,000**\n\nSource: [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)"
+        },
+        "aro": {
+          "api_prompt_tokens": 20562,
+          "api_completion_tokens": 332,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.022222,
+          "llm_ms": 15018.03,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "requests",
+              "cpu",
+              "memory",
+              "subrequests",
+              "worker_size",
+              "startup",
+              "url_hdr",
+              "cron"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "requests",
+              "cpu",
+              "memory",
+              "subrequests",
+              "worker_size",
+              "startup",
+              "url_hdr",
+              "cron"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Workers Free: 100,000 requests/day, 10 ms CPU time, 50 subrequests per invocation. Workers Paid: no request limit, 5 min CPU time, 10,000 subrequests per invocation (up to 10M).",
+                "model_answer": "States all daily request, CPU time, and subrequest limits accurately for Free and Paid plans.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Memory: 128 MB; Worker size: 64 MiB; Worker startup time: 1 second, for both Free and Paid where applicable.",
+                "model_answer": "States 128 MB memory, 64 MiB Worker size, and 1 second startup time for both plans.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "URL size: 16 KB; request header size: 128 KB total; response header size: 128 KB total; Cron Triggers per account: 5 Free and 1,000 Paid.",
+                "model_answer": "States all URL, request/response header, and Free/Paid Cron Trigger limits accurately.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "claude-mem has paused saving memories because its 5-hour Claude limit has been reached.\n\n1. **Daily requests, CPU time, and subrequests**\n\n   - **Workers Free:** 100,000 requests/day; 10 ms CPU time per HTTP request; 50 subrequests per invocation.\n   - **Workers Paid:** No request limit; 5 min CPU time per HTTP request; 10,000 subrequests per invocation (up to 10M).\n\n   Source: [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)\n\n2. **Memory, Worker size, and startup time**\n\n   - **Memory:** 128 MB for both Workers Free and Workers Paid.\n   - **Worker size:** 64 MiB for both Workers Free and Workers Paid.\n   - **Worker startup time:** 1 second for both Workers Free and Workers Paid.\n\n   Source: [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)\n\n3. **URL, headers, and Cron Triggers**\n\n   - **URL size:** 16 KB.\n   - **Request header size:** 128 KB total.\n   - **Response header size:** 128 KB total.\n   - **Cron Triggers per account:** 5 for Workers Free; 1,000 for Workers Paid.\n\n   Source: [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)"
+        }
+      }
+    },
+    {
+      "id": "08_education_mit_ocw",
+      "sector": "Eğitim",
+      "site_name": "MIT OpenCourseWare (6.0001 Intro to CS & Python)",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 3,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 10212,
+            "median": 10212,
+            "min": 10212,
+            "max": 10212
+          },
+          "decoded_bytes": {
+            "mean": 72802,
+            "median": 72802,
+            "min": 72802,
+            "max": 72802
+          },
+          "pipeline_ms": {
+            "mean": 465.93,
+            "median": 463.49,
+            "min": 452.56,
+            "max": 494.79
+          },
+          "cpu_time_ms": {
+            "mean": 386.35,
+            "median": 383.29,
+            "min": 377.29,
+            "max": 398.14
+          },
+          "peak_memory_kb": {
+            "mean": 2700.54,
+            "median": 2697.91,
+            "min": 2696.03,
+            "max": 2712.88
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3429,
+            "median": 3429,
+            "min": 3429,
+            "max": 3429
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 10212,
+            "median": 10212,
+            "min": 10212,
+            "max": 10212
+          },
+          "decoded_bytes": {
+            "mean": 72802,
+            "median": 72802,
+            "min": 72802,
+            "max": 72802
+          },
+          "pipeline_ms": {
+            "mean": 465.93,
+            "median": 463.49,
+            "min": 452.56,
+            "max": 494.79
+          },
+          "cpu_time_ms": {
+            "mean": 386.35,
+            "median": 383.29,
+            "min": 377.29,
+            "max": 398.14
+          },
+          "peak_memory_kb": {
+            "mean": 2700.54,
+            "median": 2697.91,
+            "min": 2696.03,
+            "max": 2712.88
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3429,
+            "median": 3429,
+            "min": 3429,
+            "max": 3429
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 10212,
+            "median": 10212,
+            "min": 10212,
+            "max": 10212
+          },
+          "decoded_bytes": {
+            "mean": 72802,
+            "median": 72802,
+            "min": 72802,
+            "max": 72802
+          },
+          "pipeline_ms": {
+            "mean": 366.95,
+            "median": 368.61,
+            "min": 318.33,
+            "max": 434.34
+          },
+          "cpu_time_ms": {
+            "mean": 270.89,
+            "median": 273.28,
+            "min": 244.72,
+            "max": 291.17
+          },
+          "peak_memory_kb": {
+            "mean": 1496.89,
+            "median": 1497.66,
+            "min": 1493.79,
+            "max": 1498.37
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1063,
+            "median": 1063,
+            "min": 1063,
+            "max": 1063
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 233.69,
+            "median": 223.27,
+            "min": 221.32,
+            "max": 274.73
+          },
+          "cpu_time_ms": {
+            "mean": 233.62,
+            "median": 223.26,
+            "min": 221.32,
+            "max": 274.66
+          },
+          "peak_memory_kb": {
+            "mean": 1461.62,
+            "median": 1461.6,
+            "min": 1461.54,
+            "max": 1461.78
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 1063,
+            "median": 1063,
+            "min": 1063,
+            "max": 1063
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 335.24,
+            "median": 331.74,
+            "min": 309.04,
+            "max": 379.99
+          },
+          "cpu_time_ms": {
+            "mean": 260.86,
+            "median": 256.74,
+            "min": 234.25,
+            "max": 303.84
+          },
+          "peak_memory_kb": {
+            "mean": 1482.31,
+            "median": 1482.33,
+            "min": 1482.28,
+            "max": 1482.33
+          },
+          "http_304_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 20805,
+          "api_completion_tokens": 275,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.02218,
+          "llm_ms": 13321.48,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "ana_bell",
+              "grimson",
+              "guttag",
+              "dept",
+              "level",
+              "term",
+              "python",
+              "resources"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "ana_bell",
+              "grimson",
+              "guttag",
+              "dept",
+              "level",
+              "term",
+              "python",
+              "resources"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit was reached.\n\n1. **Instructors:** Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n2. **Department:** Electrical Engineering and Computer Science  \n   **Academic level:** Undergraduate  \n   **Term:** Fall 2016  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n3. **Programming language version:** Python 3.5  \n   **Learning resource types:** Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 20805,
+          "api_completion_tokens": 275,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.02218,
+          "llm_ms": 13321.48,
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "ana_bell",
+              "grimson",
+              "guttag",
+              "dept",
+              "level",
+              "term",
+              "python",
+              "resources"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Instructors: Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.",
+                "model_answer": "Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Department: Electrical Engineering and Computer Science; Level: Undergraduate; As Taught In: Fall 2016.",
+                "model_answer": "Department: Electrical Engineering and Computer Science; academic level: Undergraduate; term: Fall 2016.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "The class uses Python 3.5. Learning resource types: Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.",
+                "model_answer": "Python 3.5; Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit was reached.\n\n1. **Instructors:** Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n2. **Department:** Electrical Engineering and Computer Science  \n   **Academic level:** Undergraduate  \n   **Term:** Fall 2016  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n3. **Programming language version:** Python 3.5  \n   **Learning resource types:** Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+        },
+        "aro": {
+          "api_prompt_tokens": 18489,
+          "api_completion_tokens": 258,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.019779,
+          "llm_ms": 13816.5,
+          "score_v01": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "ana_bell",
+              "grimson",
+              "guttag",
+              "dept",
+              "level",
+              "term",
+              "python",
+              "resources"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 8,
+            "facts_found": 8,
+            "facts_missing": 0,
+            "found_ids": [
+              "ana_bell",
+              "grimson",
+              "guttag",
+              "dept",
+              "level",
+              "term",
+              "python",
+              "resources"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Instructors: Dr. Ana Bell, Prof. Eric Grimson, Prof. John Guttag.",
+                "model_answer": "Lists Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Department: Electrical Engineering and Computer Science; Level: Undergraduate; As Taught In: Fall 2016.",
+                "model_answer": "States the department, undergraduate level, and Fall 2016 term.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "The class uses Python 3.5. Learning resource types: Lecture Notes, Lecture Videos, Problem Sets, Programming Assignments with Examples.",
+                "model_answer": "States Python 3.5 and lists Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem saving is paused because the 5-hour Claude usage limit has been reached.\n\n1. **Instructors:** Dr. Ana Bell, Prof. Eric Grimson, and Prof. John Guttag.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n2. **Department:** Electrical Engineering and Computer Science  \n   **Academic level:** Undergraduate  \n   **As taught in:** Fall 2016  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/\n\n3. **Programming language:** Python 3.5  \n   **Learning resource types:** Lecture Notes, Lecture Videos, Problem Sets, and Programming Assignments with Examples.  \n   Source: https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+        }
+      }
+    },
+    {
+      "id": "09_service_digitalocean",
+      "sector": "Hizmet sektörü",
+      "site_name": "DigitalOcean Official Cloud Service (Droplets Pricing)",
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "html",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 0,
+      "aro_conflicts_count": 1,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 60014,
+            "median": 60014,
+            "min": 60014,
+            "max": 60014
+          },
+          "decoded_bytes": {
+            "mean": 567269,
+            "median": 567269,
+            "min": 567269,
+            "max": 567269
+          },
+          "pipeline_ms": {
+            "mean": 1448.55,
+            "median": 1461.58,
+            "min": 1370.67,
+            "max": 1560.37
+          },
+          "cpu_time_ms": {
+            "mean": 1285.25,
+            "median": 1294.83,
+            "min": 1218.23,
+            "max": 1381.51
+          },
+          "peak_memory_kb": {
+            "mean": 7790.76,
+            "median": 7790.78,
+            "min": 7790.48,
+            "max": 7790.99
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 10356,
+            "median": 10356,
+            "min": 10356,
+            "max": 10356
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 60014,
+            "median": 60014,
+            "min": 60014,
+            "max": 60014
+          },
+          "decoded_bytes": {
+            "mean": 567269,
+            "median": 567269,
+            "min": 567269,
+            "max": 567269
+          },
+          "pipeline_ms": {
+            "mean": 1448.55,
+            "median": 1461.58,
+            "min": 1370.67,
+            "max": 1560.37
+          },
+          "cpu_time_ms": {
+            "mean": 1285.25,
+            "median": 1294.83,
+            "min": 1218.23,
+            "max": 1381.51
+          },
+          "peak_memory_kb": {
+            "mean": 7790.76,
+            "median": 7790.78,
+            "min": 7790.48,
+            "max": 7790.99
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 10356,
+            "median": 10356,
+            "min": 10356,
+            "max": 10356
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 60014,
+            "median": 60014,
+            "min": 60014,
+            "max": 60014
+          },
+          "decoded_bytes": {
+            "mean": 567269,
+            "median": 567269,
+            "min": 567269,
+            "max": 567269
+          },
+          "pipeline_ms": {
+            "mean": 1254.7,
+            "median": 1206.52,
+            "min": 1163.97,
+            "max": 1387.9
+          },
+          "cpu_time_ms": {
+            "mean": 1081.54,
+            "median": 1033.75,
+            "min": 974.79,
+            "max": 1221.47
+          },
+          "peak_memory_kb": {
+            "mean": 10016.36,
+            "median": 10015.23,
+            "min": 10014.18,
+            "max": 10019.81
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3220,
+            "median": 3220,
+            "min": 3220,
+            "max": 3220
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 902.12,
+            "median": 907.5,
+            "min": 881.55,
+            "max": 922.75
+          },
+          "cpu_time_ms": {
+            "mean": 900.34,
+            "median": 907.2,
+            "min": 879.96,
+            "max": 917.69
+          },
+          "peak_memory_kb": {
+            "mean": 7760.79,
+            "median": 7760.4,
+            "min": 7760.4,
+            "max": 7762.07
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 3220,
+            "median": 3220,
+            "min": 3220,
+            "max": 3220
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 1143.76,
+            "median": 1102.92,
+            "min": 1094.57,
+            "max": 1233.38
+          },
+          "cpu_time_ms": {
+            "mean": 997.32,
+            "median": 951.48,
+            "min": 947.89,
+            "max": 1091.95
+          },
+          "peak_memory_kb": {
+            "mean": 7795.04,
+            "median": 7794.6,
+            "min": 7793.8,
+            "max": 7798.1
+          },
+          "http_304_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 27661,
+          "api_completion_tokens": 223,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.028776,
+          "llm_ms": 12728.15,
+          "score_v01": {
+            "total_facts": 6,
+            "facts_found": 5,
+            "facts_missing": 1,
+            "found_ids": [
+              "start_mo",
+              "start_hr",
+              "per_sec",
+              "min_charge",
+              "network"
+            ],
+            "missing_ids": [
+              "max_scale"
+            ],
+            "accuracy_pct": 83.3,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "start_mo",
+              "start_hr",
+              "per_sec",
+              "min_charge",
+              "max_scale",
+              "network"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. Bundled Droplet plans start at **$4.00/month**. General Purpose Dedicated CPU starts at **$0.09/hour**.\n\n2. Effective **January 1, 2026**, Droplets switch to **per-second billing**, with a minimum charge of **60 seconds or $0.01, whichever is higher**.\n\n3. One Droplet supports up to **64 vCPUs**, **512GB RAM**, and **50 Gbps network bandwidth**.\n\nSource: [https://www.digitalocean.com/pricing/droplets](https://www.digitalocean.com/pricing/droplets)"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 27661,
+          "api_completion_tokens": 223,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.028776,
+          "llm_ms": 12728.15,
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "start_mo",
+              "start_hr",
+              "per_sec",
+              "min_charge",
+              "max_scale",
+              "network"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Bundled Droplet plans start at $4 per month; General Purpose Dedicated CPU starts at $0.09 per hour.",
+                "model_answer": "Bundled Droplet plans start at $4.00/month and General Purpose Dedicated CPU starts at $0.09/hour.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Effective January 1, 2026, Droplets use per-second billing with a minimum charge of 60 seconds or $0.01, whichever is higher.",
+                "model_answer": "Droplets switch to per-second billing on January 1, 2026, with a minimum charge of 60 seconds or $0.01, whichever is higher.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "One Droplet supports up to 64 vCPUs, 512GB RAM, and 50 Gbps network bandwidth.",
+                "model_answer": "One Droplet supports up to 64 vCPUs, 512GB RAM, and 50 Gbps network bandwidth.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit has been reached.\n\n1. Bundled Droplet plans start at **$4.00/month**. General Purpose Dedicated CPU starts at **$0.09/hour**.\n\n2. Effective **January 1, 2026**, Droplets switch to **per-second billing**, with a minimum charge of **60 seconds or $0.01, whichever is higher**.\n\n3. One Droplet supports up to **64 vCPUs**, **512GB RAM**, and **50 Gbps network bandwidth**.\n\nSource: [https://www.digitalocean.com/pricing/droplets](https://www.digitalocean.com/pricing/droplets)"
+        },
+        "aro": {
+          "api_prompt_tokens": 20625,
+          "api_completion_tokens": 256,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.021905,
+          "llm_ms": 13523.58,
+          "score_v01": {
+            "total_facts": 6,
+            "facts_found": 5,
+            "facts_missing": 1,
+            "found_ids": [
+              "start_mo",
+              "start_hr",
+              "per_sec",
+              "min_charge",
+              "network"
+            ],
+            "missing_ids": [
+              "max_scale"
+            ],
+            "accuracy_pct": 83.3,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 6,
+            "facts_found": 6,
+            "facts_missing": 0,
+            "found_ids": [
+              "start_mo",
+              "start_hr",
+              "per_sec",
+              "min_charge",
+              "max_scale",
+              "network"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Bundled Plans start from $4 per month; General Purpose Dedicated CPU starts at $0.09/hour.",
+                "model_answer": "Bundled plans start at $4/month; General Purpose Dedicated CPU starts at $0.09/hour.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "Effective January 1, 2026, per-second billing applies, with a minimum charge of 60 seconds or $0.01, whichever is higher.",
+                "model_answer": "Per-second billing begins January 1, 2026, with a minimum charge of 60 seconds or $0.01, whichever is higher.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "One Droplet supports up to 64 vCPUs and 512GB RAM; network scales up to 50 Gbps.",
+                "model_answer": "One Droplet supports up to 64 vCPUs, 512GB RAM, and 50 Gbps network bandwidth.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "Claude-mem has paused saving memories because its 5-hour Claude usage limit was reached.\n\n1. Bundled Droplet plans start at **$4/month**. General Purpose Dedicated CPU starts at **$0.09/hour**.  \n   Source: [DigitalOcean Droplet Pricing](https://www.digitalocean.com/pricing/droplets)\n\n2. Effective **January 1, 2026**, Droplets use **per-second billing**, with a minimum charge of **60 seconds or $0.01, whichever is higher**.  \n   Source: [DigitalOcean Droplet Pricing](https://www.digitalocean.com/pricing/droplets)\n\n3. One Droplet supports up to **64 vCPUs**, **512GB RAM**, and **50 Gbps network bandwidth**.  \n   Source: [DigitalOcean Droplet Pricing](https://www.digitalocean.com/pricing/droplets)"
+        }
+      }
+    },
+    {
+      "id": "10_pdf_arxiv_react",
+      "sector": "PDF ve doküman ağırlıklı",
+      "site_name": "arXiv Academic PDF (ReAct Paper — 33 Pages)",
+      "url": "https://arxiv.org/pdf/2210.03629",
+      "trials": 5,
+      "strategy": "adaptive_negotiate",
+      "format_used": "pdf",
+      "followups_fetched": [],
+      "parity_distinct_from_single": false,
+      "warm_context_identical_trials": 0,
+      "aro_conflicts_count": 0,
+      "aro_warnings": [],
+      "stats": {
+        "normal_single": {
+          "wire_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "decoded_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "pipeline_ms": {
+            "mean": 9170.2,
+            "median": 8297.51,
+            "min": 6640.01,
+            "max": 14450.62
+          },
+          "cpu_time_ms": {
+            "mean": 8781.12,
+            "median": 8134.92,
+            "min": 6516.39,
+            "max": 13235.41
+          },
+          "peak_memory_kb": {
+            "mean": 5302.32,
+            "median": 5311.6,
+            "min": 5132.72,
+            "max": 5440.43
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 33747,
+            "median": 33747,
+            "min": 33747,
+            "max": 33747
+          }
+        },
+        "normal_parity": {
+          "wire_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "decoded_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "pipeline_ms": {
+            "mean": 9170.2,
+            "median": 8297.51,
+            "min": 6640.01,
+            "max": 14450.62
+          },
+          "cpu_time_ms": {
+            "mean": 8781.12,
+            "median": 8134.92,
+            "min": 6516.39,
+            "max": 13235.41
+          },
+          "peak_memory_kb": {
+            "mean": 5302.32,
+            "median": 5311.6,
+            "min": 5132.72,
+            "max": 5440.43
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 33747,
+            "median": 33747,
+            "min": 33747,
+            "max": 33747
+          }
+        },
+        "aro_cold": {
+          "wire_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "decoded_bytes": {
+            "mean": 633805,
+            "median": 633805,
+            "min": 633805,
+            "max": 633805
+          },
+          "pipeline_ms": {
+            "mean": 7865.6,
+            "median": 8104.95,
+            "min": 6594.85,
+            "max": 8869.07
+          },
+          "cpu_time_ms": {
+            "mean": 7610.5,
+            "median": 7814.3,
+            "min": 6479.43,
+            "max": 8642.19
+          },
+          "peak_memory_kb": {
+            "mean": 5836.25,
+            "median": 5781.17,
+            "min": 5739.1,
+            "max": 6093.44
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2678,
+            "median": 2678,
+            "min": 2678,
+            "max": 2678
+          }
+        },
+        "aro_warm": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 8005.91,
+            "median": 8222.93,
+            "min": 6451.23,
+            "max": 9201.95
+          },
+          "cpu_time_ms": {
+            "mean": 7933.5,
+            "median": 8214.02,
+            "min": 6450.74,
+            "max": 9099.99
+          },
+          "peak_memory_kb": {
+            "mean": 5794.47,
+            "median": 5762.12,
+            "min": 5749.41,
+            "max": 5890.92
+          },
+          "payload_tokens_tiktoken": {
+            "mean": 2678,
+            "median": 2678,
+            "min": 2678,
+            "max": 2678
+          },
+          "local_cache_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        },
+        "aro_revalidate": {
+          "wire_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "decoded_bytes": {
+            "mean": 0,
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "pipeline_ms": {
+            "mean": 8477.1,
+            "median": 8368.29,
+            "min": 6694.41,
+            "max": 10978.78
+          },
+          "cpu_time_ms": {
+            "mean": 8240.66,
+            "median": 8208.65,
+            "min": 6618.42,
+            "max": 10263.47
+          },
+          "peak_memory_kb": {
+            "mean": 5823.57,
+            "median": 5844.52,
+            "min": 5737.95,
+            "max": 5886.16
+          },
+          "http_304_hits": {
+            "mean": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      "llm": {
+        "normal_single": {
+          "api_prompt_tokens": 50559,
+          "api_completion_tokens": 200,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.051559,
+          "llm_ms": 13658.02,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 5,
+            "facts_missing": 2,
+            "found_ids": [
+              "first_author",
+              "coauthor",
+              "venue",
+              "method",
+              "wiki_api"
+            ],
+            "missing_ids": [
+              "alfworld",
+              "webshop"
+            ],
+            "accuracy_pct": 71.4,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 5,
+            "facts_missing": 2,
+            "found_ids": [
+              "first_author",
+              "coauthor",
+              "venue",
+              "method",
+              "wiki_api"
+            ],
+            "missing_ids": [
+              "alfworld",
+              "webshop"
+            ],
+            "accuracy_pct": 71.4,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "answer": "1. Authors: Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. Institutions: Department of Computer Science, Princeton University; Google Research, Brain team. Published at ICLR 2023.  \nSource: https://arxiv.org/pdf/2210.03629\n\n2. ReAct interleaves verbal reasoning traces and task-specific actions, enabling reasoning to guide actions and actions to gather external information. On HotpotQA and FEVER, it uses a simple Wikipedia API with `search[entity]`, `lookup[string]`, and `finish[answer]` actions.  \nSource: https://arxiv.org/pdf/2210.03629\n\n3. Absolute success-rate improvements reported:\n\n- ALFWorld: 34 percentage points.\n- WebShop: 10 percentage points.\n\nSource: https://arxiv.org/pdf/2210.03629"
+        },
+        "normal_parity": {
+          "api_prompt_tokens": 50559,
+          "api_completion_tokens": 200,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.051559,
+          "llm_ms": 13658.02,
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 5,
+            "facts_missing": 2,
+            "found_ids": [
+              "first_author",
+              "coauthor",
+              "venue",
+              "method",
+              "wiki_api"
+            ],
+            "missing_ids": [
+              "alfworld",
+              "webshop"
+            ],
+            "accuracy_pct": 71.4,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "The paper lists Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao; affiliations are Princeton University and Google Research, Brain team; published at ICLR 2023.",
+                "model_answer": "Lists all seven authors, both institutions, and ICLR 2023.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "ReAct generates verbal reasoning traces and task-specific actions in an interleaved manner; on HotpotQA and FEVER it interacts with a simple Wikipedia API.",
+                "model_answer": "Correctly describes interleaved reasoning and acting, and identifies the Wikipedia API; additionally specifies search, lookup, and finish actions.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "ReAct outperforms imitation or reinforcement learning methods by absolute success-rate improvements of 34% on ALFWorld and 10% on WebShop.",
+                "model_answer": "Reports 34 percentage points for ALFWorld and 10 percentage points for WebShop.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "1. Authors: Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. Institutions: Department of Computer Science, Princeton University; Google Research, Brain team. Published at ICLR 2023.  \nSource: https://arxiv.org/pdf/2210.03629\n\n2. ReAct interleaves verbal reasoning traces and task-specific actions, enabling reasoning to guide actions and actions to gather external information. On HotpotQA and FEVER, it uses a simple Wikipedia API with `search[entity]`, `lookup[string]`, and `finish[answer]` actions.  \nSource: https://arxiv.org/pdf/2210.03629\n\n3. Absolute success-rate improvements reported:\n\n- ALFWorld: 34 percentage points.\n- WebShop: 10 percentage points.\n\nSource: https://arxiv.org/pdf/2210.03629"
+        },
+        "aro": {
+          "api_prompt_tokens": 20067,
+          "api_completion_tokens": 386,
+          "api_cost_usd": null,
+          "list_price_cost_usd": 0.021997,
+          "llm_ms": 15699.79,
+          "score_v01": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "first_author",
+              "coauthor",
+              "venue",
+              "method",
+              "wiki_api",
+              "alfworld",
+              "webshop"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "score_v02": {
+            "total_facts": 7,
+            "facts_found": 7,
+            "facts_missing": 0,
+            "found_ids": [
+              "first_author",
+              "coauthor",
+              "venue",
+              "method",
+              "wiki_api",
+              "alfworld",
+              "webshop"
+            ],
+            "missing_ids": [],
+            "accuracy_pct": 100.0,
+            "source_accuracy_pct": 100.0,
+            "exact_url_cited": true
+          },
+          "judge": {
+            "ok": true,
+            "questions": [
+              {
+                "question_number": 1,
+                "source_evidence": "Authors: Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao. Institutions: Princeton University Department of Computer Science for Yao and Narasimhan; Google Research, Brain team for the others. Published at ICLR 2023.",
+                "model_answer": "Lists all seven authors, correctly assigns Princeton University and Google Research affiliations, and identifies ICLR 2023.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 2,
+                "source_evidence": "ReAct interleaves reasoning traces and task-specific actions; reasoning supports planning and exception handling, while actions gather external information. It uses a simple Wikipedia API on HotpotQA and FEVER.",
+                "model_answer": "Correctly describes interleaved reasoning and acting and identifies the Wikipedia API for HotpotQA and FEVER.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              },
+              {
+                "question_number": 3,
+                "source_evidence": "ReAct achieves absolute success-rate improvements of 34% on ALFWorld and 10% on WebShop over imitation or reinforcement-learning methods.",
+                "model_answer": "Reports 34% on ALFWorld and 10% on WebShop over imitation or reinforcement-learning methods.",
+                "missing_info": [],
+                "incorrect_info": [],
+                "source_accuracy": "exact_url",
+                "verdict": "correct"
+              }
+            ],
+            "correct_count": 3,
+            "partial_count": 0,
+            "incorrect_count": 0,
+            "hallucination_items": 0
+          },
+          "answer": "claude-mem has paused saving memories because its 5-hour Claude usage limit was reached; saving will resume after 11:46 PM.\n\n1. **Authors:** Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.  \n   **Institutions:** Shunyu Yao and Karthik Narasimhan — Department of Computer Science, Princeton University; Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, and Yuan Cao — Google Research, Brain team.  \n   **Conference:** ICLR 2023.  \n   Source: [https://arxiv.org/pdf/2210.03629](https://arxiv.org/pdf/2210.03629)\n\n2. **Core idea:** ReAct synergizes reasoning and acting by having language models generate reasoning traces and task-specific actions in an interleaved manner. Reasoning helps formulate, track, and update action plans and handle exceptions; actions allow the model to gather information from external sources.  \n   **External tool/API:** A simple **Wikipedia API** on HotpotQA and FEVER.  \n   Source: [https://arxiv.org/pdf/2210.03629](https://arxiv.org/pdf/2210.03629)\n\n3. ReAct reports absolute success-rate improvements of **34% on ALFWorld** and **10% on WebShop** over imitation or reinforcement-learning methods.  \n   Source: [https://arxiv.org/pdf/2210.03629](https://arxiv.org/pdf/2210.03629)"
+        }
+      }
+    }
+  ]
+}

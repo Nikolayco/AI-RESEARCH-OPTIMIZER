@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import time
+import tracemalloc
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -14,6 +16,19 @@ from aro.fetcher import SmartFetcher
 from aro.models import DiscoveryProfile, ExtractedContent, ResearchReport
 from aro.optimizer import ContextOptimizer
 from aro.telemetry import TelemetryTracker
+
+
+@contextmanager
+def _track_peak_memory():
+    """Context manager yielding a callable that returns peak Python heap usage in KB."""
+    started = not tracemalloc.is_tracing()
+    if started:
+        tracemalloc.start()
+    try:
+        yield lambda: tracemalloc.get_traced_memory()[1] / 1024.0
+    finally:
+        if started:
+            tracemalloc.stop()
 
 
 def _evidence_body_only(markdown: str) -> str:
@@ -71,6 +86,7 @@ class ResearchPipeline:
         extra_urls: list[str] | None = None,
     ) -> ResearchReport:
         t_total_start = time.perf_counter()
+        t_cpu_start = time.process_time()
         telemetry = TelemetryTracker(model=self.model_for_pricing)
         warnings: list[str] = []
         pages_processed: list[dict] = []
@@ -80,7 +96,9 @@ class ResearchPipeline:
 
         facets = infer_facets_from_query(query, required_facets)
 
-        with SmartFetcher(cache=self.cache, telemetry=telemetry, timeout=self.timeout) as fetcher:
+        with _track_peak_memory() as get_peak_kb, SmartFetcher(
+            cache=self.cache, telemetry=telemetry, timeout=self.timeout
+        ) as fetcher:
             discoverer = SmartDiscoverer(fetcher)
             parsed = urlparse(url)
             origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -253,7 +271,15 @@ class ResearchPipeline:
 
             telemetry.set_payload_tokens(opt_ctx.raw_token_estimate, opt_ctx.token_estimate)
             total_ms = (time.perf_counter() - t_total_start) * 1000.0
-            summary = telemetry.finalize(extraction_ms, optimization_ms, total_ms)
+            cpu_time_ms = (time.process_time() - t_cpu_start) * 1000.0
+            peak_memory_kb = get_peak_kb()
+            summary = telemetry.finalize(
+                extraction_ms,
+                optimization_ms,
+                total_ms,
+                cpu_time_ms=cpu_time_ms,
+                peak_memory_kb=peak_memory_kb,
+            )
 
         return ResearchReport(
             query=query,

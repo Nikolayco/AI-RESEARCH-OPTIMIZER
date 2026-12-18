@@ -1,0 +1,80 @@
+{
+  "timestamp_utc": "2026-12-18T20:30:09+00:00",
+  "target_url": "https://blog.cloudflare.com/markdown-for-agents/",
+  "results": [
+    {
+      "platform": "claude-code",
+      "available": true,
+      "returncode": 1,
+      "elapsed_ms": 5188.68,
+      "cache_side_effect_verified": false,
+      "script_invoked": false,
+      "facts": {
+        "checks": {
+          "accept_header": false,
+          "reduction_80pct": false,
+          "html_tokens_16180": false,
+          "md_tokens_3150": false,
+          "source_url": false
+        },
+        "facts_passed": 0,
+        "facts_total": 5,
+        "all_facts_passed": false
+      },
+      "passed": false,
+      "answer_preview": "{\"duration_api_ms\":0,\"stop_reason\":\"stop_sequence\",\"session_id\":\"ff9b3e61-8a5a-48dd-be77-92f943538f8d\",\"total_cost_usd\":0,\"usage\":{\"output_tokens_details\":{\"thinking_tokens\":0},\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{},\"permission_denials\":[],\"terminal_reason\":\"api_error\",\"fast_mo"
+    },
+    {
+      "platform": "codex",
+      "available": true,
+      "returncode": 0,
+      "elapsed_ms": 36189.99,
+      "cache_side_effect_verified": true,
+      "commands_observed": [
+        "/bin/bash -lc \"sed -n '1,240p' /home/nikolayco/.codex/skills/ai-research-optimizer/SKILL.md && echo '\n--- repo files ---' && rg --files -g 'scripts/aro_run.py' -g '*' | head -80\"",
+        "/bin/bash -lc \"sed -n '1,240p' /home/nikolayco/.codex/skills/ai-research-optimizer/SKILL.md && echo '\n--- repo files ---' && rg --files -g 'scripts/aro_run.py' -g '*' | head -80\"",
+        "/bin/bash -lc \"python3 scripts/aro_run.py research 'https://blog.cloudflare.com/markdown-for-agents/' --query 'What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?' --facets 'trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count' --max-tokens 1800 --cache-path /tmp/aro_agent_codex_tbox165n/codex_cache.sqlite3\"",
+        "/bin/bash -lc \"python3 scripts/aro_run.py research 'https://blog.cloudflare.com/markdown-for-agents/' --query 'What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?' --facets 'trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count' --max-tokens 1800 --cache-path /tmp/aro_agent_codex_tbox165n/codex_cache.sqlite3\"",
+        "/bin/bash -lc \"python3 scripts/aro_run.py --cache-path /tmp/aro_agent_codex_tbox165n/codex_cache.sqlite3 research 'https://blog.cloudflare.com/markdown-for-agents/' --query 'What HTTP request header triggers Cloudflare Markdown for Agents? What token reduction percentage and example HTML vs Markdown token counts are reported?' --facets 'trigger HTTP request header,token reduction percentage,HTML token count,Markdown token count' --max-tokens 1800\""
+      ],
+      "script_invoked": true,
+      "facts": {
+        "checks": {
+          "accept_header": true,
+          "reduction_80pct": true,
+          "html_tokens_16180": true,
+          "md_tokens_3150": true,
+          "source_url": true
+        },
+        "facts_passed": 5,
+        "facts_total": 5,
+        "all_facts_passed": true
+      },
+      "passed": true,
+      "answer_preview": "claude-mem has paused saving memories because the 5-hour Claude usage limit is exhausted; I’ll proceed without restarting it. I’m using the `ai-research-optimizer` skill and its required helper to research the specified Cloudflare article.\nThe helper rejected the cache option because this CLI expects global options before the `research` subcommand. I’m rerunning the same query with the required cache path in the accepted position.\nSource: https://blog.cloudflare.com/markdown-for-agents/\n\n1. The `Accept` header, with `text/markdown` included, e.g. `Accept: text/markdown`.\n\n2. Reported reduction"
+    },
+    {
+      "platform": "antigravity",
+      "available": true,
+      "returncode": 0,
+      "elapsed_ms": 32380.56,
+      "cache_side_effect_verified": true,
+      "script_invoked": true,
+      "facts": {
+        "checks": {
+          "accept_header": true,
+          "reduction_80pct": true,
+          "html_tokens_16180": true,
+          "md_tokens_3150": true,
+          "source_url": true
+        },
+        "facts_passed": 5,
+        "facts_total": 5,
+        "all_facts_passed": true
+      },
+      "passed": true,
+      "answer_preview": "Based on `https://blog.cloudflare.com/markdown-for-agents/`:\n\n1. **Triggering HTTP request header:** The `Accept` content negotiation header including `text/markdown` (e.g., `Accept: text/markdown` or `Accept: text/markdown, text/html`).\n2. **Reported token reduction & example counts:**\n   - **Blog post example:** **80% reduction** in token usage — **16,180 tokens** in HTML vs. **3,150 tokens** in Markdown.\n   - **Inline element example:** A heading (`<h2 class=\"section-title\" id=\"about\">About Us</h2>`) takes **12–15 tokens** in HTML vs. roughly **3 tokens** in Markdown (`## About Us`).\n\n**Sou"
+    }
+  ],
+  "all_passed": false
+}

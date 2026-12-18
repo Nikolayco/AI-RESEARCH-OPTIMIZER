@@ -109,11 +109,20 @@ class TelemetryTracker:
             actual_cost_usd=actual_cost_usd,
         )
 
-    def finalize(self, extraction_ms: float, optimization_ms: float, total_ms: float) -> TelemetrySummary:
+    def finalize(
+        self,
+        extraction_ms: float,
+        optimization_ms: float,
+        total_ms: float,
+        cpu_time_ms: float = 0.0,
+        peak_memory_kb: float = 0.0,
+    ) -> TelemetrySummary:
         self.summary.extraction_ms = round(extraction_ms, 2)
         self.summary.optimization_ms = round(optimization_ms, 2)
         self.summary.network_ms = round(self.summary.network_ms, 2)
         self.summary.total_ms = round(total_ms, 2)
+        self.summary.cpu_time_ms = round(cpu_time_ms, 2)
+        self.summary.peak_memory_kb = round(peak_memory_kb, 2)
         return self.summary
 
     def to_dict(self) -> dict[str, Any]:

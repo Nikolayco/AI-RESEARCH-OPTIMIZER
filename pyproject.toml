@@ -1,6 +1,6 @@
 [project]
 name = "ai-research-optimizer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Universal low-cost web research skill and optimization engine for AI agents (Google Antigravity, OpenAI Codex, Anthropic Claude Code)"
 readme = "README.md"
 requires-python = ">=3.11"

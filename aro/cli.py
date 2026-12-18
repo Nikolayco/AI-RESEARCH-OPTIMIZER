@@ -48,7 +48,8 @@ def _cmd_research(args: argparse.Namespace) -> int:
             f"HTTP: {t.http_requests} (304: {t.http_304_hits}, cache: {t.local_cache_hits}) | "
             f"Wire: {t.wire_bytes:,} B | Decoded: {t.decoded_bytes:,} B | "
             f"Tokens (est): {t.payload_tokens_estimated:,} / {t.raw_content_tokens_estimated:,} "
-            f"(-{t.token_reduction_pct:.1f}%) | Completeness: {c.coverage_ratio:.0%} | Time: {t.total_ms:.0f} ms"
+            f"(-{t.token_reduction_pct:.1f}%) | Completeness: {c.coverage_ratio:.0%} | "
+            f"Time: {t.total_ms:.0f} ms (CPU: {t.cpu_time_ms:.0f} ms, Peak mem: {t.peak_memory_kb:.0f} KB)"
         )
         if report.warnings:
             print("**Warnings:** " + " ; ".join(report.warnings))
