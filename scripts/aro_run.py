@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _find_venv_python() -> Path | None:
+def _find_venv_python() -> tuple[Path | None, Path]:
     roots = [ROOT]
     root_hint = ROOT / ".aro_source_root"
     if root_hint.exists():
@@ -27,8 +27,8 @@ def _find_venv_python() -> Path | None:
     for base in roots:
         for candidate in (base / ".venv" / "bin" / "python", base / ".venv" / "Scripts" / "python.exe"):
             if candidate.exists():
-                return candidate
-    return None
+                return candidate, base
+    return None, roots[-1]
 
 
 def _sanitize_sys_path() -> None:
@@ -56,23 +56,22 @@ def _clean_subprocess_env(project_root: Path) -> dict[str, str]:
 
 
 def main() -> int:
-    venv_py = _find_venv_python()
-    current_py = Path(sys.executable).resolve()
+    venv_py, project_root = _find_venv_python()
+    current_prefix = Path(sys.prefix).resolve()
 
-    # Prefer the dedicated project .venv directly (and isolate from any polluted PYTHONPATH)
+    # Prefer the dedicated project .venv directly (compare sys.prefix, not resolved symlinked binary)
     if venv_py:
-        venv_resolved = venv_py.resolve()
+        venv_prefix = venv_py.parent.parent.resolve()
         has_polluted_env = bool(os.environ.get("PYTHONPATH") or os.environ.get("PYTHONHOME"))
-        if current_py != venv_resolved or has_polluted_env:
-            env = _clean_subprocess_env(ROOT)
-            # Strip -E? No, keep PATH/HOME/SSL certs, just sanitize PYTHONPATH/PYTHONHOME cleanly
+        if current_prefix != venv_prefix or has_polluted_env:
+            env = _clean_subprocess_env(project_root)
             return subprocess.call([str(venv_py), "-m", "aro.cli", *sys.argv[1:]], env=env)
 
     # Already running cleanly inside the right interpreter: still guard sys.path
     _sanitize_sys_path()
     try:
-        if str(ROOT) not in sys.path:
-            sys.path.insert(0, str(ROOT))
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
         from aro.cli import main as cli_main  # noqa: PLC0415
 
         return cli_main(sys.argv[1:])
@@ -84,7 +83,7 @@ def main() -> int:
         env = dict(os.environ)
         env.pop("PYTHONPATH", None)
         env.pop("PYTHONHOME", None)
-        return subprocess.call([uv_bin, "run", "--project", str(ROOT), "aro", *sys.argv[1:]], env=env)
+        return subprocess.call([uv_bin, "run", "--project", str(project_root), "aro", *sys.argv[1:]], env=env)
 
     sys.stderr.write(
         "ERROR: AI Research Optimizer dependencies are not installed.\n"
